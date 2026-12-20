@@ -75,14 +75,14 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
   };
 
   return (
-    <div id="orders-queue-view" className="space-y-5 pb-20 lg:pb-0">
+    <div id="orders-queue-view" className="space-y-5">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-slate-900">
+          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
             Antrian Pesanan
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 mt-0.5">
             Pesanan mandiri dari QR katalog masuk otomatis ke antrian dapur dan kasir.
           </p>
         </div>
@@ -91,7 +91,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
           <button
             type="button"
             onClick={onOpenQRModal}
-            className="inline-flex items-center justify-center gap-2 bg-slate-900 text-white hover:bg-slate-800 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-indigo-600 text-white hover:bg-slate-800 dark:hover:bg-indigo-500 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <QrCode className="h-4 w-4" />
             <span>QR Katalog Pelanggan</span>
@@ -99,55 +99,55 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
         )}
       </div>
 
-      {/* Stats Summary Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 bg-white border border-slate-200 rounded-xl overflow-hidden divide-x divide-y lg:divide-y-0 divide-slate-200">
+      {/* Stats Summary Strip (Matte Black / Hitam Doff) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 matte-card rounded-2xl overflow-hidden divide-x divide-y lg:divide-y-0 divide-white/10">
         {[
           {
             id: 'MENUNGGU',
             label: 'Menunggu',
             value: waitingCount,
             note: 'Perlu konfirmasi dapur',
-            valueClass: 'text-amber-700',
-            activeClass: 'bg-amber-50/70',
+            valueClass: 'text-amber-300',
+            activeClass: 'bg-white/[0.1]',
           },
           {
             id: 'DIPROSES',
             label: 'Diproses',
             value: inProgressCount,
             note: 'Sedang disiapkan',
-            valueClass: 'text-indigo-700',
-            activeClass: 'bg-indigo-50/60',
+            valueClass: 'text-indigo-300',
+            activeClass: 'bg-white/[0.1]',
           },
           {
             id: 'SIAP',
             label: 'Siap diambil',
             value: readyCount,
             note: 'Siap diantar ke meja',
-            valueClass: 'text-emerald-700',
-            activeClass: 'bg-emerald-50/60',
+            valueClass: 'text-emerald-300',
+            activeClass: 'bg-white/[0.1]',
           },
           {
             id: 'SELESAI',
             label: 'Selesai',
             value: completedCount,
             note: 'Riwayat hari ini',
-            valueClass: 'text-slate-900',
-            activeClass: 'bg-slate-50',
+            valueClass: 'text-white',
+            activeClass: 'bg-white/[0.1]',
           },
         ].map((stat) => (
           <button
             key={stat.id}
             type="button"
             onClick={() => setActiveFilter(stat.id)}
-            className={`p-4 text-left transition-colors cursor-pointer hover:bg-slate-50 ${
-              activeFilter === stat.id ? stat.activeClass : 'bg-white'
+            className={`p-4 text-left transition-colors duration-200 cursor-pointer hover:bg-white/[0.08] ${
+              activeFilter === stat.id ? stat.activeClass : 'bg-transparent'
             }`}
           >
-            <p className="text-xs font-medium text-slate-500">{stat.label}</p>
+            <p className="text-xs font-medium text-zinc-200">{stat.label}</p>
             <p className={`text-2xl font-bold font-mono tabular-nums mt-1 ${stat.valueClass}`}>
               {stat.value}
             </p>
-            <p className="text-xs text-slate-500 mt-0.5">{stat.note}</p>
+            <p className="text-xs text-zinc-300 mt-0.5">{stat.note}</p>
           </button>
         ))}
       </div>
@@ -155,17 +155,17 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
       {/* Filter Tabs & Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-zinc-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari no. antrian, nama, meja..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.14] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
           />
         </div>
 
-        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg overflow-x-auto w-full sm:w-auto no-scrollbar">
+        <div className="flex items-center gap-1 bg-slate-100 dark:bg-white/[0.08] border border-transparent dark:border-white/[0.08] p-1 rounded-lg overflow-x-auto w-full sm:w-auto no-scrollbar">
           {[
             { id: 'SEMUA_AKTIF', label: 'Aktif' },
             { id: 'MENUNGGU', label: 'Menunggu' },
@@ -180,8 +180,8 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
               onClick={() => setActiveFilter(tab.id)}
               className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeFilter === tab.id
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-[#1B1E25] text-slate-900 dark:text-white font-semibold shadow-2xs'
+                  : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {tab.label}
@@ -191,7 +191,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
       </div>
 
       {/* Orders Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {filteredOrders.map((order) => {
           const isWaiting = order.status === 'MENUNGGU';
           const isInProgress = order.status === 'DIPROSES';
@@ -199,14 +199,14 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
           const isCompleted = order.status === 'SELESAI';
 
           const statusTextColor = isWaiting
-            ? 'text-amber-700'
+            ? 'text-amber-700 dark:text-amber-300'
             : isInProgress
-            ? 'text-indigo-700'
+            ? 'text-indigo-700 dark:text-indigo-300'
             : isReady
-            ? 'text-emerald-700'
+            ? 'text-emerald-700 dark:text-emerald-300'
             : isCompleted
-            ? 'text-slate-500'
-            : 'text-rose-700';
+            ? 'text-slate-600 dark:text-zinc-300'
+            : 'text-rose-700 dark:text-rose-300';
 
           const statusLabel = isWaiting
             ? 'Menunggu'
@@ -221,19 +221,19 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
           return (
             <div
               key={order.id}
-              className={`rounded-xl border border-slate-200 flex flex-col justify-between overflow-hidden ${
-                isCompleted ? 'bg-slate-50/70' : 'bg-white'
+              className={`rounded-2xl matte-surface flex flex-col justify-between overflow-hidden hover:-translate-y-0.5 ${
+                isCompleted ? 'opacity-90' : ''
               }`}
             >
               {/* Card Header: Queue Number, Table, Status */}
-              <div className="px-4 py-3.5 border-b border-slate-100 space-y-2">
+              <div className="px-4 py-3.5 border-b border-slate-100 dark:border-white/[0.08] space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0 text-sm">
-                    <span className="font-mono font-bold text-slate-900 tabular-nums">
+                    <span className="font-mono font-bold text-slate-900 dark:text-white tabular-nums">
                       #{order.queueNumber}
                     </span>
-                    <span className="text-slate-300">·</span>
-                    <span className="text-xs font-medium text-slate-600 truncate">
+                    <span className="text-slate-300 dark:text-zinc-600">·</span>
+                    <span className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">
                       {order.tableOrRoom || 'Meja Umum'}
                     </span>
                   </div>
@@ -244,16 +244,16 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                 </div>
 
                 {/* Customer Meta */}
-                <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                <div className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-zinc-300">
                   <div className="flex items-center gap-1.5 min-w-0 truncate">
-                    <User className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                    <span className="font-medium text-slate-700 truncate">{order.customerName}</span>
+                    <User className="h-3.5 w-3.5 text-slate-400 dark:text-zinc-400 shrink-0" />
+                    <span className="font-medium text-slate-800 dark:text-slate-100 truncate">{order.customerName}</span>
                     {order.customerPhone && (
-                      <span className="text-slate-400 truncate">· {order.customerPhone}</span>
+                      <span className="text-slate-500 dark:text-zinc-400 truncate">· {order.customerPhone}</span>
                     )}
                   </div>
-                  <div className="flex items-center gap-1 font-mono text-[11px] tabular-nums shrink-0">
-                    <Clock className="h-3 w-3 text-slate-400" />
+                  <div className="flex items-center gap-1 font-mono text-[11px] tabular-nums shrink-0 text-slate-500 dark:text-zinc-300">
+                    <Clock className="h-3 w-3 text-slate-400 dark:text-zinc-400" />
                     <span>{order.orderTime}</span>
                   </div>
                 </div>
@@ -261,26 +261,26 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
 
               {/* Card Body: Item List */}
               <div className="px-4 py-3 flex-1 flex flex-col justify-between gap-3">
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-white/[0.08]">
                   {order.items.map((item, idx) => (
                     <div
                       key={idx}
                       className="flex items-start justify-between gap-2 py-2 first:pt-0 last:pb-0"
                     >
                       <div className="flex items-start gap-2 min-w-0">
-                        <span className="font-mono text-xs font-semibold text-slate-500 tabular-nums shrink-0 mt-0.5">
+                        <span className="font-mono text-xs font-semibold text-slate-600 dark:text-zinc-300 tabular-nums shrink-0 mt-0.5">
                           {item.quantity}x
                         </span>
                         <div className="min-w-0">
-                          <p className="text-xs font-medium text-slate-900">{item.productName}</p>
+                          <p className="text-xs font-medium text-slate-900 dark:text-slate-50">{item.productName}</p>
                           {item.notes && (
-                            <p className="text-[11px] text-rose-700 mt-0.5">
+                            <p className="text-[11px] text-rose-700 dark:text-rose-300 mt-0.5">
                               Catatan: {item.notes}
                             </p>
                           )}
                         </div>
                       </div>
-                      <span className="text-xs font-mono text-slate-600 tabular-nums shrink-0">
+                      <span className="text-xs font-mono text-slate-700 dark:text-zinc-200 tabular-nums shrink-0">
                         {formatCurrency(item.price * item.quantity)}
                       </span>
                     </div>
@@ -288,14 +288,14 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                 </div>
 
                 {/* Total & Payment Method */}
-                <div className="pt-2.5 border-t border-slate-100 flex items-end justify-between gap-2">
+                <div className="pt-2.5 border-t border-slate-100 dark:border-white/[0.08] flex items-end justify-between gap-2">
                   <div>
-                    <span className="text-[11px] text-slate-500">Metode bayar</span>
-                    <p className="text-xs font-semibold text-slate-900">{order.paymentMethod}</p>
+                    <span className="text-[11px] text-slate-500 dark:text-zinc-300">Metode bayar</span>
+                    <p className="text-xs font-semibold text-slate-900 dark:text-slate-50">{order.paymentMethod}</p>
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] text-slate-500">Total</span>
-                    <p className="text-sm font-bold font-mono tabular-nums text-slate-900">
+                    <span className="text-[11px] text-slate-500 dark:text-zinc-300">Total</span>
+                    <p className="text-sm font-bold font-mono tabular-nums text-slate-900 dark:text-white">
                       {formatCurrency(order.total)}
                     </p>
                   </div>
@@ -303,14 +303,14 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
               </div>
 
               {/* Card Actions */}
-              <div className="px-3 py-2.5 bg-slate-50/70 border-t border-slate-100 flex items-center gap-1.5">
+              <div className="px-3 py-2.5 bg-slate-50/70 dark:bg-white/[0.04] border-t border-slate-100 dark:border-white/[0.08] flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setSelectedOrderForReceipt(order)}
-                  className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-white/[0.08] border border-slate-200 dark:border-white/[0.14] hover:bg-slate-100 dark:hover:bg-white/[0.14] text-slate-700 dark:text-slate-100 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   title="Lihat & Cetak Struk Antrian Thermal"
                 >
-                  <Receipt className="h-3.5 w-3.5 text-slate-500" />
+                  <Receipt className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
                   <span>Struk</span>
                 </button>
 
@@ -319,7 +319,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                     <button
                       type="button"
                       onClick={() => updateCustomerOrderStatus(order.id, 'DIPROSES')}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <ChefHat className="h-3.5 w-3.5" />
                       <span>Proses</span>
@@ -327,7 +327,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                     <button
                       type="button"
                       onClick={() => transferOrderToPOSCart(order)}
-                      className="inline-flex items-center justify-center gap-1 bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-700 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center justify-center gap-1 bg-white dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/35 hover:bg-emerald-50 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                       title="Muat ke Kasir POS & Bayar"
                     >
                       <Banknote className="h-3.5 w-3.5" />
@@ -341,7 +341,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                     <button
                       type="button"
                       onClick={() => updateCustomerOrderStatus(order.id, 'SIAP')}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Bell className="h-3.5 w-3.5" />
                       <span>Siap saji</span>
@@ -349,7 +349,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                     <button
                       type="button"
                       onClick={() => transferOrderToPOSCart(order)}
-                      className="inline-flex items-center justify-center gap-1 bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-700 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center justify-center gap-1 bg-white dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/35 hover:bg-emerald-50 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                       title="Muat ke Kasir POS & Bayar"
                     >
                       <Banknote className="h-3.5 w-3.5" />
@@ -362,7 +362,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                   <button
                     type="button"
                     onClick={() => updateCustomerOrderStatus(order.id, 'SELESAI', true)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>Selesai & Lunas</span>
@@ -371,13 +371,13 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
 
                 {isCompleted && (
                   <div className="flex-1 flex items-center justify-between text-xs pl-1">
-                    <span className="text-emerald-700 font-medium inline-flex items-center gap-1">
+                    <span className="text-emerald-700 dark:text-emerald-300 font-medium inline-flex items-center gap-1">
                       <Check className="h-3.5 w-3.5" /> Selesai
                     </span>
                     <button
                       type="button"
                       onClick={() => deleteCustomerOrder(order.id)}
-                      className="text-slate-400 hover:text-rose-600 p-1 rounded-md hover:bg-rose-50 transition-colors cursor-pointer"
+                      className="text-slate-400 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-300 p-1 rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors cursor-pointer"
                       title="Hapus dari antrian riwayat"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -391,19 +391,19 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
       </div>
 
       {filteredOrders.length === 0 && (
-        <div className="bg-white rounded-xl p-10 text-center border border-dashed border-slate-300 space-y-2.5">
-          <div className="h-10 w-10 bg-slate-100 text-slate-500 rounded-lg flex items-center justify-center mx-auto">
+        <div className="matte-surface rounded-2xl p-10 text-center border border-dashed border-slate-300 dark:border-white/[0.16] space-y-2.5">
+          <div className="h-10 w-10 bg-slate-100 dark:bg-white/[0.08] text-slate-500 dark:text-zinc-300 rounded-lg flex items-center justify-center mx-auto">
             <CheckCircle2 className="h-5 w-5" />
           </div>
-          <h3 className="text-sm font-semibold text-slate-900">Tidak ada antrian pesanan</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-50">Tidak ada antrian pesanan</h3>
+          <p className="text-xs text-slate-500 dark:text-zinc-300 max-w-sm mx-auto">
             Pesanan yang dikirim pelanggan lewat QR katalog akan langsung muncul di halaman ini.
           </p>
           {onOpenQRModal && (
             <button
               type="button"
               onClick={onOpenQRModal}
-              className="mt-1 inline-flex items-center gap-2 bg-slate-900 text-white px-3.5 py-2 rounded-lg text-xs font-semibold hover:bg-slate-800 transition-colors cursor-pointer"
+              className="mt-1 inline-flex items-center gap-2 bg-slate-900 dark:bg-indigo-600 text-white px-3.5 py-2 rounded-lg text-xs font-semibold hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors cursor-pointer"
             >
               <QrCode className="h-4 w-4" />
               <span>Buka QR Katalog</span>

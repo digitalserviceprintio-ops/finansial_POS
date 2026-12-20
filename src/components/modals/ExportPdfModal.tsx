@@ -500,7 +500,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                 )}
 
                 {/* KPI Summary Strip */}
-                <div className="grid grid-cols-4 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-center">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-center">
                   <div>
                     <p className="text-[8px] font-bold text-slate-500 uppercase">Omzet Masuk</p>
                     <p className="text-[11px] font-black text-emerald-700">{formatCurrency(totalOmzet)}</p>
@@ -528,8 +528,8 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                       <TrendingUp className="h-3.5 w-3.5 text-indigo-600" />
                       <span>Rincian Laba & Rugi (P&L Standar SAK EMKM)</span>
                     </div>
-                    <div className="border border-slate-200 rounded-xl overflow-hidden text-[10px]">
-                      <table className="w-full text-left">
+                    <div className="border border-slate-200 rounded-xl overflow-x-auto text-[10px]">
+                      <table className="w-full min-w-[420px] text-left">
                         <thead className="bg-slate-100 text-slate-700 font-bold">
                           <tr>
                             <th className="p-2">Pos Akuntansi</th>
@@ -585,8 +585,8 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                         Total {filteredExp.length} Catatan
                       </span>
                     </div>
-                    <div className="border border-slate-200 rounded-xl overflow-hidden text-[10px]">
-                      <table className="w-full text-left">
+                    <div className="border border-slate-200 rounded-xl overflow-x-auto text-[10px]">
+                      <table className="w-full min-w-[460px] text-left">
                         <thead className="bg-slate-100 text-slate-700 font-bold">
                           <tr>
                             <th className="p-2">Tanggal</th>
@@ -634,8 +634,8 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                         {topProducts.length} Produk Unggulan
                       </span>
                     </div>
-                    <div className="border border-slate-200 rounded-xl overflow-hidden text-[10px]">
-                      <table className="w-full text-left">
+                    <div className="border border-slate-200 rounded-xl overflow-x-auto text-[10px]">
+                      <table className="w-full min-w-[460px] text-left">
                         <thead className="bg-slate-100 text-slate-700 font-bold">
                           <tr>
                             <th className="p-2 text-center w-8">#</th>
@@ -680,8 +680,8 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                       <span>Sampel Transaksi Penjualan Terpilih ({filteredTrx.length} Nota)</span>
                       <span className="text-[9px] text-slate-500 font-normal">Menampilkan 5 nota terkini</span>
                     </div>
-                    <div className="border border-slate-200 rounded-xl overflow-hidden text-[10px]">
-                      <table className="w-full text-left">
+                    <div className="border border-slate-200 rounded-xl overflow-x-auto text-[10px]">
+                      <table className="w-full min-w-[460px] text-left">
                         <thead className="bg-slate-100 text-slate-700 font-bold">
                           <tr>
                             <th className="p-2">No. Nota</th>

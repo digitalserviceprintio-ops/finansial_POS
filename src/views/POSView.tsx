@@ -253,17 +253,17 @@ export const POSView: React.FC = () => {
   };
 
   return (
-    <div id="pos-view" className="flex flex-col lg:flex-row h-full gap-6 pb-20 lg:pb-0">
+    <div id="pos-view" className={`flex flex-col lg:flex-row h-full gap-4 xl:gap-6 ${cart.length > 0 ? 'pb-16 lg:pb-0' : ''}`}>
       {/* Left side: Product Catalog & Category filters */}
-      <div className="flex-1 flex flex-col space-y-4">
+      <div className="flex-1 min-w-0 flex flex-col space-y-4">
         {/* Compact POS Quick Toolbar */}
-        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="matte-surface rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-base font-bold text-slate-900 tracking-tight">Kasir POS</h1>
-            <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+            <h1 className="text-base font-bold text-slate-900 dark:text-slate-50 tracking-tight">Kasir POS</h1>
+            <p className="text-xs text-slate-600 dark:text-zinc-300 mt-0.5 tabular-nums">
               {filteredProducts.length} produk tersedia
-              <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
-              <span>Pintasan: F2 Scan · F3 Suara · F8 Bayar</span>
+              <span aria-hidden="true" className="hidden md:inline mx-1.5 text-slate-300 dark:text-zinc-600">·</span>
+              <span className="hidden md:inline">Pintasan: F2 Scan · F3 Suara · F8 Bayar</span>
             </p>
           </div>
 
@@ -271,23 +271,23 @@ export const POSView: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsCatalogQRModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] hover:bg-slate-50 dark:hover:bg-white/[0.12] px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-100 transition-colors cursor-pointer whitespace-nowrap"
               title="Tampilkan QR Code Katalog Pelanggan (F4)"
             >
-              <QrCode className="h-3.5 w-3.5 text-slate-500" />
+              <QrCode className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
               <span>QR Katalog</span>
             </button>
 
             <button
               type="button"
               onClick={() => setCurrentTab('orders')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] hover:bg-slate-50 dark:hover:bg-white/[0.12] px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-100 transition-colors cursor-pointer whitespace-nowrap"
               title="Lihat Antrian Pesanan Masuk"
             >
-              <ChefHat className="h-3.5 w-3.5 text-slate-500" />
+              <ChefHat className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
               <span>Antrian</span>
               {activeOrdersCount > 0 && (
-                <span className="ml-0.5 text-xs font-semibold text-amber-700 tabular-nums">
+                <span className="ml-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
                   ({activeOrdersCount})
                 </span>
               )}
@@ -299,14 +299,14 @@ export const POSView: React.FC = () => {
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 isListening
                   ? 'border-rose-600 bg-rose-600 text-white'
-                  : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                  : 'border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] hover:bg-slate-50 dark:hover:bg-white/[0.12] text-slate-700 dark:text-slate-100'
               }`}
               title="Cari Produk dengan Suara (F3)"
             >
               {isListening ? (
                 <Volume2 className="h-3.5 w-3.5" />
               ) : (
-                <Mic className="h-3.5 w-3.5 text-slate-500" />
+                <Mic className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
               )}
               <span>{isListening ? 'Mendengarkan...' : 'Suara'}</span>
             </button>
@@ -314,7 +314,7 @@ export const POSView: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsBarcodeScannerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               title="Scan Barcode Kamera (F2)"
             >
               <ScanLine className="h-3.5 w-3.5" />
@@ -324,10 +324,10 @@ export const POSView: React.FC = () => {
         </div>
 
         {/* Search & Category Filter Bar */}
-        <div className="bg-white rounded-xl p-3.5 border border-slate-200 space-y-3">
+        <div className="matte-surface rounded-2xl p-3.5 space-y-3">
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-zinc-400" />
               <input
                 id="pos-search-product"
                 type="text"
@@ -335,10 +335,10 @@ export const POSView: React.FC = () => {
                 value={posSearchQuery}
                 onChange={(e) => setPosSearchQuery(e.target.value)}
                 onKeyDown={handleSearchKeyDown}
-                className={`w-full rounded-lg border py-2 pl-9 pr-16 text-xs sm:text-sm text-slate-900 focus:border-indigo-700 focus:bg-white focus:outline-none transition-colors ${
+                className={`w-full rounded-lg border py-2 pl-9 pr-16 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-indigo-700 dark:focus:border-indigo-400 focus:bg-white dark:focus:bg-white/[0.1] focus:outline-none transition-colors ${
                   isListening
-                    ? 'border-rose-500 bg-rose-50/40'
-                    : 'border-slate-200 bg-slate-50/70'
+                    ? 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/40'
+                    : 'border-slate-200 dark:border-white/[0.14] bg-slate-50/70 dark:bg-white/[0.06]'
                 }`}
               />
               <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -346,7 +346,7 @@ export const POSView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setPosSearchQuery('')}
-                    className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer rounded hover:bg-slate-200/60"
+                    className="p-1 text-slate-400 hover:text-slate-700 dark:text-zinc-400 dark:hover:text-white cursor-pointer rounded hover:bg-slate-200/60 dark:hover:bg-white/[0.1]"
                     title="Hapus pencarian"
                     aria-label="Hapus pencarian"
                   >
@@ -359,7 +359,7 @@ export const POSView: React.FC = () => {
                   className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                     isListening
                       ? 'bg-rose-600 text-white'
-                      : 'text-slate-500 hover:bg-slate-200/60 hover:text-slate-900'
+                      : 'text-slate-500 dark:text-zinc-300 hover:bg-slate-200/60 dark:hover:bg-white/[0.1] hover:text-slate-900 dark:hover:text-white'
                   }`}
                   title={
                     voiceSupported
@@ -377,10 +377,10 @@ export const POSView: React.FC = () => {
             <button
               id="btn-pos-history-shortcut"
               onClick={() => setCurrentTab('transactions')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors shrink-0 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.12] transition-colors shrink-0 cursor-pointer whitespace-nowrap"
               title="Riwayat Transaksi"
             >
-              <Receipt className="h-3.5 w-3.5 text-slate-500" />
+              <Receipt className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
               <span className="hidden sm:inline">Riwayat</span>
             </button>
           </div>
@@ -396,8 +396,8 @@ export const POSView: React.FC = () => {
                   onClick={() => setSelectedCategory(cat)}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-slate-900 text-white font-semibold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-slate-900 dark:bg-indigo-600 text-white font-semibold'
+                      : 'text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {cat}
@@ -408,12 +408,12 @@ export const POSView: React.FC = () => {
 
           {/* Voice Search Active Status Bar */}
           {isListening && (
-            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900">
+            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-500/40 text-rose-900 dark:text-rose-100">
               <div className="flex items-center gap-2.5 min-w-0">
-                <Mic className="h-4 w-4 text-rose-600 shrink-0" />
+                <Mic className="h-4 w-4 text-rose-600 dark:text-rose-300 shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold leading-tight">Mendengarkan suara...</p>
-                  <p className="text-[11px] text-rose-700 truncate mt-0.5">
+                  <p className="text-[11px] text-rose-700 dark:text-rose-200 truncate mt-0.5">
                     {voiceTranscript ? `"${voiceTranscript}"` : 'Ucapkan nama produk'}
                   </p>
                 </div>
@@ -421,7 +421,7 @@ export const POSView: React.FC = () => {
               <button
                 type="button"
                 onClick={startVoiceSearch}
-                className="px-3 py-1 rounded-md bg-white border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-100 transition-colors shrink-0 cursor-pointer"
+                className="px-3 py-1 rounded-md bg-white dark:bg-rose-900/60 border border-rose-200 dark:border-rose-400/40 text-rose-700 dark:text-rose-100 text-xs font-semibold hover:bg-rose-100 dark:hover:bg-rose-900 transition-colors shrink-0 cursor-pointer"
               >
                 Selesai
               </button>
@@ -432,10 +432,10 @@ export const POSView: React.FC = () => {
         {/* Product Cards Grid */}
         <div className="flex-1 overflow-y-auto">
           {filteredProducts.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
-              <ShoppingBag className="h-10 w-10 text-slate-300 mb-3" />
-              <p className="text-sm font-semibold text-slate-900">Produk tidak ditemukan</p>
-              <p className="text-xs text-slate-500 mt-1 max-w-xs">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 dark:border-white/[0.16] matte-surface p-12 text-center">
+              <ShoppingBag className="h-10 w-10 text-slate-300 dark:text-zinc-500 mb-3" />
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">Produk tidak ditemukan</p>
+              <p className="text-xs text-slate-500 dark:text-zinc-300 mt-1 max-w-xs">
                 Tidak ada produk dengan kata kunci &quot;{posSearchQuery}&quot; pada kategori {selectedCategory}.
               </p>
               <button
@@ -443,13 +443,13 @@ export const POSView: React.FC = () => {
                   setSelectedCategory('Semua');
                   setPosSearchQuery('');
                 }}
-                className="mt-4 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
+                className="mt-4 rounded-lg border border-slate-200 dark:border-white/[0.16] bg-white dark:bg-white/[0.08] px-4 py-2 text-xs font-semibold text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.14] transition-colors cursor-pointer"
               >
                 Reset filter
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-2.5 sm:gap-3.5">
               {filteredProducts.map((product) => {
                 const inCart = cart.find((item) => item.product.id === product.id);
                 const isOutOfStock = product.stock <= 0 || !product.isAvailable;
@@ -465,16 +465,16 @@ export const POSView: React.FC = () => {
                         showToast(`Stok "${product.name}" habis!`, 'warning');
                       }
                     }}
-                    className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border bg-white p-2.5 transition-colors cursor-pointer ${
+                    className={`group relative flex flex-col justify-between overflow-hidden rounded-xl matte-surface matte-card-interactive p-2.5 cursor-pointer ${
                       isOutOfStock
-                        ? 'border-slate-200 opacity-60 cursor-not-allowed'
+                        ? 'opacity-60 cursor-not-allowed'
                         : inCart
-                        ? 'border-indigo-700 ring-1 ring-indigo-700/30'
-                        : 'border-slate-200 hover:border-slate-300'
+                        ? '!border-indigo-500 ring-1 ring-indigo-500/45'
+                        : ''
                     }`}
                   >
                     {/* Image & Stock */}
-                    <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-slate-100 mb-2.5">
+                    <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-slate-100 dark:bg-white/[0.06] mb-2.5">
                       <img
                         src={product.image}
                         alt={product.name}
@@ -489,7 +489,7 @@ export const POSView: React.FC = () => {
                             ? 'bg-rose-700 text-white'
                             : product.stock <= 5
                             ? 'bg-amber-600 text-white'
-                            : 'bg-slate-900/75 text-white'
+                            : 'bg-slate-900/80 text-white'
                         }`}
                       >
                         {product.stock <= 0 ? 'Habis' : `${product.stock}`}
@@ -504,15 +504,15 @@ export const POSView: React.FC = () => {
 
                     {/* Product Info */}
                     <div className="space-y-1">
-                      <h3 className="text-xs font-semibold text-slate-900 line-clamp-1">
+                      <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-50 matte-ink-title line-clamp-1 transition-colors duration-200">
                         {product.name}
                       </h3>
-                      <p className="text-[11px] font-mono text-slate-400">{product.sku}</p>
+                      <p className="text-[11px] font-mono text-slate-500 dark:text-zinc-300 matte-ink-muted transition-colors duration-200">{product.sku}</p>
                       <div className="flex items-baseline justify-between pt-1">
-                        <span className="text-xs sm:text-sm font-bold text-slate-900 tabular-nums">
+                        <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white matte-ink-title tabular-nums transition-colors duration-200">
                           {formatCurrency(product.sellingPrice)}
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-500 dark:text-zinc-300 matte-ink-muted transition-colors duration-200">
                           /{product.unit}
                         </span>
                       </div>
@@ -526,16 +526,16 @@ export const POSView: React.FC = () => {
       </div>
 
       {/* Right side: Active Cart & Checkout Panel */}
-      <div id="pos-cart-panel" className="w-full lg:w-96 flex flex-col rounded-xl border border-slate-200 bg-white scroll-mt-20">
+      <div id="pos-cart-panel" className="w-full lg:w-80 xl:w-96 shrink-0 flex flex-col rounded-2xl matte-surface scroll-mt-20">
         {/* Cart Header */}
-        <div className="p-4 border-b border-slate-100 space-y-3">
+        <div className="p-4 border-b border-slate-100 dark:border-white/[0.08] space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-slate-900">Keranjang</h2>
+            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-50">Keranjang</h2>
             {cart.length > 0 && (
               <button
                 id="btn-clear-cart"
                 onClick={clearCart}
-                className="flex items-center gap-1 text-xs font-medium text-rose-700 hover:text-rose-800 hover:underline cursor-pointer"
+                className="flex items-center gap-1 text-xs font-medium text-rose-700 dark:text-rose-300 hover:text-rose-800 dark:hover:text-rose-200 hover:underline cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Kosongkan</span>
@@ -549,37 +549,37 @@ export const POSView: React.FC = () => {
               type="button"
               id="btn-select-customer-pos"
               onClick={() => setShowCustomerDropdown(!showCustomerDropdown)}
-              className="flex w-full items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200 hover:border-slate-300 cursor-pointer transition-colors text-left"
+              className="flex w-full items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.12] hover:border-slate-300 dark:hover:border-white/[0.22] cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-2 overflow-hidden">
-                <User className="h-4 w-4 text-slate-400 shrink-0" />
+                <User className="h-4 w-4 text-slate-500 dark:text-zinc-300 shrink-0" />
                 <div className="truncate">
-                  <p className="text-xs font-semibold text-slate-900 truncate">
+                  <p className="text-xs font-semibold text-slate-900 dark:text-slate-50 truncate">
                     {selectedCustomer ? selectedCustomer.name : 'Pelanggan Umum'}
                   </p>
-                  <p className="text-[11px] text-slate-500 truncate tabular-nums">
+                  <p className="text-[11px] text-slate-600 dark:text-zinc-300 truncate tabular-nums">
                     {selectedCustomer
                       ? `${selectedCustomer.phone || 'Tanpa no. HP'} · ${selectedCustomer.points || 0} poin`
                       : 'Pilih pelanggan member'}
                   </p>
                 </div>
               </div>
-              <span className="text-[11px] font-medium text-slate-500 shrink-0 pl-2">
+              <span className="text-[11px] font-medium text-slate-600 dark:text-zinc-300 shrink-0 pl-2">
                 {selectedCustomer?.tier || 'Ganti'}
               </span>
             </button>
 
             {showCustomerDropdown && (
-              <div className="absolute top-full left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg space-y-0.5">
+              <div className="absolute top-full left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-[#191C22] p-1.5 shadow-xl space-y-0.5">
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedCustomer(null);
                     setShowCustomerDropdown(false);
                   }}
-                  className="flex w-full items-center gap-2 p-2 rounded-lg text-xs text-slate-700 hover:bg-slate-50 cursor-pointer text-left"
+                  className="flex w-full items-center gap-2 p-2 rounded-lg text-xs text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.08] cursor-pointer text-left"
                 >
-                  <User className="h-3.5 w-3.5 text-slate-400" />
+                  <User className="h-3.5 w-3.5 text-slate-400 dark:text-zinc-400" />
                   <span>Pelanggan Umum</span>
                 </button>
 
@@ -592,19 +592,21 @@ export const POSView: React.FC = () => {
                       setShowCustomerDropdown(false);
                     }}
                     className={`flex w-full items-center justify-between p-2 rounded-lg text-xs cursor-pointer text-left transition-colors ${
-                      selectedCustomer?.id === c.id ? 'bg-slate-100 text-slate-900 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      selectedCustomer?.id === c.id
+                        ? 'bg-slate-100 dark:bg-white/[0.12] text-slate-900 dark:text-white font-semibold'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08]'
                     }`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span className="font-medium truncate">{c.name}</span>
                         {c.tier && (
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-slate-500 dark:text-zinc-400">
                             · {c.tier}
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] text-slate-500 tabular-nums">
+                      <span className="text-[11px] text-slate-500 dark:text-zinc-300 tabular-nums">
                         {c.phone || 'Tanpa no. HP'} · {c.points || 0} poin
                       </span>
                     </div>
@@ -616,18 +618,18 @@ export const POSView: React.FC = () => {
         </div>
 
         {/* Cart Itemized List */}
-        <div className="flex-1 overflow-y-auto divide-y divide-slate-100 min-h-[220px] max-h-[360px]">
+        <div className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.08] min-h-[220px] max-h-[360px]">
           {cart.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center py-10 px-4">
-              <ShoppingBag className="h-9 w-9 text-slate-300 mb-2" />
-              <p className="text-xs font-semibold text-slate-900">Keranjang kosong</p>
-              <p className="text-[11px] text-slate-500 mt-0.5">Pilih produk di katalog atau scan barcode.</p>
+              <ShoppingBag className="h-9 w-9 text-slate-300 dark:text-zinc-500 mb-2" />
+              <p className="text-xs font-semibold text-slate-900 dark:text-slate-50">Keranjang kosong</p>
+              <p className="text-[11px] text-slate-500 dark:text-zinc-300 mt-0.5">Pilih produk di katalog atau scan barcode.</p>
               <button
                 id="btn-scan-empty-cart"
                 onClick={() => setIsBarcodeScannerOpen(true)}
-                className="mt-3.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
+                className="mt-3.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.12] transition-colors cursor-pointer"
               >
-                <ScanLine className="h-3.5 w-3.5 text-slate-500" />
+                <ScanLine className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
                 <span>Scan barcode</span>
               </button>
             </div>
@@ -641,29 +643,29 @@ export const POSView: React.FC = () => {
                 <img
                   src={item.product.image}
                   alt={item.product.name}
-                  className="h-11 w-11 rounded-lg object-cover bg-slate-100 shrink-0"
+                  className="h-11 w-11 rounded-lg object-cover bg-slate-100 dark:bg-white/[0.08] shrink-0"
                   referrerPolicy="no-referrer"
                 />
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-xs font-semibold text-slate-900 truncate">{item.product.name}</h4>
-                  <p className="text-[11px] text-slate-500 tabular-nums mt-0.5">
+                  <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-50 truncate">{item.product.name}</h4>
+                  <p className="text-[11px] text-slate-600 dark:text-zinc-300 tabular-nums mt-0.5">
                     {formatCurrency(item.product.sellingPrice)}
                   </p>
                 </div>
-                <div className="flex items-center gap-1 bg-slate-100 rounded-lg p-0.5 shrink-0">
+                <div className="flex items-center gap-1 bg-slate-100 dark:bg-white/[0.08] rounded-lg p-0.5 shrink-0">
                   <button
                     id={`cart-minus-${item.product.id}`}
                     onClick={() => updateCartQuantity(item.product.id, item.quantity - 1)}
-                    className="h-6 w-6 flex items-center justify-center rounded-md text-slate-600 hover:bg-white hover:text-slate-900 transition-colors cursor-pointer"
+                    className="h-6 w-6 flex items-center justify-center rounded-md text-slate-600 dark:text-zinc-200 hover:bg-white dark:hover:bg-white/[0.14] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                     title={item.quantity === 1 ? 'Hapus item' : 'Kurangi jumlah'}
                   >
-                    {item.quantity === 1 ? <Trash2 className="h-3 w-3 text-rose-600" /> : <Minus className="h-3 w-3" />}
+                    {item.quantity === 1 ? <Trash2 className="h-3 w-3 text-rose-600 dark:text-rose-400" /> : <Minus className="h-3 w-3" />}
                   </button>
-                  <span className="w-6 text-center text-xs font-semibold text-slate-900 tabular-nums">{item.quantity}</span>
+                  <span className="w-6 text-center text-xs font-semibold text-slate-900 dark:text-white tabular-nums">{item.quantity}</span>
                   <button
                     id={`cart-plus-${item.product.id}`}
                     onClick={() => updateCartQuantity(item.product.id, item.quantity + 1)}
-                    className="h-6 w-6 flex items-center justify-center rounded-md text-slate-600 hover:bg-white hover:text-slate-900 transition-colors cursor-pointer"
+                    className="h-6 w-6 flex items-center justify-center rounded-md text-slate-600 dark:text-zinc-200 hover:bg-white dark:hover:bg-white/[0.14] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                     title="Tambah jumlah"
                   >
                     <Plus className="h-3 w-3" />
@@ -675,19 +677,19 @@ export const POSView: React.FC = () => {
         </div>
 
         {/* Bill Calculations & Payment Trigger */}
-        <div className="p-4 border-t border-slate-100 bg-slate-50/70 space-y-3 rounded-b-xl">
+        <div className="p-4 border-t border-slate-100 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.04] space-y-3 rounded-b-2xl">
           <div className="space-y-1.5 text-xs tabular-nums">
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-slate-600 dark:text-zinc-300">
               <span>Subtotal ({totalItemsCount} item)</span>
-              <span className="font-medium text-slate-900">{formatCurrency(subtotal)}</span>
+              <span className="font-medium text-slate-900 dark:text-slate-50">{formatCurrency(subtotal)}</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-slate-600 dark:text-zinc-300">
               <span>Pajak ({Math.round(effectiveTaxRate * 100)}%)</span>
-              <span className="font-medium text-slate-900">{formatCurrency(tax)}</span>
+              <span className="font-medium text-slate-900 dark:text-slate-50">{formatCurrency(tax)}</span>
             </div>
-            <div className="border-t border-slate-200 pt-2.5 flex justify-between items-baseline">
-              <span className="text-sm font-semibold text-slate-900">Total</span>
-              <span className="text-lg font-bold text-slate-900">{formatCurrency(total)}</span>
+            <div className="border-t border-slate-200 dark:border-white/[0.1] pt-2.5 flex justify-between items-baseline">
+              <span className="text-sm font-semibold text-slate-900 dark:text-white">Total</span>
+              <span className="text-lg font-bold text-slate-900 dark:text-white">{formatCurrency(total)}</span>
             </div>
           </div>
 
@@ -696,7 +698,7 @@ export const POSView: React.FC = () => {
               id="pos-pay-transfer-btn"
               disabled={cart.length === 0}
               onClick={() => handleQuickPay('Transfer Bank')}
-              className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 dark:border-white/[0.18] bg-white dark:bg-white/[0.08] py-2.5 text-xs font-semibold text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.14] disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <Building2 className="h-3.5 w-3.5" />
               <span>Transfer</span>
@@ -705,7 +707,7 @@ export const POSView: React.FC = () => {
               id="pos-pay-cash-btn"
               disabled={cart.length === 0}
               onClick={() => handleQuickPay('Tunai')}
-              className="flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 dark:bg-indigo-600 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 dark:hover:bg-indigo-500 disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <Banknote className="h-3.5 w-3.5" />
               <span>Bayar</span>
@@ -714,9 +716,9 @@ export const POSView: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating Bottom Quick Cart Bar for Mobile (compact to respect 15% sticky cap) */}
+      {/* Floating Bottom Quick Cart Bar for Mobile (clears Spring Lift dock cleanly) */}
       {cart.length > 0 && (
-        <div className="fixed bottom-16 left-0 right-0 lg:hidden z-30 flex items-center justify-between gap-3 px-4 py-2.5 bg-slate-900 text-white border-t border-slate-800">
+        <div className="fixed bottom-[calc(5.65rem+env(safe-area-inset-bottom))] inset-x-3 sm:max-w-lg sm:mx-auto lg:hidden z-30 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white border border-slate-700/80 shadow-xl">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="text-xs font-medium text-slate-300 tabular-nums shrink-0">
               {totalItemsCount} item

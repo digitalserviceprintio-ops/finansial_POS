@@ -139,29 +139,29 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
         onClick={() => setShowCalendarPopover(!showCalendarPopover)}
         className={`flex items-center gap-1.5 sm:gap-2 rounded-lg border px-2 sm:px-2.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
           showCalendarPopover
-            ? 'border-slate-400 bg-slate-100 text-slate-900'
-            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            ? 'border-slate-400 dark:border-white/[0.25] bg-slate-100 dark:bg-white/[0.12] text-slate-900 dark:text-white'
+            : 'border-slate-200 dark:border-white/[0.12] bg-white dark:bg-white/[0.06] text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.1]'
         }`}
         title="Klik untuk membuka Kalender & Rekap Transaksi"
       >
         <div className="flex items-center gap-1.5 font-mono tabular-nums">
-          <Clock className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-          <span className="text-xs font-semibold text-slate-900">
+          <Clock className="h-3.5 w-3.5 text-slate-400 dark:text-zinc-300 shrink-0" />
+          <span className="text-xs font-semibold text-slate-900 dark:text-white">
             {hours}:{minutes}
-            <span className="text-[11px] text-slate-400 font-normal hidden md:inline">:{seconds}</span>
+            <span className="text-[11px] text-slate-500 dark:text-zinc-300 font-normal hidden md:inline">:{seconds}</span>
           </span>
         </div>
 
-        <div className="h-3.5 w-px bg-slate-200 hidden sm:block"></div>
+        <div className="h-3.5 w-px bg-slate-200 dark:bg-white/[0.14] hidden sm:block"></div>
 
-        <div className="hidden sm:flex items-center gap-1 text-xs font-medium text-slate-600">
-          <CalendarIcon className="h-3.5 w-3.5 text-slate-400 hidden md:inline shrink-0" />
+        <div className="hidden sm:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-zinc-200">
+          <CalendarIcon className="h-3.5 w-3.5 text-slate-400 dark:text-zinc-300 hidden md:inline shrink-0" />
           <span className="truncate max-w-[120px] md:max-w-none">
             {compact ? dateFormattedIndo : `${dayNameIndo}, ${dateFormattedIndo}`}
           </span>
         </div>
 
-        <span className="hidden 2xl:inline text-[11px] font-medium text-slate-400">
+        <span className="hidden 2xl:inline text-[11px] font-medium text-slate-500 dark:text-zinc-400">
           WIB
         </span>
       </button>
@@ -174,17 +174,17 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
             onClick={() => setShowCalendarPopover(false)}
           />
 
-          <div className="fixed sm:absolute right-3 sm:right-0 top-16 sm:top-full mt-2 z-50 w-[calc(100vw-1.5rem)] sm:w-80 max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-xl animate-in fade-in slide-in-from-top-1 duration-150">
+          <div className="fixed left-3 right-3 sm:left-auto sm:absolute sm:right-0 top-16 sm:top-full mt-2 z-50 sm:w-80 sm:max-w-sm max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-slate-200 dark:border-white/[0.12] bg-white dark:bg-[#17191F] p-4 shadow-xl animate-in fade-in slide-in-from-top-1 duration-150">
             {/* Popover Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.08] pb-3">
               <div>
                 <div className="flex items-center gap-1.5 font-mono tabular-nums">
-                  <span className="text-base font-bold text-slate-900">
+                  <span className="text-base font-bold text-slate-900 dark:text-white">
                     {hours}:{minutes}:{seconds}
                   </span>
-                  <span className="text-[11px] font-medium text-slate-500">WIB</span>
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-300">WIB</span>
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-600 dark:text-zinc-300 mt-0.5">
                   {dayNameIndo}, {dateFormattedIndo}
                 </p>
               </div>
@@ -192,7 +192,7 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
               <button
                 id="close-calendar-popover"
                 onClick={() => setShowCalendarPopover(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+                className="rounded-lg p-1.5 text-slate-400 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-white/[0.08] hover:text-slate-700 dark:hover:text-white transition-colors cursor-pointer"
                 aria-label="Tutup kalender"
               >
                 <X className="h-4 w-4" />
@@ -201,27 +201,27 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
 
             {/* Calendar Controls */}
             <div className="mt-3 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-900">
+              <span className="text-xs font-semibold text-slate-900 dark:text-slate-50">
                 {monthNames[currentMonth]} {currentYear}
               </span>
 
               <div className="flex items-center gap-1">
                 <button
                   onClick={goToToday}
-                  className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+                  className="rounded-md bg-slate-100 dark:bg-white/[0.08] px-2 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-white/[0.14] transition-colors cursor-pointer"
                 >
                   Hari Ini
                 </button>
                 <button
                   onClick={prevMonth}
-                  className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                  className="rounded-md p-1 text-slate-500 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                   title="Bulan Sebelumnya"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button
                   onClick={nextMonth}
-                  className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                  className="rounded-md p-1 text-slate-500 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                   title="Bulan Berikutnya"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -235,7 +235,7 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
                 <div
                   key={d}
                   className={`text-[11px] font-medium py-1 ${
-                    i === 0 ? 'text-rose-600' : i === 5 ? 'text-emerald-700' : 'text-slate-400'
+                    i === 0 ? 'text-rose-600 dark:text-rose-300' : i === 5 ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-500 dark:text-zinc-400'
                   }`}
                 >
                   {d}
@@ -257,15 +257,15 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
                     onClick={() => inspectDay(dayNumber)}
                     className={`relative flex flex-col items-center justify-center h-8 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                       isCurrentToday
-                        ? 'bg-slate-900 text-white font-semibold'
-                        : 'hover:bg-slate-100 text-slate-700'
+                        ? 'bg-slate-900 dark:bg-indigo-600 text-white font-semibold'
+                        : 'hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-100'
                     }`}
                   >
                     <span>{dayNumber}</span>
                     {hasTrx && (
                       <span
                         className={`absolute bottom-1 h-1 w-1 rounded-full ${
-                          isCurrentToday ? 'bg-emerald-400' : 'bg-emerald-600'
+                          isCurrentToday ? 'bg-emerald-300' : 'bg-emerald-600 dark:bg-emerald-400'
                         }`}
                       />
                     )}
@@ -276,24 +276,24 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
 
             {/* Day Inspection Box */}
             {selectedDayDetail ? (
-              <div className="mt-3 rounded-lg bg-slate-50 p-3 border border-slate-200 space-y-1 text-xs tabular-nums">
+              <div className="mt-3 rounded-lg bg-slate-50 dark:bg-white/[0.05] p-3 border border-slate-200 dark:border-white/[0.1] space-y-1 text-xs tabular-nums">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-slate-900 dark:text-white">
                     {selectedDayDetail.dateStr}
                   </span>
-                  <span className="text-[11px] font-medium text-emerald-700">
+                  <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
                     {selectedDayDetail.count} transaksi
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-slate-600">
+                <div className="flex items-center justify-between text-slate-600 dark:text-zinc-300">
                   <span>Omset penjualan</span>
-                  <span className="font-mono font-semibold text-slate-900">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-white">
                     {formatCurrency(selectedDayDetail.totalSales)}
                   </span>
                 </div>
               </div>
             ) : (
-              <p className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
+              <p className="mt-3 pt-2.5 border-t border-slate-100 dark:border-white/[0.08] text-[11px] text-slate-500 dark:text-zinc-300">
                 Titik hijau menandakan tanggal dengan transaksi kasir.
               </p>
             )}

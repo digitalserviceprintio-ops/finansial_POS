@@ -267,8 +267,8 @@ export const Sidebar: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-xs lg:hidden"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[45] bg-slate-950/45 backdrop-blur-xs lg:hidden"
             onClick={() => setIsSidebarOpen(false)}
             aria-hidden="true"
           />
@@ -277,13 +277,17 @@ export const Sidebar: React.FC = () => {
 
       <aside
         id="main-sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col justify-between border-r backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:sticky lg:top-16 lg:z-30 lg:h-[calc(100vh-4rem)]
-          bg-white/78 border-white/85 shadow-[inset_-1px_0_0_rgba(255,255,255,0.9),0_18px_45px_-20px_rgba(15,23,42,0.18)]
-          dark:bg-slate-900/78 dark:border-slate-800/80 dark:shadow-[inset_-1px_0_0_rgba(255,255,255,0.04),0_18px_45px_-20px_rgba(0,0,0,0.72)]
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col justify-between shrink-0 backdrop-blur-2xl
+          transition-[width,transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width,transform]
+          border-r lg:relative lg:inset-auto lg:z-30 lg:h-full lg:rounded-2xl lg:border
+          bg-white/88 border-white/90 shadow-[0_18px_45px_-18px_rgba(15,23,42,0.22)]
+          lg:bg-white/80 lg:border-white/90 lg:shadow-[0_10px_30px_-16px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)]
+          dark:bg-[#13151A]/94 dark:border-white/[0.08] dark:shadow-[0_18px_45px_-18px_rgba(0,0,0,0.8)]
+          lg:dark:bg-[#14161B]/88 lg:dark:border-white/[0.085] lg:dark:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)]
           ${
             isSidebarOpen
               ? 'w-[264px] max-w-[85vw] translate-x-0 lg:w-[252px]'
-              : 'w-[264px] max-w-[85vw] -translate-x-full pointer-events-none lg:translate-x-0 lg:pointer-events-auto lg:w-[74px]'
+              : 'w-[264px] max-w-[85vw] -translate-x-full pointer-events-none lg:translate-x-0 lg:pointer-events-auto lg:w-[72px]'
           }`}
       >
         {/* Mobile Drawer Header */}
@@ -337,8 +341,8 @@ export const Sidebar: React.FC = () => {
 
         {/* Scrollable Navigation Content */}
         <div
-          className={`flex-1 min-h-0 p-3 space-y-2 ${
-            isCollapsed ? 'lg:overflow-visible overflow-y-auto no-scrollbar' : 'overflow-y-auto no-scrollbar'
+          className={`flex-1 min-h-0 p-3 space-y-1.5 ${
+            isCollapsed ? 'lg:p-2.5 lg:space-y-1 lg:overflow-visible overflow-y-auto no-scrollbar' : 'overflow-y-auto no-scrollbar'
           }`}
         >
           {/* Primary Quick Action: Buka Kasir */}
@@ -543,7 +547,9 @@ export const Sidebar: React.FC = () => {
                           transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                           onMouseEnter={() => handleFlyoutEnter(entry.id)}
                           onMouseLeave={handleFlyoutLeave}
-                          className="hidden lg:block absolute left-full top-0 ml-3 z-[70] w-52 rounded-2xl p-2 border backdrop-blur-2xl bg-white/90 border-white/90 shadow-[0_20px_44px_-16px_rgba(15,23,42,0.24)] dark:bg-slate-900/92 dark:border-slate-700/80 dark:shadow-[0_20px_44px_-16px_rgba(0,0,0,0.7)]"
+                          className={`hidden lg:block absolute left-full ml-3 z-[70] w-52 rounded-2xl p-2 border backdrop-blur-2xl bg-white/92 border-white/90 shadow-[0_20px_44px_-16px_rgba(15,23,42,0.24)] dark:bg-slate-900/94 dark:border-slate-700/80 dark:shadow-[0_20px_44px_-16px_rgba(0,0,0,0.7)] ${
+                            entry.id === 'integrations' ? 'bottom-0' : 'top-0'
+                          }`}
                         >
                           <div className="px-2.5 py-1.5 text-[11px] font-semibold text-slate-400 border-b border-slate-200/70 dark:border-slate-800 mb-1">
                             {entry.label}
@@ -672,10 +678,14 @@ export const Sidebar: React.FC = () => {
         </div>
 
         {/* Bottom Utility Controls & Light/Dark Switch */}
-        <div className="border-t border-slate-200/70 dark:border-slate-800/80 p-3 space-y-1 shrink-0">
+        <div
+          className={`border-t border-slate-200/70 dark:border-slate-800/80 space-y-0.5 shrink-0 ${
+            isCollapsed ? 'p-3 lg:p-2.5' : 'p-3'
+          }`}
+        >
           {/* Light / Dark Segmented Switch */}
           <div
-            className="relative mb-2"
+            className="relative mb-1.5"
             onMouseEnter={() => isCollapsed && setHoveredItemId('__theme__')}
             onMouseLeave={() => setHoveredItemId(null)}
           >

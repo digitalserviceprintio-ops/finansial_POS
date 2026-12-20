@@ -121,17 +121,17 @@ export const GoogleAppsScriptView: React.FC = () => {
   return (
     <div className="space-y-5 pb-12 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5">
+      <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-indigo-700 dark:text-indigo-300">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-slate-900">
+              <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
                 Google Spreadsheet
               </h1>
-              <p className="text-xs text-slate-600 mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-zinc-300 mt-0.5">
                 Catat transaksi, produk, biaya, dan antrian pesanan langsung ke Google Sheets lewat Apps Script.
               </p>
             </div>
@@ -140,17 +140,17 @@ export const GoogleAppsScriptView: React.FC = () => {
           <div className="flex items-center gap-2 text-xs font-medium shrink-0">
             <span
               className={`h-2 w-2 rounded-full ${
-                isConnected ? 'bg-emerald-600' : 'bg-amber-500'
+                isConnected ? 'bg-emerald-600 dark:bg-emerald-400' : 'bg-amber-500'
               }`}
             />
-            <span className={isConnected ? 'text-emerald-700' : 'text-slate-600'}>
+            <span className={isConnected ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-zinc-300'}>
               {isConnected ? 'Terhubung' : 'Belum terhubung'}
             </span>
           </div>
         </div>
 
         {/* Sub-navigation */}
-        <div className="mt-5 flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1 w-fit">
+        <div className="mt-5 flex flex-wrap gap-1 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-900 p-1 w-fit">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -158,8 +158,8 @@ export const GoogleAppsScriptView: React.FC = () => {
               onClick={() => setActiveSubTab(tab.id)}
               className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeSubTab === tab.id
-                  ? 'bg-white text-indigo-700 border border-slate-200'
-                  : 'text-slate-600 hover:text-slate-900 border border-transparent'
+                  ? 'bg-white dark:bg-zinc-800 text-indigo-700 dark:text-white border border-slate-200 dark:border-zinc-700'
+                  : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border border-transparent'
               }`}
             >
               {tab.icon}
@@ -174,19 +174,19 @@ export const GoogleAppsScriptView: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-5">
             {/* Connection Card */}
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-5">
               <div className="flex items-center gap-2">
-                <Database className="h-4 w-4 text-slate-600" />
-                <h2 className="text-sm font-bold text-slate-900">
+                <Database className="h-4 w-4 text-slate-600 dark:text-zinc-300" />
+                <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   Alamat Web App Apps Script
                 </h2>
               </div>
-              <p className="text-xs text-slate-600 mt-1">
+              <p className="text-xs text-slate-600 dark:text-zinc-300 mt-1">
                 Tempel URL Web App hasil deploy dari Google Apps Script agar data bisa dikirim ke spreadsheet Anda.
               </p>
 
               <div className="mt-4 space-y-2">
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-xs font-medium text-slate-700 dark:text-zinc-200">
                   URL Web App (berakhiran /exec)
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -195,13 +195,13 @@ export const GoogleAppsScriptView: React.FC = () => {
                     value={inputUrl}
                     onChange={(e) => setInputUrl(e.target.value)}
                     placeholder="https://script.google.com/macros/s/.../exec"
-                    className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+                    className="flex-1 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-indigo-700 focus:outline-none"
                   />
                   <div className="flex gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={handleSaveConfig}
-                      className="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+                      className="rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-semibold text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-200 whitespace-nowrap cursor-pointer"
                     >
                       Simpan
                     </button>

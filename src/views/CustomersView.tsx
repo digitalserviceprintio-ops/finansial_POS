@@ -302,14 +302,14 @@ export const CustomersView: React.FC = () => {
   };
 
   return (
-    <div id="customers-view" className="space-y-5 pb-20 lg:pb-0">
+    <div id="customers-view" className="space-y-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
             Pelanggan
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 dark:text-zinc-300 mt-1">
             Simpan kontak pelanggan, pantau total belanja, poin, dan catatan bon atau piutang.
           </p>
         </div>
@@ -319,10 +319,10 @@ export const CustomersView: React.FC = () => {
             id="btn-export-customers"
             type="button"
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-zinc-100 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             title="Unduh CSV daftar pelanggan"
           >
-            <Download className="h-3.5 w-3.5 text-slate-500" />
+            <Download className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
             <span>Unduh CSV</span>
           </button>
 
@@ -340,44 +340,46 @@ export const CustomersView: React.FC = () => {
 
       {/* Summary KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="bg-white rounded-xl p-4 border border-slate-200">
-          <p className="text-xs font-medium text-slate-500">Jumlah pelanggan</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">{totalCustomers}</p>
-          <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+        <div className="bg-white dark:bg-[#15171C] rounded-xl p-4 border border-slate-200 dark:border-zinc-800">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Jumlah pelanggan</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">{totalCustomers}</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
             {vipGoldCount} level VIP / Gold
           </p>
         </div>
 
-        <div className="bg-white rounded-xl p-4 border border-slate-200">
-          <p className="text-xs font-medium text-slate-500">Total belanja</p>
-          <p className="mt-1.5 text-xl font-bold text-slate-900 tabular-nums truncate">
+        <div className="bg-white dark:bg-[#15171C] rounded-xl p-4 border border-slate-200 dark:border-zinc-800">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Total belanja</p>
+          <p className="mt-1.5 text-xl font-bold text-slate-900 dark:text-white tabular-nums truncate">
             {formatCurrency(totalSpentAll)}
           </p>
-          <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
             Rata-rata {formatCurrency(avgSpendPerCustomer)} / orang
           </p>
         </div>
 
-        <div className="bg-white rounded-xl p-4 border border-slate-200">
-          <p className="text-xs font-medium text-slate-500">Poin beredar</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">{totalPoints}</p>
-          <p className="text-[11px] text-slate-500 mt-0.5">1 poin tiap belanja Rp 10.000</p>
+        <div className="bg-white dark:bg-[#15171C] rounded-xl p-4 border border-slate-200 dark:border-zinc-800">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Poin beredar</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">{totalPoints}</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">1 poin tiap belanja Rp 10.000</p>
         </div>
 
         <div
           className={`rounded-xl p-4 border ${
-            totalDebt > 0 ? 'bg-red-50/40 border-red-200' : 'bg-white border-slate-200'
+            totalDebt > 0
+              ? 'bg-red-50/40 dark:bg-red-950/30 border-red-200 dark:border-red-500/40'
+              : 'bg-white dark:bg-[#15171C] border-slate-200 dark:border-zinc-800'
           }`}
         >
-          <p className="text-xs font-medium text-slate-500">Total piutang</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Total piutang</p>
           <p
             className={`mt-1.5 text-xl font-bold tabular-nums truncate ${
-              totalDebt > 0 ? 'text-red-700' : 'text-slate-900'
+              totalDebt > 0 ? 'text-red-700 dark:text-red-400' : 'text-slate-900 dark:text-white'
             }`}
           >
             {formatCurrency(totalDebt)}
           </p>
-          <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
             {debtorsCount} pelanggan belum lunas
           </p>
         </div>

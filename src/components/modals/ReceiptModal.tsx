@@ -602,7 +602,7 @@ DelPOS • powered by microdata2r system`;
           </div>
 
           {/* Multi-channel Share & Actions */}
-          <div className="grid grid-cols-4 gap-1.5 pt-3 border-t border-slate-100">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-3 border-t border-slate-100">
             <button
               onClick={handleCopyText}
               className="flex flex-col items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"

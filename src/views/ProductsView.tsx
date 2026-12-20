@@ -92,30 +92,30 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
   };
 
   return (
-    <div id="products-view" className="space-y-5 pb-20 lg:pb-0">
+    <div id="products-view" className="space-y-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-lg sm:text-xl font-semibold text-slate-900 tracking-tight">
+          <h1 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
             Produk & Stok
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5 tabular-nums">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 mt-0.5 tabular-nums">
             {products.length} item terdaftar dalam katalog POS kasir.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             id="btn-manage-categories"
             onClick={() => setCurrentTab('categories')}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] px-3 py-2 text-xs font-medium text-slate-800 dark:text-zinc-100 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Kategori ({appCategories.length})</span>
           </button>
           <button
             id="add-product-btn"
             onClick={onOpenAddModal}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-semibold text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer whitespace-nowrap"
           >
             <Plus className="h-4 w-4" />
             <span>Tambah Produk</span>
@@ -127,16 +127,16 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
       {lowStockAlertProducts.length > 0 && (
         <div
           id="min-stock-alert-banner"
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-amber-200 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-amber-900 dark:text-amber-100"
         >
           <div className="flex items-start sm:items-center gap-3">
-            <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5 sm:mt-0" />
+            <AlertTriangle className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
             <div className="text-xs">
-              <p className="font-semibold text-amber-950">
+              <p className="font-semibold text-amber-950 dark:text-amber-100">
                 {lowStockAlertProducts.length} produk berada di batas stok minimum
                 {outOfStockCount > 0 ? ` (${outOfStockCount} habis)` : ''}
               </p>
-              <p className="text-amber-800 mt-0.5">
+              <p className="text-amber-800 dark:text-amber-200/90 mt-0.5">
                 Segera lakukan pengisian ulang agar transaksi kasir tidak terganggu.
               </p>
             </div>
@@ -147,7 +147,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               stockFilter === 'low'
                 ? 'bg-amber-800 text-white'
-                : 'bg-white border border-amber-300 text-amber-900 hover:bg-amber-100'
+                : 'bg-white dark:bg-amber-900/50 border border-amber-300 dark:border-amber-500/50 text-amber-900 dark:text-amber-100 hover:bg-amber-100 dark:hover:bg-amber-900/70'
             }`}
           >
             {stockFilter === 'low' ? 'Tampilkan semua' : 'Lihat stok kritis'}
@@ -158,14 +158,14 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
       {/* Filter & Toolbar */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-zinc-400" />
           <input
             id="inventory-search"
             type="text"
             placeholder="Cari nama atau SKU..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
+            className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 pl-9 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
           />
         </div>
 
@@ -173,10 +173,10 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
           id="inventory-category-select"
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
-          className="w-full rounded-lg border border-slate-200 bg-white py-2 px-3 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 px-3 text-xs font-medium text-slate-800 dark:text-zinc-100 focus:border-indigo-500 focus:outline-none"
         >
           {categoryOptions.map((c) => (
-            <option key={c} value={c}>
+            <option key={c} value={c} className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">
               Kategori: {c}
             </option>
           ))}
@@ -186,34 +186,34 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
           id="inventory-stock-select"
           value={stockFilter}
           onChange={(e) => setStockFilter(e.target.value as 'all' | 'available' | 'low' | 'empty')}
-          className="w-full rounded-lg border border-slate-200 bg-white py-2 px-3 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 px-3 text-xs font-medium text-slate-800 dark:text-zinc-100 focus:border-indigo-500 focus:outline-none"
         >
-          <option value="all">Semua stok ({products.length})</option>
-          <option value="low">Menipis / habis ({lowStockAlertProducts.length})</option>
-          <option value="empty">Stok habis ({outOfStockCount})</option>
-          <option value="available">Stok aman ({products.length - lowStockAlertProducts.length})</option>
+          <option value="all" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Semua stok ({products.length})</option>
+          <option value="low" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Menipis / habis ({lowStockAlertProducts.length})</option>
+          <option value="empty" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Stok habis ({outOfStockCount})</option>
+          <option value="available" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Stok aman ({products.length - lowStockAlertProducts.length})</option>
         </select>
 
         <select
           id="inventory-sort-select"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as any)}
-          className="w-full rounded-lg border border-slate-200 bg-white py-2 px-3 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 px-3 text-xs font-medium text-slate-800 dark:text-zinc-100 focus:border-indigo-500 focus:outline-none"
         >
-          <option value="name">Urut: Nama (A - Z)</option>
-          <option value="stock">Urut: Stok terendah</option>
-          <option value="price_asc">Urut: Harga terendah</option>
-          <option value="price_desc">Urut: Harga tertinggi</option>
-          <option value="sold">Urut: Terlaris</option>
+          <option value="name" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Urut: Nama (A - Z)</option>
+          <option value="stock" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Urut: Stok terendah</option>
+          <option value="price_asc" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Urut: Harga terendah</option>
+          <option value="price_desc" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Urut: Harga tertinggi</option>
+          <option value="sold" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Urut: Terlaris</option>
         </select>
       </div>
 
       {/* Product Data Table */}
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div className="bg-white dark:bg-[#15171C] rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-500">
+              <tr className="border-b border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/90 text-slate-600 dark:text-zinc-300">
                 <th className="py-2.5 px-4 font-medium">Produk</th>
                 <th className="py-2.5 px-4 font-medium">SKU</th>
                 <th className="py-2.5 px-4 font-medium text-right">Harga beli</th>
@@ -224,13 +224,13 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                 <th className="py-2.5 px-4 font-medium text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-zinc-800/80">
               {sortedProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-10 text-center text-slate-500">
-                    <Package className="h-7 w-7 mx-auto mb-2 text-slate-300" />
-                    <p className="font-medium text-xs text-slate-700">Tidak ada produk yang cocok</p>
-                    <p className="text-[11px] mt-0.5">Coba sesuaikan filter pencarian Anda.</p>
+                  <td colSpan={8} className="py-10 text-center text-slate-600 dark:text-zinc-300">
+                    <Package className="h-7 w-7 mx-auto mb-2 text-slate-400 dark:text-zinc-500" />
+                    <p className="font-medium text-xs text-slate-800 dark:text-zinc-100">Tidak ada produk yang cocok</p>
+                    <p className="text-[11px] mt-0.5 text-slate-500 dark:text-zinc-400">Coba sesuaikan filter pencarian Anda.</p>
                   </td>
                 </tr>
               ) : (
@@ -246,10 +246,10 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                       key={prod.id}
                       className={`transition-colors ${
                         isOutOfStock
-                          ? 'bg-rose-50/40 hover:bg-rose-50/70'
+                          ? 'bg-rose-50/40 dark:bg-rose-950/25 hover:bg-rose-50/70 dark:hover:bg-rose-950/40'
                           : isUnderMinLimit
-                          ? 'bg-amber-50/30 hover:bg-amber-50/60'
-                          : 'hover:bg-slate-50/70'
+                          ? 'bg-amber-50/30 dark:bg-amber-950/20 hover:bg-amber-50/60 dark:hover:bg-amber-950/35'
+                          : 'hover:bg-slate-50/70 dark:hover:bg-zinc-800/50'
                       }`}
                     >
                       <td className="py-3 px-4">
@@ -257,48 +257,48 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                           <img
                             src={prod.image}
                             alt={prod.name}
-                            className="h-9 w-9 rounded-lg object-cover bg-slate-100 shrink-0"
+                            className="h-9 w-9 rounded-lg object-cover bg-slate-100 dark:bg-zinc-800 shrink-0"
                             referrerPolicy="no-referrer"
                           />
                           <div className="min-w-0">
-                            <p className="font-medium text-slate-900 line-clamp-1">{prod.name}</p>
-                            <span className="text-[11px] text-slate-500">{prod.category}</span>
+                            <p className="font-medium text-slate-900 dark:text-white line-clamp-1">{prod.name}</p>
+                            <span className="text-[11px] text-slate-600 dark:text-zinc-300">{prod.category}</span>
                           </div>
                         </div>
                       </td>
 
-                      <td className="py-3 px-4 font-mono text-slate-500 whitespace-nowrap">{prod.sku}</td>
+                      <td className="py-3 px-4 font-mono text-slate-600 dark:text-zinc-300 whitespace-nowrap">{prod.sku}</td>
 
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-500 whitespace-nowrap">
+                      <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-600 dark:text-zinc-300 whitespace-nowrap">
                         {formatCurrency(prod.purchasePrice)}
                       </td>
 
-                      <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-slate-900 whitespace-nowrap">
+                      <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         {formatCurrency(prod.sellingPrice)}
                       </td>
 
                       <td className="py-3 px-4 text-right tabular-nums whitespace-nowrap">
-                        <span className="font-mono font-medium text-emerald-700">{marginPercent}%</span>
-                        <span className="block text-[11px] font-mono text-slate-400">
+                        <span className="font-mono font-medium text-emerald-700 dark:text-emerald-400">{marginPercent}%</span>
+                        <span className="block text-[11px] font-mono text-slate-500 dark:text-zinc-400">
                           +{formatCurrency(marginRp)}
                         </span>
                       </td>
 
                       <td className="py-3 px-4">
                         {quickRestockId === prod.id ? (
-                          <div className="flex flex-col gap-1.5 p-2 rounded-lg bg-white border border-slate-300 shadow-xs">
+                          <div className="flex flex-col gap-1.5 p-2 rounded-lg bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 shadow-xs">
                             <div className="flex items-center gap-1">
                               <input
                                 type="number"
                                 min="1"
                                 value={restockAmount}
                                 onChange={(e) => setRestockAmount(parseInt(e.target.value) || 0)}
-                                className="w-16 rounded-md border border-slate-200 px-2 py-1 text-xs font-mono font-medium text-center"
+                                className="w-16 rounded-md border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-xs font-mono font-medium text-slate-900 dark:text-white text-center"
                                 autoFocus
                               />
                               <button
                                 onClick={() => handleQuickRestockSubmit(prod.id)}
-                                className="rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-800 cursor-pointer"
+                                className="rounded-md bg-slate-900 dark:bg-white px-2.5 py-1 text-[11px] font-semibold text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-200 cursor-pointer"
                               >
                                 Simpan
                               </button>
@@ -306,18 +306,18 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                 type="button"
                                 onClick={() => setQuickRestockId(null)}
                                 aria-label="Batal tambah stok"
-                                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer rounded"
+                                className="p-1 text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-white cursor-pointer rounded"
                               >
                                 <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
                               </button>
                             </div>
                             <div className="flex items-center gap-1 text-[11px] font-mono">
-                              <span className="text-slate-400 font-sans">Cepat:</span>
+                              <span className="text-slate-500 dark:text-zinc-400 font-sans">Cepat:</span>
                               {[5, 10, 25].map((preset) => (
                                 <button
                                   key={preset}
                                   onClick={() => handleQuickRestockSubmit(prod.id, preset)}
-                                  className="rounded bg-slate-100 px-1.5 py-0.5 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer"
+                                  className="rounded bg-slate-100 dark:bg-zinc-800 px-1.5 py-0.5 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-100 font-medium cursor-pointer"
                                 >
                                   +{preset}
                                 </button>
@@ -330,10 +330,10 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                               <span
                                 className={`font-mono font-semibold tabular-nums whitespace-nowrap ${
                                   isOutOfStock
-                                    ? 'text-rose-700'
+                                    ? 'text-rose-700 dark:text-rose-400'
                                     : isUnderMinLimit
-                                    ? 'text-amber-700'
-                                    : 'text-emerald-700'
+                                    ? 'text-amber-700 dark:text-amber-400'
+                                    : 'text-emerald-700 dark:text-emerald-400'
                                 }`}
                               >
                                 {isOutOfStock ? 'Habis (0)' : isUnderMinLimit ? `${prod.stock} (tipis)` : `${prod.stock} unit`}
@@ -344,20 +344,20 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                   setQuickRestockId(prod.id);
                                   setRestockAmount(10);
                                 }}
-                                className="text-[11px] font-medium text-indigo-700 hover:underline whitespace-nowrap cursor-pointer"
+                                className="text-[11px] font-medium text-indigo-700 dark:text-indigo-300 hover:underline whitespace-nowrap cursor-pointer"
                                 title="Tambah Stok Cepat"
                               >
                                 +Restok
                               </button>
                             </div>
-                            <p className="text-[11px] text-slate-400 tabular-nums">
+                            <p className="text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
                               Min. {minLimit}
                             </p>
                           </div>
                         )}
                       </td>
 
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-600 whitespace-nowrap">
+                      <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-zinc-200 whitespace-nowrap">
                         {prod.soldCount || 0}
                       </td>
 
@@ -366,7 +366,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                           <button
                             id={`edit-prod-${prod.id}`}
                             onClick={() => onOpenEditModal(prod)}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                            className="rounded-lg p-1.5 text-slate-500 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                             title="Edit Produk & Batas Stok"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
@@ -378,7 +378,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                 deleteProduct(prod.id);
                               }
                             }}
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-700 transition-colors cursor-pointer"
+                            className="rounded-lg p-1.5 text-slate-500 dark:text-zinc-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-700 dark:hover:text-rose-400 transition-colors cursor-pointer"
                             title="Hapus Produk"
                           >
                             <Trash2 className="h-3.5 w-3.5" />

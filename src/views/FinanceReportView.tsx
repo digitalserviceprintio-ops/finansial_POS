@@ -369,15 +369,15 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
   };
 
   return (
-    <div id="finance-report-view" className="space-y-5 pb-20 lg:pb-0">
+    <div id="finance-report-view" className="space-y-5">
       {/* Header & Action Buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-lg sm:text-xl font-semibold text-slate-900 tracking-tight">
+          <h1 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-50 tracking-tight">
             Laporan Keuangan
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Omzet, arus kas, laba rugi, dan penjualan produk · <span className="font-medium text-slate-700">{monthLabel}</span>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 mt-0.5">
+            Omzet, arus kas, laba rugi, dan penjualan produk · <span className="font-medium text-slate-800 dark:text-slate-100">{monthLabel}</span>
           </p>
         </div>
 
@@ -385,7 +385,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
           <button
             id="print-pdf-report-btn"
             onClick={() => setIsPdfModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap"
             title={`Cetak & Unduh Laporan PDF Resmi Periode ${monthLabel}`}
           >
             <FileText className="h-3.5 w-3.5" />
@@ -395,10 +395,10 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
           <button
             id="export-report-btn"
             onClick={() => setIsExportModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.12] transition-colors cursor-pointer whitespace-nowrap"
             title={`Ekspor Laporan Keuangan CSV / Excel Periode ${monthLabel}`}
           >
-            <FileSpreadsheet className="h-3.5 w-3.5 text-slate-500" />
+            <FileSpreadsheet className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
             <span>Ekspor CSV</span>
           </button>
 
@@ -416,18 +416,18 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
       {/* FILTER PERIODE LAPORAN BULANAN */}
       <div
         id="monthly-filter-bar"
-        className="bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3"
+        className="matte-surface rounded-2xl px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg bg-slate-100 p-0.5">
+          <div className="inline-flex rounded-lg bg-slate-100 dark:bg-white/[0.08] p-0.5">
             <button
               type="button"
               id="filter-this-month-btn"
               onClick={handleSelectThisMonth}
               className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 filterMode === 'month' && isCurrentMonth
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-[#1B1E25] text-slate-900 dark:text-white shadow-2xs'
+                  : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Bulan ini
@@ -438,8 +438,8 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
               onClick={handleSelectLastMonth}
               className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 filterMode === 'month' && isPreviousMonth
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-[#1B1E25] text-slate-900 dark:text-white shadow-2xs'
+                  : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Bulan lalu
@@ -450,20 +450,20 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
               onClick={() => setFilterMode('all')}
               className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 filterMode === 'all'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-[#1B1E25] text-slate-900 dark:text-white shadow-2xs'
+                  : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Semua
             </button>
           </div>
 
-          <div className="flex items-center gap-0.5 rounded-lg border border-slate-200 bg-white p-0.5">
+          <div className="flex items-center gap-0.5 rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-[#1B1E25] p-0.5">
             <button
               type="button"
               id="prev-month-btn"
               onClick={handlePrevMonth}
-              className="p-1.5 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+              className="p-1.5 rounded-md text-slate-500 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
               title="Bulan Sebelumnya"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
@@ -476,11 +476,11 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                 setFilterMode('month');
                 setSelectedMonth(parseInt(e.target.value, 10));
               }}
-              className="bg-transparent text-xs font-medium text-slate-900 py-1 px-2 border-0 outline-none cursor-pointer focus:ring-0"
+              className="bg-transparent text-xs font-medium text-slate-900 dark:text-white py-1 px-2 border-0 outline-none cursor-pointer focus:ring-0"
             >
-              {filterMode === 'all' && <option value="">Semua Bulan</option>}
+              {filterMode === 'all' && <option value="" className="dark:bg-[#1B1E25]">Semua Bulan</option>}
               {INDONESIAN_MONTHS.map((mName, idx) => (
-                <option key={mName} value={idx}>
+                <option key={mName} value={idx} className="dark:bg-[#1B1E25]">
                   {mName}
                 </option>
               ))}
@@ -493,11 +493,11 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                 setFilterMode('month');
                 setSelectedYear(parseInt(e.target.value, 10));
               }}
-              className="bg-transparent text-xs font-medium text-slate-700 py-1 px-2 border-0 outline-none cursor-pointer focus:ring-0 border-l border-slate-200 font-mono tabular-nums"
+              className="bg-transparent text-xs font-medium text-slate-700 dark:text-zinc-200 py-1 px-2 border-0 outline-none cursor-pointer focus:ring-0 border-l border-slate-200 dark:border-white/[0.12] font-mono tabular-nums"
             >
-              {filterMode === 'all' && <option value="">Semua Tahun</option>}
+              {filterMode === 'all' && <option value="" className="dark:bg-[#1B1E25]">Semua Tahun</option>}
               {availableYears.map((yr) => (
-                <option key={yr} value={yr}>
+                <option key={yr} value={yr} className="dark:bg-[#1B1E25]">
                   {yr}
                 </option>
               ))}
@@ -507,7 +507,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
               type="button"
               id="next-month-btn"
               onClick={handleNextMonth}
-              className="p-1.5 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+              className="p-1.5 rounded-md text-slate-500 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
               title="Bulan Berikutnya"
             >
               <ChevronRight className="h-3.5 w-3.5" />
@@ -518,7 +518,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
             <button
               type="button"
               onClick={handleSelectThisMonth}
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-700 hover:text-indigo-800 px-2 py-1 rounded-md hover:bg-indigo-50 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-700 dark:text-indigo-300 hover:text-indigo-800 dark:hover:text-indigo-200 px-2 py-1 rounded-md hover:bg-indigo-50 dark:hover:bg-indigo-500/15 transition-colors cursor-pointer whitespace-nowrap"
               title="Kembali ke Bulan Sekarang"
             >
               <RotateCcw className="h-3 w-3" />
@@ -527,11 +527,11 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 tabular-nums pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-          <span className="font-medium text-slate-700">{monthLabel}</span>
-          <span className="text-slate-300">·</span>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-zinc-300 tabular-nums pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-white/[0.08]">
+          <span className="font-medium text-slate-800 dark:text-slate-100">{monthLabel}</span>
+          <span className="text-slate-300 dark:text-zinc-600">·</span>
           <span>{completedTrx.length} transaksi</span>
-          <span className="text-slate-300">·</span>
+          <span className="text-slate-300 dark:text-zinc-600">·</span>
           <span>{filteredExpenses.length} beban</span>
         </div>
       </div>
@@ -539,38 +539,38 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
       {/* RINGKASAN PERFORMA BISNIS BULANAN */}
       <div
         id="monthly-performance-summary"
-        className="rounded-xl border border-slate-200 bg-white overflow-hidden"
+        className="rounded-2xl matte-surface overflow-hidden"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-3.5 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-3.5 border-b border-slate-100 dark:border-white/[0.08]">
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
                 Ringkasan {monthLabel}
               </h2>
               {isCurrentMonth && (
-                <span className="text-xs font-medium text-indigo-700">
+                <span className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
                   · Berjalan
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-zinc-300 mt-0.5">
               {filterMode === 'month' ? periodDescription : 'Akumulasi seluruh catatan transaksi & beban'}
             </p>
           </div>
 
           <div className="text-xs font-semibold whitespace-nowrap shrink-0">
             {netProfit > 0 ? (
-              <span className="text-emerald-700 inline-flex items-center gap-1 tabular-nums">
+              <span className="text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1 tabular-nums">
                 <TrendingUp className="h-3.5 w-3.5" />
                 Surplus laba bersih ({netMarginPercent}%)
               </span>
             ) : netProfit < 0 ? (
-              <span className="text-rose-700 inline-flex items-center gap-1">
+              <span className="text-rose-700 dark:text-rose-300 inline-flex items-center gap-1">
                 <TrendingDown className="h-3.5 w-3.5" />
                 Defisit operasional
               </span>
             ) : (
-              <span className="text-slate-500 inline-flex items-center gap-1">
+              <span className="text-slate-500 dark:text-zinc-300 inline-flex items-center gap-1">
                 <Info className="h-3.5 w-3.5" />
                 Impas
               </span>
@@ -579,18 +579,18 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
         </div>
 
         {/* 5 Key Metric Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-white/[0.08]">
           <div className="p-4 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-500">Omzet penjualan</p>
-              <p className="text-lg font-bold font-mono tabular-nums text-slate-900 mt-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Omzet penjualan</p>
+              <p className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
                 {formatCurrency(totalRevenue)}
               </p>
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-slate-500">{completedTrx.length} trx</span>
+              <span className="text-slate-500 dark:text-zinc-300">{completedTrx.length} trx</span>
               {momStats && momStats.revDiffPercent !== null && (
-                <span className={`font-medium ${momStats.revDiffPercent >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                <span className={`font-medium ${momStats.revDiffPercent >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`}>
                   {momStats.revDiffPercent >= 0 ? '+' : ''}
                   {momStats.revDiffPercent}% MoM
                 </span>
@@ -600,29 +600,29 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
 
           <div className="p-4 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-500">Beban pokok (HPP)</p>
-              <p className="text-lg font-bold font-mono tabular-nums text-slate-900 mt-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Beban pokok (HPP)</p>
+              <p className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
                 {formatCurrency(totalHPP)}
               </p>
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-slate-500">Laba kotor</span>
-              <span className="font-mono font-medium text-slate-700">{formatCurrency(grossProfit)}</span>
+              <span className="text-slate-500 dark:text-zinc-300">Laba kotor</span>
+              <span className="font-mono font-medium text-slate-700 dark:text-zinc-100">{formatCurrency(grossProfit)}</span>
             </div>
           </div>
 
           <div className="p-4 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-500">Beban operasional</p>
-              <p className="text-lg font-bold font-mono tabular-nums text-rose-700 mt-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Beban operasional</p>
+              <p className="text-lg font-bold font-mono tabular-nums text-rose-700 dark:text-rose-300 mt-1">
                 {formatCurrency(totalCashOut)}
               </p>
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-slate-500">{filteredExpenses.length} pos</span>
+              <span className="text-slate-500 dark:text-zinc-300">{filteredExpenses.length} pos</span>
               {momStats && momStats.expenseDiffPercent !== null && (
                 <span
-                  className={`font-medium ${momStats.expenseDiffPercent <= 0 ? 'text-emerald-700' : 'text-amber-700'}`}
+                  className={`font-medium ${momStats.expenseDiffPercent <= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}`}
                   title="Perubahan pengeluaran dibanding bulan lalu"
                 >
                   {momStats.expenseDiffPercent > 0 ? '+' : ''}
@@ -634,69 +634,69 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
 
           <div className="p-4 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-500">Laba bersih</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Laba bersih</p>
               <p
                 className={`text-lg font-bold font-mono tabular-nums mt-1 ${
-                  netProfit >= 0 ? 'text-emerald-700' : 'text-rose-700'
+                  netProfit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                 }`}
               >
                 {formatCurrency(netProfit)}
               </p>
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-slate-500">Net margin</span>
-              <span className="font-mono font-semibold text-slate-900">{netMarginPercent}%</span>
+              <span className="text-slate-500 dark:text-zinc-300">Net margin</span>
+              <span className="font-mono font-semibold text-slate-900 dark:text-white">{netMarginPercent}%</span>
             </div>
           </div>
 
           <div className="p-4 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
             <div>
-              <p className="text-xs font-medium text-slate-500">Arus kas bersih</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Arus kas bersih</p>
               <p
                 className={`text-lg font-bold font-mono tabular-nums mt-1 ${
-                  netCashFlow >= 0 ? 'text-indigo-700' : 'text-rose-700'
+                  netCashFlow >= 0 ? 'text-indigo-700 dark:text-indigo-300' : 'text-rose-700 dark:text-rose-300'
                 }`}
               >
                 {formatCurrency(netCashFlow)}
               </p>
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-slate-500">Kas masuk</span>
-              <span className="font-mono font-medium text-emerald-700">{formatCurrency(totalCashIn)}</span>
+              <span className="text-slate-500 dark:text-zinc-300">Kas masuk</span>
+              <span className="font-mono font-medium text-emerald-700 dark:text-emerald-300">{formatCurrency(totalCashIn)}</span>
             </div>
           </div>
         </div>
 
         {/* Secondary Metrics Footer */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 border-t border-slate-100 bg-slate-50/60 text-xs tabular-nums">
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-white/[0.08] border-t border-slate-100 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.04] text-xs tabular-nums">
           <div className="px-4 py-2.5 flex items-center justify-between sm:justify-start gap-2">
-            <span className="text-slate-500">Rata-rata / transaksi</span>
-            <span className="font-mono font-semibold text-slate-900">{formatCurrency(avgBasketSize)}</span>
+            <span className="text-slate-600 dark:text-zinc-300">Rata-rata / transaksi</span>
+            <span className="font-mono font-semibold text-slate-900 dark:text-white">{formatCurrency(avgBasketSize)}</span>
           </div>
           <div className="px-4 py-2.5 flex items-center justify-between sm:justify-start gap-2">
-            <span className="text-slate-500">Volume terjual</span>
-            <span className="font-mono font-semibold text-slate-900">{totalUnitsSold} unit</span>
+            <span className="text-slate-600 dark:text-zinc-300">Volume terjual</span>
+            <span className="font-mono font-semibold text-slate-900 dark:text-white">{totalUnitsSold} unit</span>
           </div>
           <div className="px-4 py-2.5 flex items-center justify-between sm:justify-start gap-2">
-            <span className="text-slate-500">Produk aktif terjual</span>
-            <span className="font-mono font-semibold text-slate-900">{activeSoldProductsCount} SKU</span>
+            <span className="text-slate-600 dark:text-zinc-300">Produk aktif terjual</span>
+            <span className="font-mono font-semibold text-slate-900 dark:text-white">{activeSoldProductsCount} SKU</span>
           </div>
         </div>
       </div>
 
       {/* REPORT SUB-TABS SWITCHER */}
-      <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg w-fit max-w-full overflow-x-auto">
+      <div className="flex items-center gap-1 bg-slate-100 dark:bg-white/[0.08] border border-transparent dark:border-white/[0.08] p-1 rounded-lg w-fit max-w-full overflow-x-auto">
         <button
           id="subtab-cashflow"
           onClick={() => setReportSubTab('cashflow')}
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
             reportSubTab === 'cashflow'
-              ? 'bg-white text-slate-900 shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white dark:bg-[#1B1E25] text-slate-900 dark:text-white shadow-2xs'
+              : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <span>Arus Kas</span>
-          <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+          <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
             {filteredExpenses.length}
           </span>
         </button>
@@ -706,8 +706,8 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
           onClick={() => setReportSubTab('profit_loss')}
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
             reportSubTab === 'profit_loss'
-              ? 'bg-white text-slate-900 shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white dark:bg-[#1B1E25] text-slate-900 dark:text-white shadow-2xs'
+              : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <span>Laba & Rugi</span>
@@ -718,12 +718,12 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
           onClick={() => setReportSubTab('product_sales')}
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
             reportSubTab === 'product_sales'
-              ? 'bg-white text-slate-900 shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white dark:bg-[#1B1E25] text-slate-900 dark:text-white shadow-2xs'
+              : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <span>Penjualan Produk</span>
-          <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+          <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
             {totalUnitsSold}
           </span>
         </button>
@@ -732,38 +732,38 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
       {/* TAB 1: LAPORAN ARUS KAS (CASH FLOW) */}
       {reportSubTab === 'cashflow' && (
         <div className="space-y-5">
-          {/* Top 3 Summary Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 bg-white border border-slate-200 rounded-xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
-            <div className="p-4">
-              <p className="text-xs font-medium text-slate-500">Kas masuk · {monthLabel}</p>
-              <p className="text-xl font-bold font-mono tabular-nums text-emerald-700 mt-1">
+          {/* Top 3 Summary Strip (Matte Black / Hitam Doff) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 matte-card rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+            <div className="p-4 sm:p-5">
+              <p className="text-xs font-medium text-zinc-200">Kas masuk · {monthLabel}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-emerald-300 mt-1">
                 {formatCurrency(totalCashIn)}
               </p>
-              <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+              <p className="text-xs text-zinc-300 mt-0.5 tabular-nums">
                 {completedTrx.length} transaksi selesai
               </p>
             </div>
 
-            <div className="p-4">
-              <p className="text-xs font-medium text-slate-500">Kas keluar · {monthLabel}</p>
-              <p className="text-xl font-bold font-mono tabular-nums text-rose-700 mt-1">
+            <div className="p-4 sm:p-5">
+              <p className="text-xs font-medium text-zinc-200">Kas keluar · {monthLabel}</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-rose-300 mt-1">
                 {formatCurrency(totalCashOut)}
               </p>
-              <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+              <p className="text-xs text-zinc-300 mt-0.5 tabular-nums">
                 {filteredExpenses.length} catatan pengeluaran
               </p>
             </div>
 
-            <div className="p-4">
-              <p className="text-xs font-medium text-slate-500">Arus kas bersih · {monthLabel}</p>
+            <div className="p-4 sm:p-5">
+              <p className="text-xs font-medium text-zinc-200">Arus kas bersih · {monthLabel}</p>
               <p
                 className={`text-xl font-bold font-mono tabular-nums mt-1 ${
-                  netCashFlow >= 0 ? 'text-indigo-700' : 'text-rose-700'
+                  netCashFlow >= 0 ? 'text-white' : 'text-rose-300'
                 }`}
               >
                 {formatCurrency(netCashFlow)}
               </p>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className={`text-xs mt-0.5 ${netCashFlow >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
                 {netCashFlow >= 0 ? 'Surplus operasional' : 'Defisit operasional'}
               </p>
             </div>
@@ -772,14 +772,14 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
           {/* Breakdown & Expense Table */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {/* Expense breakdown by category */}
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-2xl matte-surface p-5 space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Struktur beban</h3>
-                <p className="text-xs text-slate-500">Proporsi pengeluaran {monthLabel}</p>
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-50">Struktur beban</h3>
+                <p className="text-xs text-slate-600 dark:text-zinc-300">Proporsi pengeluaran {monthLabel}</p>
               </div>
 
               {totalCashOut === 0 ? (
-                <div className="text-center py-8 text-xs text-slate-500 bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                <div className="text-center py-8 text-xs text-slate-500 dark:text-zinc-300 bg-slate-50 dark:bg-white/[0.04] rounded-lg border border-dashed border-slate-200 dark:border-white/[0.14]">
                   Belum ada pengeluaran di {monthLabel}.
                 </div>
               ) : (
@@ -787,16 +787,16 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                   {expenseBreakdown.map((item) => (
                     <div key={item.category} className="space-y-1">
                       <div className="flex justify-between gap-2 text-xs tabular-nums">
-                        <span className="font-medium text-slate-700">{item.category}</span>
-                        <span className="font-mono font-medium text-slate-900">
+                        <span className="font-medium text-slate-700 dark:text-zinc-200">{item.category}</span>
+                        <span className="font-mono font-medium text-slate-900 dark:text-slate-50">
                           {formatCurrency(item.amount)}
-                          <span className="text-slate-400 font-normal ml-1.5">{item.percentage}%</span>
+                          <span className="text-slate-500 dark:text-zinc-400 font-normal ml-1.5">{item.percentage}%</span>
                         </span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-white/[0.1] overflow-hidden">
                         <div
                           style={{ width: `${item.percentage}%` }}
-                          className="h-full rounded-full bg-rose-600"
+                          className="h-full rounded-full bg-rose-500"
                         ></div>
                       </div>
                     </div>
@@ -806,17 +806,17 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
             </div>
 
             {/* Expense Ledger Table */}
-            <div className="lg:col-span-2 rounded-xl border border-slate-200 bg-white overflow-hidden">
-              <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-100">
+            <div className="lg:col-span-2 rounded-2xl matte-surface overflow-hidden">
+              <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-100 dark:border-white/[0.08]">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">Catatan kas keluar</h3>
-                  <p className="text-xs text-slate-500 tabular-nums">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-50">Catatan kas keluar</h3>
+                  <p className="text-xs text-slate-600 dark:text-zinc-300 tabular-nums">
                     {filteredExpenses.length} catatan · {monthLabel}
                   </p>
                 </div>
                 <button
                   onClick={onOpenAddExpenseModal}
-                  className="text-xs font-semibold text-rose-700 hover:text-rose-800 cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                  className="text-xs font-semibold text-rose-700 dark:text-rose-300 hover:text-rose-800 dark:hover:text-rose-200 cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Tambah</span>
@@ -824,8 +824,8 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
               </div>
 
               {filteredExpenses.length === 0 ? (
-                <div className="m-5 text-center py-10 text-xs text-slate-500 bg-slate-50 rounded-lg border border-dashed border-slate-200 space-y-1">
-                  <p className="font-medium text-slate-700">
+                <div className="m-5 text-center py-10 text-xs text-slate-500 dark:text-zinc-300 bg-slate-50 dark:bg-white/[0.04] rounded-lg border border-dashed border-slate-200 dark:border-white/[0.14] space-y-1">
+                  <p className="font-medium text-slate-700 dark:text-slate-100">
                     Tidak ada pengeluaran pada {monthLabel}.
                   </p>
                   <p>Klik Tambah untuk mencatat biaya operasional bulan ini.</p>
@@ -834,7 +834,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50 text-slate-500">
+                      <tr className="border-b border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-white/[0.04] text-slate-600 dark:text-zinc-300">
                         <th className="py-2.5 px-4 font-medium">Tanggal</th>
                         <th className="py-2.5 px-4 font-medium">Keterangan</th>
                         <th className="py-2.5 px-4 font-medium">Kategori</th>
@@ -843,19 +843,19 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                         <th className="py-2.5 px-4 font-medium text-right">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.07]">
                       {filteredExpenses.map((exp) => (
-                        <tr key={exp.id} className="hover:bg-slate-50/70">
-                          <td className="py-3 px-4 text-slate-500 font-mono tabular-nums whitespace-nowrap">{exp.date}</td>
+                        <tr key={exp.id} className="hover:bg-slate-50/70 dark:hover:bg-white/[0.04]">
+                          <td className="py-3 px-4 text-slate-600 dark:text-zinc-300 font-mono tabular-nums whitespace-nowrap">{exp.date}</td>
                           <td className="py-3 px-4">
-                            <span className="font-medium text-slate-900">{exp.description}</span>
-                            <span className="block text-[11px] font-mono text-slate-400">
+                            <span className="font-medium text-slate-900 dark:text-slate-50">{exp.description}</span>
+                            <span className="block text-[11px] font-mono text-slate-500 dark:text-zinc-400">
                               {exp.refNumber}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-slate-600 whitespace-nowrap">{exp.category}</td>
-                          <td className="py-3 px-4 text-slate-600">{exp.recipient || '—'}</td>
-                          <td className="py-3 px-4 font-mono font-semibold text-rose-700 text-right tabular-nums whitespace-nowrap">
+                          <td className="py-3 px-4 text-slate-700 dark:text-zinc-200 whitespace-nowrap">{exp.category}</td>
+                          <td className="py-3 px-4 text-slate-700 dark:text-zinc-200">{exp.recipient || '—'}</td>
+                          <td className="py-3 px-4 font-mono font-semibold text-rose-700 dark:text-rose-300 text-right tabular-nums whitespace-nowrap">
                             -{formatCurrency(exp.amount)}
                           </td>
                           <td className="py-3 px-4 text-right">
@@ -863,7 +863,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                               onClick={() => {
                                 if (confirm('Hapus catatan pengeluaran ini?')) deleteExpense(exp.id);
                               }}
-                              className="text-slate-400 hover:text-rose-700 p-1 rounded-md hover:bg-rose-50 transition-colors cursor-pointer"
+                              className="text-slate-400 dark:text-zinc-400 hover:text-rose-700 dark:hover:text-rose-300 p-1 rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors cursor-pointer"
                               title="Hapus"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -884,32 +884,32 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
       {reportSubTab === 'profit_loss' && (
         <div className="space-y-5">
           {/* Top KPI Bar */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-2xl matte-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-xs font-medium text-zinc-200">
                 Laba bersih · {monthLabel}
               </p>
               <h2
                 className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums tracking-tight mt-1 ${
-                  netProfit >= 0 ? 'text-slate-900' : 'text-rose-700'
+                  netProfit >= 0 ? 'text-white' : 'text-rose-300'
                 }`}
               >
                 {formatCurrency(netProfit)}
               </h2>
-              <p className="text-xs text-slate-500 mt-1 tabular-nums">
-                Margin bersih <span className="font-semibold text-slate-900">{netMarginPercent}%</span> dari total omzet periode ini
+              <p className="text-xs text-zinc-300 mt-1 tabular-nums">
+                Margin bersih <span className="font-semibold text-white">{netMarginPercent}%</span> dari total omzet periode ini
               </p>
             </div>
 
-            <div className="flex items-center gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100 tabular-nums">
+            <div className="flex items-center gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10 tabular-nums">
               <div>
-                <p className="text-xs text-slate-500">Gross margin</p>
-                <p className="text-lg font-bold font-mono text-slate-900">{grossMarginPercent}%</p>
+                <p className="text-xs text-zinc-300">Gross margin</p>
+                <p className="text-lg font-bold font-mono text-white">{grossMarginPercent}%</p>
               </div>
-              <div className="h-8 w-px bg-slate-200" />
+              <div className="h-8 w-px bg-white/15" />
               <div>
-                <p className="text-xs text-slate-500">Net margin</p>
-                <p className={`text-lg font-bold font-mono ${netMarginPercent >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                <p className="text-xs text-zinc-300">Net margin</p>
+                <p className={`text-lg font-bold font-mono ${netMarginPercent >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
                   {netMarginPercent}%
                 </p>
               </div>
@@ -917,26 +917,26 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
           </div>
 
           {/* Hierarchical P&L Statement Table */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-            <div className="pb-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="rounded-2xl matte-surface p-5 space-y-4">
+            <div className="pb-3 border-b border-slate-100 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
                   Laporan laba rugi · {monthLabel}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600 dark:text-zinc-300">
                   Format SAK EMKM · {periodDescription}
                 </p>
               </div>
             </div>
 
-            <div className="divide-y divide-slate-100 text-xs tabular-nums">
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.08] text-xs tabular-nums">
               {/* Section 1: Pendapatan */}
               <div className="py-3">
-                <div className="flex justify-between items-center font-semibold text-slate-900 text-sm">
+                <div className="flex justify-between items-center font-semibold text-slate-900 dark:text-white text-sm">
                   <span>1. Pendapatan operasional</span>
                   <span className="font-mono">{formatCurrency(totalRevenue)}</span>
                 </div>
-                <div className="pl-4 mt-2 space-y-1.5 text-slate-600">
+                <div className="pl-4 mt-2 space-y-1.5 text-slate-600 dark:text-zinc-300">
                   <div className="flex justify-between">
                     <span>Penjualan bersih kasir POS ({completedTrx.length} transaksi)</span>
                     <span className="font-mono">{formatCurrency(totalRevenue)}</span>
@@ -946,11 +946,11 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
 
               {/* Section 2: HPP */}
               <div className="py-3">
-                <div className="flex justify-between items-center font-semibold text-rose-700 text-sm">
+                <div className="flex justify-between items-center font-semibold text-rose-700 dark:text-rose-300 text-sm">
                   <span>2. Harga pokok penjualan (HPP)</span>
                   <span className="font-mono">({formatCurrency(totalHPP)})</span>
                 </div>
-                <div className="pl-4 mt-2 space-y-1.5 text-slate-600">
+                <div className="pl-4 mt-2 space-y-1.5 text-slate-600 dark:text-zinc-300">
                   <div className="flex justify-between">
                     <span>Beban pokok persediaan / modal barang terjual</span>
                     <span className="font-mono">{formatCurrency(totalHPP)}</span>
@@ -959,18 +959,18 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
               </div>
 
               {/* Gross Profit Subtotal */}
-              <div className="py-3 px-3 bg-slate-50 rounded-lg font-semibold flex justify-between text-sm text-slate-900">
+              <div className="py-3 px-3 bg-slate-50 dark:bg-white/[0.06] rounded-lg font-semibold flex justify-between text-sm text-slate-900 dark:text-white">
                 <span>Laba kotor ({grossMarginPercent}%)</span>
                 <span className="font-mono">{formatCurrency(grossProfit)}</span>
               </div>
 
               {/* Section 3: Beban Operasional */}
               <div className="py-3">
-                <div className="flex justify-between items-center font-semibold text-rose-700 text-sm">
+                <div className="flex justify-between items-center font-semibold text-rose-700 dark:text-rose-300 text-sm">
                   <span>3. Beban operasional ({filteredExpenses.length} pos)</span>
                   <span className="font-mono">({formatCurrency(totalCashOut)})</span>
                 </div>
-                <div className="pl-4 mt-2 space-y-1.5 text-slate-600">
+                <div className="pl-4 mt-2 space-y-1.5 text-slate-600 dark:text-zinc-300">
                   {expenseBreakdown.map((item) => (
                     <div key={item.category} className="flex justify-between">
                       <span>Beban {item.category}</span>
@@ -981,9 +981,9 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
               </div>
 
               {/* Net Profit Grand Total */}
-              <div className="py-3.5 px-4 bg-slate-900 rounded-lg font-semibold flex justify-between text-sm text-white">
+              <div className="py-3.5 px-4 bg-slate-900 dark:bg-black/60 border border-transparent dark:border-white/[0.12] rounded-lg font-semibold flex justify-between text-sm text-white">
                 <span>Laba bersih · {monthLabel}</span>
-                <span className={`font-mono font-bold ${netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                <span className={`font-mono font-bold ${netProfit >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
                   {formatCurrency(netProfit)}
                 </span>
               </div>
@@ -994,31 +994,31 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
 
       {/* TAB 3: LAPORAN PENJUALAN PRODUK */}
       {reportSubTab === 'product_sales' && (
-        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-100">
+        <div className="rounded-2xl matte-surface overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-100 dark:border-white/[0.08]">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
                 Penjualan produk · {monthLabel}
               </h3>
-              <p className="text-xs text-slate-500 tabular-nums">
+              <p className="text-xs text-slate-600 dark:text-zinc-300 tabular-nums">
                 {totalUnitsSold} unit terjual · kontribusi terhadap omzet bulanan
               </p>
             </div>
 
-            <label className="inline-flex items-center gap-2 text-xs text-slate-700 font-medium cursor-pointer select-none whitespace-nowrap">
+            <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-zinc-200 font-medium cursor-pointer select-none whitespace-nowrap">
               <input
                 type="checkbox"
                 checked={onlyShowSoldProducts}
                 onChange={(e) => setOnlyShowSoldProducts(e.target.checked)}
-                className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-500 cursor-pointer"
+                className="rounded border-slate-300 dark:border-white/[0.2] text-indigo-700 focus:ring-indigo-500 cursor-pointer"
               />
               <span>Hanya yang terjual ({activeSoldProductsCount})</span>
             </label>
           </div>
 
           {productSalesPerformance.length === 0 ? (
-            <div className="m-5 text-center py-12 text-xs text-slate-500 bg-slate-50 rounded-lg border border-dashed border-slate-200 space-y-1">
-              <p className="font-medium text-slate-700">
+            <div className="m-5 text-center py-12 text-xs text-slate-500 dark:text-zinc-300 bg-slate-50 dark:bg-white/[0.04] rounded-lg border border-dashed border-slate-200 dark:border-white/[0.14] space-y-1">
+              <p className="font-medium text-slate-700 dark:text-slate-100">
                 Tidak ada data penjualan produk untuk {monthLabel}.
               </p>
               <p>Belum ada transaksi yang tercatat pada bulan ini.</p>
@@ -1027,7 +1027,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-white/[0.04] text-slate-600 dark:text-zinc-300">
                     <th className="py-2.5 px-4 font-medium w-12">#</th>
                     <th className="py-2.5 px-4 font-medium">Produk</th>
                     <th className="py-2.5 px-4 font-medium">Kategori</th>
@@ -1037,10 +1037,10 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                     <th className="py-2.5 px-4 font-medium text-right">Kontribusi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.07]">
                   {productSalesPerformance.map((prod, idx) => (
-                    <tr key={prod.id} className="hover:bg-slate-50/70">
-                      <td className="py-3 px-4 font-mono text-slate-400 tabular-nums">
+                    <tr key={prod.id} className="hover:bg-slate-50/70 dark:hover:bg-white/[0.04]">
+                      <td className="py-3 px-4 font-mono text-slate-500 dark:text-zinc-400 tabular-nums">
                         {prod.periodSoldCount > 0 ? idx + 1 : '—'}
                       </td>
                       <td className="py-3 px-4">
@@ -1048,34 +1048,34 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                           <img
                             src={prod.image}
                             alt={prod.name}
-                            className="h-8 w-8 rounded-lg object-cover bg-slate-100 shrink-0"
+                            className="h-8 w-8 rounded-lg object-cover bg-slate-100 dark:bg-white/[0.08] shrink-0"
                             referrerPolicy="no-referrer"
                           />
                           <div className="min-w-0">
-                            <span className="font-medium text-slate-900 block truncate">{prod.name}</span>
-                            <span className="text-[11px] text-slate-400 font-mono">{prod.sku}</span>
+                            <span className="font-medium text-slate-900 dark:text-slate-50 block truncate">{prod.name}</span>
+                            <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono">{prod.sku}</span>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-slate-600">{prod.category}</td>
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700">
+                      <td className="py-3 px-4 text-slate-700 dark:text-zinc-200">{prod.category}</td>
+                      <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-zinc-200">
                         {formatCurrency(prod.sellingPrice)}
                       </td>
                       <td className="py-3 px-4 text-right font-mono tabular-nums">
-                        <span className={prod.periodSoldCount > 0 ? 'font-semibold text-slate-900' : 'text-slate-400'}>
+                        <span className={prod.periodSoldCount > 0 ? 'font-semibold text-slate-900 dark:text-white' : 'text-slate-500 dark:text-zinc-400'}>
                           {prod.periodSoldCount} unit
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right font-mono font-semibold tabular-nums text-slate-900">
+                      <td className="py-3 px-4 text-right font-mono font-semibold tabular-nums text-slate-900 dark:text-white">
                         {formatCurrency(prod.periodOmzet)}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <div className="flex items-center justify-end gap-2 tabular-nums">
-                          <span className="font-mono text-slate-700 w-9 text-right">{prod.contribution}%</span>
-                          <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                          <span className="font-mono text-slate-700 dark:text-zinc-200 w-9 text-right">{prod.contribution}%</span>
+                          <div className="w-16 h-1.5 bg-slate-100 dark:bg-white/[0.1] rounded-full overflow-hidden">
                             <div
                               style={{ width: `${prod.contribution}%` }}
-                              className="h-full bg-indigo-700 rounded-full"
+                              className="h-full bg-indigo-600 dark:bg-indigo-400 rounded-full"
                             ></div>
                           </div>
                         </div>

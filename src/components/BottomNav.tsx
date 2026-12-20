@@ -32,11 +32,11 @@ export const BottomNav: React.FC = () => {
   const hasActiveMatch = navItems.some((item) => item.id === currentTab);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-5 pointer-events-none lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-5 pointer-events-none lg:hidden">
       <nav
         id="mobile-bottom-nav"
         aria-label="Navigasi utama"
-        className="pointer-events-auto relative mx-auto flex h-[62px] max-w-md items-center justify-around rounded-2xl border border-white/85 bg-white/80 px-1.5 backdrop-blur-xl shadow-[0_14px_38px_-14px_rgba(15,23,42,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] dark:border-slate-700/75 dark:bg-slate-900/82 dark:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)]"
+        className="pointer-events-auto relative mx-auto flex h-[60px] max-w-md sm:max-w-lg items-center justify-around rounded-2xl border border-white/85 bg-white/85 px-1 sm:px-2 backdrop-blur-xl shadow-[0_14px_38px_-14px_rgba(15,23,42,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] dark:border-white/[0.1] dark:bg-[#14161B]/92 dark:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)]"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -79,7 +79,7 @@ export const BottomNav: React.FC = () => {
                       damping: 28,
                       mass: 0.9,
                     }}
-                    className="absolute inset-0 rounded-2xl border-4 border-[#F6F7F9] dark:border-slate-950 bg-gradient-to-br from-indigo-700 to-indigo-600 shadow-[0_10px_22px_-6px_rgba(55,48,163,0.58),inset_0_1px_0_rgba(255,255,255,0.3)] -m-1"
+                    className="absolute inset-0 rounded-2xl border-4 border-[#EFF2F7] dark:border-[#0B0C0F] bg-gradient-to-br from-indigo-700 to-indigo-600 shadow-[0_10px_22px_-6px_rgba(55,48,163,0.58),inset_0_1px_0_rgba(255,255,255,0.3)] -m-1"
                   />
                 )}
 
@@ -87,7 +87,7 @@ export const BottomNav: React.FC = () => {
                   className={`relative z-10 h-5 w-5 transition-colors duration-200 ${
                     isActive
                       ? 'text-white stroke-[2.2px]'
-                      : 'text-slate-500 stroke-[1.8px]'
+                      : 'text-slate-600 dark:text-zinc-300 stroke-[1.8px]'
                   }`}
                 />
 
@@ -101,7 +101,7 @@ export const BottomNav: React.FC = () => {
                       exit={{ scale: 0.4, opacity: 0 }}
                       transition={{ type: 'spring', stiffness: 520, damping: 22 }}
                       className={`absolute z-20 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white tabular-nums shadow-sm ${
-                        isActive ? '-top-1.5 -right-1.5 ring-2 ring-[#F6F7F9] dark:ring-slate-950' : 'top-0.5 right-0.5'
+                        isActive ? '-top-1.5 -right-1.5 ring-2 ring-[#EFF2F7] dark:ring-[#0B0C0F]' : 'top-0.5 right-0.5'
                       }`}
                     >
                       {item.badgeCount}
@@ -115,17 +115,17 @@ export const BottomNav: React.FC = () => {
                 initial={false}
                 animate={{
                   y: isActive ? -3 : 0,
-                  opacity: isActive ? 1 : 0.88,
+                  opacity: isActive ? 1 : 0.92,
                 }}
                 transition={{
                   type: 'spring',
                   stiffness: 420,
                   damping: 30,
                 }}
-                className={`text-[11px] leading-none whitespace-nowrap transition-colors duration-200 -mt-1.5 ${
+                className={`text-[10.5px] sm:text-[11px] leading-none whitespace-nowrap transition-colors duration-200 -mt-1.5 ${
                   isActive
                     ? 'font-semibold text-indigo-700 dark:text-indigo-300'
-                    : 'font-medium text-slate-500 dark:text-slate-400'
+                    : 'font-medium text-slate-600 dark:text-zinc-300'
                 }`}
               >
                 {item.label}

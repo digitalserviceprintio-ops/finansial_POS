@@ -262,7 +262,8 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
               <h2 className="font-extrabold uppercase tracking-wider text-slate-900 text-[11px]">
                 2. RINCIAN METODE PEMBAYARAN
               </h2>
-              <table className="w-full text-left">
+              <div className="overflow-x-auto">
+              <table className="w-full min-w-[360px] text-left">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 text-[10px]">
                     <th className="py-1">Metode</th>
@@ -285,6 +286,7 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
                   })}
                 </tbody>
               </table>
+              </div>
             </div>
 
             {/* 3. Rincian Kinerja Kasir */}
@@ -292,7 +294,8 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
               <h2 className="font-extrabold uppercase tracking-wider text-slate-900 text-[11px]">
                 3. REKAP PENJUALAN PER KASIR
               </h2>
-              <table className="w-full text-left">
+              <div className="overflow-x-auto">
+              <table className="w-full min-w-[320px] text-left">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 text-[10px]">
                     <th className="py-1">Nama Kasir</th>
@@ -310,6 +313,7 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
 
             {/* 4. Rincian Produk Terjual */}
@@ -317,7 +321,8 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
               <h2 className="font-extrabold uppercase tracking-wider text-slate-900 text-[11px]">
                 4. DAFTAR ITEM PRODUK TERJUAL ({productBreakdown.length} PRODUK)
               </h2>
-              <table className="w-full text-left">
+              <div className="overflow-x-auto">
+              <table className="w-full min-w-[340px] text-left">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 text-[10px]">
                     <th className="py-1 w-6">No</th>
@@ -339,6 +344,7 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
 
             {/* Signature / Validation Footer */}

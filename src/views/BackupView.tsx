@@ -228,14 +228,14 @@ export const BackupView: React.FC = () => {
   };
 
   return (
-    <div id="backup-view" className="space-y-5 max-w-5xl mx-auto pb-20 lg:pb-0">
+    <div id="backup-view" className="space-y-5 max-w-5xl mx-auto">
       {/* Page Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Cadangkan & Pulihkan Data
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 dark:text-zinc-300 mt-1">
             Simpan salinan data transaksi, produk, dan pengeluaran supaya tetap aman saat ganti perangkat.
           </p>
         </div>
@@ -252,56 +252,56 @@ export const BackupView: React.FC = () => {
 
       {/* Stored Data Summary */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Transaksi</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-4">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Transaksi</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
             {transactions.length}
           </p>
-          <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
             {formatCurrency(totalRevenue)}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Produk</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-4">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Produk</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
             {products.length}
           </p>
-          <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
             {categories.length} kategori · {customers.length} pelanggan
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Pengeluaran</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-4">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Pengeluaran</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
             {expenses.length}
           </p>
-          <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
             {formatCurrency(totalExpenseAmount)}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Penyimpanan</p>
-          <p className="mt-1.5 text-sm font-semibold text-emerald-700 flex items-center gap-1.5">
+        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-4">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Penyimpanan</p>
+          <p className="mt-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>Tersimpan di perangkat</span>
           </p>
-          <p className="text-[11px] text-slate-500 mt-0.5">Format file JSON</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">Format file JSON</p>
         </div>
       </div>
 
       {/* Segmented Control */}
-      <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200">
+      <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
         <button
           id="tab-auto-backup"
           type="button"
           onClick={() => setActiveSubTab('auto')}
           className={`inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeSubTab === 'auto'
-              ? 'bg-white text-slate-900 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs'
+              : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <Cloud className="h-3.5 w-3.5" />
@@ -314,8 +314,8 @@ export const BackupView: React.FC = () => {
           onClick={() => setActiveSubTab('manual')}
           className={`inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeSubTab === 'manual'
-              ? 'bg-white text-slate-900 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-xs'
+              : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <HardDrive className="h-3.5 w-3.5" />
@@ -331,83 +331,81 @@ export const BackupView: React.FC = () => {
         <div className="space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Export */}
-            <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+            <div className="bg-white dark:bg-[#15171C] rounded-xl border border-slate-200 dark:border-zinc-800 p-5 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
-                <div className="pb-3 border-b border-slate-100">
-                  <h2 className="text-sm font-semibold text-slate-900">Simpan file cadangan</h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                <div className="pb-3 border-b border-slate-100 dark:border-zinc-800">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Simpan file cadangan</h2>
+                  <p className="text-xs text-slate-600 dark:text-zinc-300 mt-0.5">
                     Pilih bagian data yang ingin diunduh ke komputer atau HP.
                   </p>
                 </div>
 
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-zinc-800/80">
                   <button
                     id="btn-backup-full"
                     type="button"
                     onClick={handleDownloadFullBackup}
-                    className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 dark:hover:bg-zinc-800/60 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700 shrink-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 shrink-0">
                         <FileJson className="h-4.5 w-4.5" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-slate-900">Semua data (.JSON)</p>
-                        <p className="text-[11px] text-slate-500 tabular-nums">
+                        <p className="text-xs font-semibold text-slate-900 dark:text-white">Semua data (.JSON)</p>
+                        <p className="text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
                           {transactions.length} transaksi · {products.length} produk · {expenses.length} pengeluaran
                         </p>
                       </div>
                     </div>
-                    <Download className="h-4 w-4 text-slate-400 shrink-0" />
+                    <Download className="h-4 w-4 text-slate-400 dark:text-zinc-400 shrink-0" />
                   </button>
 
                   <button
                     id="btn-backup-transactions"
                     type="button"
                     onClick={handleDownloadTransactionsOnly}
-                    className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 dark:hover:bg-zinc-800/60 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 shrink-0">
                         <ShoppingCart className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-slate-900">Transaksi & pengeluaran saja</p>
-                        <p className="text-[11px] text-slate-500">Untuk arsip penjualan dan laporan bulanan</p>
+                        <p className="text-xs font-semibold text-slate-900 dark:text-white">Transaksi & pengeluaran saja</p>
+                        <p className="text-[11px] text-slate-500 dark:text-zinc-400">Untuk arsip penjualan dan laporan bulanan</p>
                       </div>
                     </div>
-                    <Download className="h-4 w-4 text-slate-400 shrink-0" />
+                    <Download className="h-4 w-4 text-slate-400 dark:text-zinc-400 shrink-0" />
                   </button>
 
                   <button
                     id="btn-backup-products"
                     type="button"
                     onClick={handleDownloadProductsOnly}
-                    className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 dark:hover:bg-zinc-800/60 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700 shrink-0">
-                        <Package className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-slate-900">Daftar produk & kategori</p>
-                        <p className="text-[11px] text-slate-500">Untuk menyimpan SKU, harga, dan stok</p>
-                      </div>
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 shrink-0">
+                      <Package className="h-4 w-4" />
                     </div>
-                    <Download className="h-4 w-4 text-slate-400 shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-slate-900 dark:text-white">Daftar produk & kategori</p>
+                      <p className="text-[11px] text-slate-500 dark:text-zinc-400">Untuk menyimpan SKU, harga, dan stok</p>
+                    </div>
+                    <Download className="h-4 w-4 text-slate-400 dark:text-zinc-400 shrink-0" />
                   </button>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] text-slate-500">Butuh teks mentahnya?</span>
+              <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+                <span className="text-[11px] text-slate-500 dark:text-zinc-400">Butuh teks mentahnya?</span>
                 <button
                   type="button"
                   onClick={handleCopyJson}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
                 >
                   {copied ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -417,11 +415,11 @@ export const BackupView: React.FC = () => {
             </div>
 
             {/* Restore */}
-            <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+            <div className="bg-white dark:bg-[#15171C] rounded-xl border border-slate-200 dark:border-zinc-800 p-5 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
-                <div className="pb-3 border-b border-slate-100">
-                  <h2 className="text-sm font-semibold text-slate-900">Pulihkan dari file</h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                <div className="pb-3 border-b border-slate-100 dark:border-zinc-800">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Pulihkan dari file</h2>
+                  <p className="text-xs text-slate-600 dark:text-zinc-300 mt-0.5">
                     Unggah file cadangan JSON untuk mengganti atau menggabungkan data.
                   </p>
                 </div>
@@ -430,7 +428,7 @@ export const BackupView: React.FC = () => {
                   onDragOver={handleDragOver}
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className="border border-dashed border-slate-300 hover:border-indigo-500 hover:bg-slate-50 rounded-xl p-8 text-center cursor-pointer transition-colors space-y-2"
+                  className="border border-dashed border-slate-300 dark:border-zinc-700 hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-zinc-900 rounded-xl p-8 text-center cursor-pointer transition-colors space-y-2"
                 >
                   <input
                     ref={fileInputRef}
@@ -439,37 +437,37 @@ export const BackupView: React.FC = () => {
                     onChange={handleFileChange}
                     className="hidden"
                   />
-                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200">
                     <Upload className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-slate-900">
-                      Pilih file <span className="text-indigo-700">.JSON</span> atau seret ke kotak ini
+                    <p className="text-xs font-semibold text-slate-900 dark:text-white">
+                      Pilih file <span className="text-indigo-700 dark:text-indigo-300">.JSON</span> atau seret ke kotak ini
                     </p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">
                       Isi file akan diperiksa dulu sebelum diterapkan.
                     </p>
                   </div>
                 </div>
 
                 {parseError && (
-                  <div className="flex items-start gap-2 rounded-lg bg-red-50 border border-red-200 p-3 text-xs text-red-700">
+                  <div className="flex items-start gap-2 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-500/40 p-3 text-xs text-red-700 dark:text-red-300">
                     <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                     <span>{parseError}</span>
                   </div>
                 )}
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-slate-500">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+              <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-zinc-400">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>Anda akan diminta konfirmasi sebelum data diubah.</span>
               </div>
             </div>
           </div>
 
-          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex items-start gap-3">
-            <HelpCircle className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
-            <p className="text-xs text-slate-600 leading-relaxed">
+          <div className="bg-slate-50 dark:bg-[#181B22] p-4 rounded-xl border border-slate-200 dark:border-zinc-800 flex items-start gap-3">
+            <HelpCircle className="h-4 w-4 text-slate-500 dark:text-zinc-400 shrink-0 mt-0.5" />
+            <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
               Sebaiknya simpan cadangan setiap akhir minggu atau setelah tutup buku bulanan, lalu
               taruh salinannya di Google Drive atau penyimpanan eksternal supaya mudah dicari bila perlu.
             </p>
@@ -479,55 +477,55 @@ export const BackupView: React.FC = () => {
 
       {/* Restore Confirmation Modal */}
       {isConfirmModalOpen && parsedBackup && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
-          <div className="w-full max-w-lg rounded-xl bg-white p-6 border border-slate-200 space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
+          <div className="w-full max-w-lg rounded-xl bg-white dark:bg-[#15171C] p-6 border border-slate-200 dark:border-zinc-800 space-y-5">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700 shrink-0">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 shrink-0">
                 <FileJson className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">Konfirmasi pemulihan data</h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">Konfirmasi pemulihan data</h3>
+                <p className="text-xs text-slate-600 dark:text-zinc-300 mt-0.5">
                   Cek ringkasan isi file {selectedFile ? `"${selectedFile.name}"` : ''} sebelum melanjutkan.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-3 text-xs">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                <span className="text-slate-500">Nama toko</span>
-                <strong className="font-semibold text-slate-900">
+            <div className="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 p-4 space-y-3 text-xs">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+                <span className="text-slate-600 dark:text-zinc-400">Nama toko</span>
+                <strong className="font-semibold text-slate-900 dark:text-white">
                   {parsedBackup.store?.name || storeProfile.name}
                 </strong>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Dibuat pada</span>
-                <span className="font-mono text-slate-700 tabular-nums">
+                <span className="text-slate-600 dark:text-zinc-400">Dibuat pada</span>
+                <span className="font-mono text-slate-800 dark:text-zinc-200 tabular-nums">
                   {new Date(parsedBackup.exportedAt || Date.now()).toLocaleString('id-ID')}
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
                 <div>
-                  <span className="text-[11px] text-slate-500 block">Transaksi</span>
-                  <strong className="text-sm font-semibold text-slate-900 tabular-nums">
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400 block">Transaksi</span>
+                  <strong className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                     {parsedBackup.data?.transactions?.length || 0}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[11px] text-slate-500 block">Produk</span>
-                  <strong className="text-sm font-semibold text-slate-900 tabular-nums">
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400 block">Produk</span>
+                  <strong className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                     {parsedBackup.data?.products?.length || 0}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[11px] text-slate-500 block">Kategori</span>
-                  <strong className="text-sm font-semibold text-slate-900 tabular-nums">
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400 block">Kategori</span>
+                  <strong className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                     {parsedBackup.data?.categories?.length || 0}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[11px] text-slate-500 block">Pengeluaran</span>
-                  <strong className="text-sm font-semibold text-slate-900 tabular-nums">
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400 block">Pengeluaran</span>
+                  <strong className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                     {parsedBackup.data?.expenses?.length || 0}
                   </strong>
                 </div>
@@ -535,21 +533,21 @@ export const BackupView: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-slate-900">Cara memulihkan</label>
+              <label className="block text-xs font-semibold text-slate-900 dark:text-white">Cara memulihkan</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={() => setRestoreMode('replace')}
                   className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                     restoreMode === 'replace'
-                      ? 'border-indigo-600 bg-indigo-50/60'
-                      : 'border-slate-200 bg-white hover:bg-slate-50'
+                      ? 'border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/50'
+                      : 'border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800'
                   }`}
                 >
-                  <strong className="text-xs font-semibold text-slate-900 block">
+                  <strong className="text-xs font-semibold text-slate-900 dark:text-white block">
                     Ganti semua data
                   </strong>
-                  <span className="text-[11px] text-slate-500 mt-0.5 block">
+                  <span className="text-[11px] text-slate-600 dark:text-zinc-300 mt-0.5 block">
                     Data saat ini akan diganti dengan isi file cadangan.
                   </span>
                 </button>
@@ -559,25 +557,25 @@ export const BackupView: React.FC = () => {
                   onClick={() => setRestoreMode('merge')}
                   className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                     restoreMode === 'merge'
-                      ? 'border-indigo-600 bg-indigo-50/60'
-                      : 'border-slate-200 bg-white hover:bg-slate-50'
+                      ? 'border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/50'
+                      : 'border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800'
                   }`}
                 >
-                  <strong className="text-xs font-semibold text-slate-900 block">
+                  <strong className="text-xs font-semibold text-slate-900 dark:text-white block">
                     Gabungkan data
                   </strong>
-                  <span className="text-[11px] text-slate-500 mt-0.5 block">
+                  <span className="text-[11px] text-slate-600 dark:text-zinc-300 mt-0.5 block">
                     Tambahkan data baru tanpa menghapus yang sudah ada.
                   </span>
                 </button>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-zinc-800">
               <button
                 type="button"
                 onClick={() => setIsConfirmModalOpen(false)}
-                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                className="rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2 text-xs font-medium text-slate-800 dark:text-zinc-100 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 Batal
               </button>

@@ -13,7 +13,6 @@ import {
   Receipt,
   X,
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useApp } from '../context/AppContext';
 import { Product, CustomerOrder, CustomerOrderItem } from '../types';
 import { QueueOrderReceiptModal } from '../components/modals/QueueOrderReceiptModal';
@@ -164,16 +163,6 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
     setIsCheckoutModalOpen(false);
     setIsTrayOpen(false);
     setIsThermalReceiptModalOpen(true);
-
-    try {
-      confetti({
-        particleCount: 80,
-        spread: 60,
-        origin: { y: 0.6 },
-      });
-    } catch {
-      // non-critical
-    }
 
     showToast(`Pesanan #${newOrder.queueNumber} terkirim ke kasir.`, 'success');
   };
@@ -480,7 +469,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
 
       {/* Bottom Order Bar */}
       {totalItemsCount > 0 && (
-        <div className="fixed bottom-3 inset-x-3 max-w-xl mx-auto z-40">
+        <div className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 max-w-xl mx-auto z-40">
           <div className="bg-slate-900 text-white p-3 rounded-xl flex items-center justify-between gap-3 border border-slate-800">
             <div className="pl-1 tabular-nums">
               <span className="text-[11px] text-slate-400 block">{totalItemsCount} menu dipilih</span>

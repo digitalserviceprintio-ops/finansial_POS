@@ -8,7 +8,7 @@ export const ToastContainer: React.FC = () => {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4">
+    <div className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-4 inset-x-3 sm:left-auto sm:right-4 z-50 flex flex-col gap-2 pointer-events-none sm:max-w-sm sm:w-full">
       {toasts.map((toast) => {
         let bg = 'bg-white border-slate-200 text-slate-900';
         let Icon = CheckCircle2;

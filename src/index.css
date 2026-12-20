@@ -20,19 +20,23 @@
 }
 
 .dark {
-  --surface-canvas: #020617;
-  --surface-card: #0F172A;
-  --surface-subtle: #1E293B;
-  --border-hairline: #1E293B;
-  --ink-primary: #F1F5F9;
-  --ink-secondary: #CBD5E1;
-  --ink-muted: #94A3B8;
+  --surface-canvas: #0B0C0F;
+  --surface-card: #15171C;
+  --surface-subtle: #1D2027;
+  --border-hairline: #2B2F3A;
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #D4D9E2;
+  --ink-muted: #A6AEBC;
   --accent-primary: #818CF8;
   --accent-primary-hover: #6366F1;
-  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-soft: rgba(99, 102, 241, 0.18);
 }
 
 @layer base {
+  html, body {
+    overflow-x: clip;
+  }
+
   html {
     font-family: var(--font-sans);
     background-color: var(--surface-canvas);
@@ -73,6 +77,126 @@
 
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Matte Black ("Hitam Doff") Signature Card & Smooth Transition System */
+  .matte-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1b1e24 0%, #14161a 55%, #111317 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #f8fafc;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.085),
+      0 10px 24px -14px rgba(0, 0, 0, 0.55);
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .matte-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      118deg,
+      transparent 18%,
+      rgba(255, 255, 255, 0.06) 46%,
+      rgba(255, 255, 255, 0.015) 56%,
+      transparent 76%
+    );
+    transform: translateX(-115%);
+    transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .matte-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+      0 18px 36px -16px rgba(0, 0, 0, 0.72),
+      0 4px 12px -4px rgba(17, 19, 23, 0.45);
+  }
+
+  .matte-card:hover::before {
+    transform: translateX(115%);
+  }
+
+  .matte-card:active {
+    transform: translateY(0) scale(0.99);
+    transition-duration: 140ms;
+  }
+
+  .matte-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .matte-surface {
+    background-color: #ffffff;
+    border: 1px solid #e4e7ec;
+    color: #0f172a;
+    box-shadow: 0 2px 10px -6px rgba(15, 17, 23, 0.08);
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .matte-surface:hover {
+    border-color: rgba(20, 22, 26, 0.24);
+    box-shadow: 0 14px 30px -16px rgba(15, 17, 23, 0.2);
+  }
+
+  .dark .matte-surface {
+    background: linear-gradient(165deg, #17191f 0%, #13151a 100%);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f4f5f7;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.055),
+      0 10px 26px -16px rgba(0, 0, 0, 0.72);
+  }
+
+  .dark .matte-surface:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+      0 18px 34px -16px rgba(0, 0, 0, 0.85);
+  }
+
+  .matte-card-interactive {
+    will-change: transform;
+  }
+
+  .matte-card-interactive:hover {
+    transform: translateY(-2px);
+    background-color: #16181d;
+    background-image: linear-gradient(160deg, #1e2128 0%, #14161b 100%);
+    border-color: #343946;
+    color: #f8fafc;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 16px 32px -14px rgba(0, 0, 0, 0.45);
+  }
+
+  .matte-card-interactive:hover .matte-ink-title {
+    color: #ffffff;
+  }
+
+  .matte-card-interactive:hover .matte-ink-muted {
+    color: #cbd1dc;
+  }
+
+  .matte-card-interactive:active {
+    transform: translateY(0) scale(0.985);
+    transition-duration: 130ms;
   }
 
   /* Liquid Glass Surfaces & Specular Motion */

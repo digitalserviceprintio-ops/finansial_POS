@@ -13,7 +13,6 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useApp } from '../../context/AppContext';
 import { PaymentMethod } from '../../types';
 
@@ -174,15 +173,6 @@ export const PaymentModal: React.FC = () => {
     processTimeoutRef.current = setTimeout(() => {
       processTimeoutRef.current = null;
       setIsProcessing(false);
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 60,
-          origin: { y: 0.6 },
-        });
-      } catch {
-        // Ignore confetti errors in restricted environments
-      }
       processPayment(
         pendingPaymentMethod,
         pendingPaymentMethod === 'Tunai' ? safeCashGiven : undefined,

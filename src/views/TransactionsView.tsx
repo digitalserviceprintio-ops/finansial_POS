@@ -451,14 +451,14 @@ Terima kasih atas kunjungan Anda!`;
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-baseline gap-2.5 flex-wrap">
-            <h1 className="text-xl font-semibold text-slate-900 tracking-tight">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
               Riwayat Transaksi
             </h1>
-            <span className="text-xs text-slate-500 font-mono tabular-nums">
+            <span className="text-xs text-slate-600 dark:text-zinc-300 font-mono tabular-nums">
               {transactions.length} nota
             </span>
           </div>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="text-sm text-slate-600 dark:text-zinc-300 mt-0.5">
             Daftar nota kasir, laporan penjualan detail, dan cetak ulang struk.
           </p>
         </div>
@@ -467,17 +467,17 @@ Terima kasih atas kunjungan Anda!`;
           {viewMode === 'list' && (
             <button
               onClick={handleExportCSV}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] px-3 py-2 text-xs font-medium text-slate-800 dark:text-zinc-100 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Unduh Data Riwayat Format CSV"
             >
-              <Download className="h-3.5 w-3.5 text-slate-500" />
+              <Download className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
               <span>Ekspor CSV</span>
             </button>
           )}
 
           <button
             onClick={() => setCurrentTab('pos')}
-            className="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-medium text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <PlusCircle className="h-3.5 w-3.5" />
             <span>Transaksi Baru</span>
@@ -486,19 +486,19 @@ Terima kasih atas kunjungan Anda!`;
       </div>
 
       {/* Segmented Sub-View Tabs */}
-      <div className="inline-flex items-center rounded-lg bg-slate-100 p-1 max-w-full overflow-x-auto no-scrollbar">
+      <div className="inline-flex items-center rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-1 max-w-full overflow-x-auto no-scrollbar">
         <button
           id="tab-transactions-list"
           onClick={() => setViewMode('list')}
           className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             viewMode === 'list'
-              ? 'bg-white text-slate-900 shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-2xs'
+              : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <Receipt className="h-3.5 w-3.5" />
           <span>Daftar Nota</span>
-          <span className="text-[11px] text-slate-500 font-mono tabular-nums">
+          <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono tabular-nums">
             {filteredTransactions.length}
           </span>
         </button>
@@ -508,8 +508,8 @@ Terima kasih atas kunjungan Anda!`;
           onClick={() => setViewMode('detail_report')}
           className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             viewMode === 'detail_report'
-              ? 'bg-white text-slate-900 shadow-2xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-2xs'
+              : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <BarChart3 className="h-3.5 w-3.5" />
@@ -538,40 +538,40 @@ Terima kasih atas kunjungan Anda!`;
       ) : (
         <>
           {/* KPI Summary Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-slate-200 bg-white divide-y lg:divide-y-0 lg:divide-x divide-slate-200 overflow-hidden">
+          <div className="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-zinc-800 overflow-hidden">
             <div className="p-4 sm:px-5 space-y-1">
-              <p className="text-xs font-medium text-slate-500">Total omset selesai</p>
-              <p className="text-lg sm:text-xl font-semibold text-slate-900 font-mono tabular-nums">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Total omset selesai</p>
+              <p className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums">
                 {formatCurrency(stats.totalRev)}
               </p>
-              <p className="text-xs text-slate-500 truncate" title={activePeriodLabel}>
+              <p className="text-xs text-slate-500 dark:text-zinc-400 truncate" title={activePeriodLabel}>
                 {activePeriodLabel}
               </p>
             </div>
 
-            <div className="p-4 sm:px-5 space-y-1 border-l border-slate-200 lg:border-l-0">
-              <p className="text-xs font-medium text-slate-500">Transaksi selesai</p>
-              <p className="text-lg sm:text-xl font-semibold text-slate-900 font-mono tabular-nums">
+            <div className="p-4 sm:px-5 space-y-1 border-l border-slate-200 dark:border-zinc-800 lg:border-l-0">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Transaksi selesai</p>
+              <p className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums">
                 {stats.count}
-                <span className="text-xs font-sans font-normal text-slate-500 ml-1">nota</span>
+                <span className="text-xs font-sans font-normal text-slate-500 dark:text-zinc-400 ml-1">nota</span>
               </p>
-              <p className="text-xs text-emerald-700">Tercatat otomatis</p>
+              <p className="text-xs text-emerald-700 dark:text-emerald-400">Tercatat otomatis</p>
             </div>
 
             <div className="p-4 sm:px-5 space-y-1">
-              <p className="text-xs font-medium text-slate-500">Rata-rata per nota</p>
-              <p className="text-lg sm:text-xl font-semibold text-slate-900 font-mono tabular-nums">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Rata-rata per nota</p>
+              <p className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums">
                 {formatCurrency(Math.round(stats.aov))}
               </p>
-              <p className="text-xs text-slate-500">Average order value</p>
+              <p className="text-xs text-slate-500 dark:text-zinc-400">Average order value</p>
             </div>
 
-            <div className="p-4 sm:px-5 space-y-1 border-l border-slate-200 lg:border-l-0">
-              <p className="text-xs font-medium text-slate-500">Metode terbanyak</p>
-              <p className="text-lg sm:text-xl font-semibold text-slate-900 truncate">
+            <div className="p-4 sm:px-5 space-y-1 border-l border-slate-200 dark:border-zinc-800 lg:border-l-0">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Metode terbanyak</p>
+              <p className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white truncate">
                 {stats.topMethod}
               </p>
-              <p className="text-xs text-slate-500 font-mono tabular-nums">
+              <p className="text-xs text-slate-500 dark:text-zinc-400 font-mono tabular-nums">
                 {stats.topMethodCount} transaksi
               </p>
             </div>

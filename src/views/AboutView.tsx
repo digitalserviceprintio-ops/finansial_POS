@@ -66,18 +66,18 @@ export const AboutView: React.FC = () => {
   ];
 
   return (
-    <div id="about-view" className="space-y-6 max-w-5xl mx-auto pb-20 lg:pb-0">
+    <div id="about-view" className="space-y-6 max-w-5xl mx-auto">
       {/* Intro Header */}
-      <section className="rounded-xl bg-white border border-slate-200 p-6 sm:p-8">
+      <section className="rounded-xl bg-white dark:bg-[#15171C] border border-slate-200 dark:border-zinc-800 p-6 sm:p-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-8 space-y-3">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">
               {APP_CONFIG.brand} · Versi {APP_CONFIG.version}
             </p>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
               Kasir dan pembukuan harian untuk usaha kecil
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
+            <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
               Membantu Anda melayani pembeli lebih cepat, merapikan antrian pesanan, memantau stok,
               dan membaca laporan keuangan usaha setiap bulan dari satu tempat.
             </p>
@@ -92,7 +92,7 @@ export const AboutView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCurrentTab('orders')}
-                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2 text-xs font-semibold text-slate-800 dark:text-zinc-100 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Lihat Antrian Pesanan
               </button>
@@ -100,7 +100,7 @@ export const AboutView: React.FC = () => {
           </div>
 
           <div className="md:col-span-4 flex justify-start md:justify-end">
-            <div className="flex items-center justify-center p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="flex items-center justify-center p-5 rounded-xl bg-slate-50 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-700/80">
               <DelPOSLogo variant="default" size="lg" showPoweredBy={false} />
             </div>
           </div>
@@ -109,20 +109,20 @@ export const AboutView: React.FC = () => {
 
       {/* Feature List */}
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-slate-900">Fitur utama</h2>
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Fitur utama</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {features.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="p-5 rounded-xl bg-white border border-slate-200 space-y-2"
+                className="p-5 rounded-xl bg-white dark:bg-[#15171C] border border-slate-200 dark:border-zinc-800 space-y-2"
               >
-                <div className="h-9 w-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+                <div className="h-9 w-9 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 flex items-center justify-center">
                   <Icon className="h-4.5 w-4.5" />
                 </div>
-                <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{item.title}</h3>
+                <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">{item.desc}</p>
               </div>
             );
           })}
@@ -130,28 +130,28 @@ export const AboutView: React.FC = () => {
       </section>
 
       {/* Security Notice */}
-      <section className="flex items-start gap-3.5 p-5 rounded-xl bg-slate-50 border border-slate-200">
-        <div className="h-9 w-9 rounded-lg bg-white border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+      <section className="flex items-start gap-3.5 p-5 rounded-xl bg-slate-50 dark:bg-[#181B22] border border-slate-200 dark:border-zinc-800">
+        <div className="h-9 w-9 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 flex items-center justify-center shrink-0">
           <ShieldCheck className="h-4.5 w-4.5" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-slate-900">Penyimpanan dan privasi data</h3>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Penyimpanan dan privasi data</h3>
+          <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
             Data transaksi, harga barang, dan pembukuan Anda dikelola oleh sistem{' '}
-            <strong className="font-semibold text-slate-900">microdata2r</strong> dan dapat dicadangkan
+            <strong className="font-semibold text-slate-900 dark:text-white">microdata2r</strong> dan dapat dicadangkan
             secara rutin agar riwayat usaha tetap aman saat berpindah perangkat.
           </p>
         </div>
       </section>
 
       {/* FAQ Accordion */}
-      <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-        <div className="flex items-center gap-2 px-5 py-4 border-b border-slate-200">
-          <HelpCircle className="h-4 w-4 text-slate-500" />
-          <h2 className="text-sm font-semibold text-slate-900">Pertanyaan umum</h2>
+      <section className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] overflow-hidden">
+        <div className="flex items-center gap-2 px-5 py-4 border-b border-slate-200 dark:border-zinc-800">
+          <HelpCircle className="h-4 w-4 text-slate-500 dark:text-zinc-400" />
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Pertanyaan umum</h2>
         </div>
 
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-slate-100 dark:divide-zinc-800/80">
           {faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
@@ -159,17 +159,17 @@ export const AboutView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 text-left text-xs font-semibold text-slate-900 hover:text-indigo-700 transition-colors cursor-pointer"
+                  className="flex w-full items-center justify-between gap-4 text-left text-xs font-semibold text-slate-900 dark:text-zinc-100 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors cursor-pointer"
                 >
                   <span>{faq.q}</span>
                   {isOpen ? (
-                    <ChevronUp className="h-4 w-4 text-slate-400 shrink-0" />
+                    <ChevronUp className="h-4 w-4 text-slate-500 dark:text-zinc-400 shrink-0" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 text-slate-400 shrink-0" />
+                    <ChevronDown className="h-4 w-4 text-slate-500 dark:text-zinc-400 shrink-0" />
                   )}
                 </button>
                 {isOpen && (
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed pr-6">{faq.a}</p>
+                  <p className="mt-2 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed pr-6">{faq.a}</p>
                 )}
               </div>
             );
@@ -180,29 +180,29 @@ export const AboutView: React.FC = () => {
       {/* Contact Support */}
       <section
         id="about-support-card"
-        className="p-5 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs"
+        className="p-5 rounded-xl bg-white dark:bg-[#15171C] border border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs"
       >
         <div className="flex items-center gap-3">
           <DelPOSLogo variant="icon-only" size="md" />
           <div>
-            <p className="font-semibold text-slate-900">Butuh bantuan?</p>
-            <p className="text-slate-500">Hubungi dukungan {APP_CONFIG.brand} bila ada kendala penggunaan</p>
+            <p className="font-semibold text-slate-900 dark:text-white">Butuh bantuan?</p>
+            <p className="text-slate-600 dark:text-zinc-300">Hubungi dukungan {APP_CONFIG.brand} bila ada kendala penggunaan</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <a
             id="link-support-email"
             href="mailto:digitalserviceprint.io@gmail.com"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 font-medium text-slate-800 dark:text-zinc-100 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0"
             title="Kirim email ke digitalserviceprint.io@gmail.com"
           >
-            <Mail className="h-3.5 w-3.5 text-slate-500" />
+            <Mail className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
             <span>digitalserviceprint.io@gmail.com</span>
           </a>
           <a
             id="link-support-phone"
             href="tel:082186371356"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 font-semibold text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 tabular-nums"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 font-semibold text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 tabular-nums"
             title="Hubungi telepon atau WhatsApp 082186371356"
           >
             <Phone className="h-3.5 w-3.5" />

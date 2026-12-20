@@ -140,25 +140,25 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
   };
 
   return (
-    <div id="categories-view" className="space-y-5 pb-20 lg:pb-0">
+    <div id="categories-view" className="space-y-5">
       {/* Page Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
             Kategori Produk
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 dark:text-zinc-300 mt-1">
             Atur kelompok produk supaya mudah dicari saat melayani di kasir.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setCurrentTab('products')}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.12] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Package className="h-3.5 w-3.5 text-slate-500" />
+            <Package className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
             <span>Semua Produk</span>
           </button>
           <button
@@ -168,7 +168,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
               setEditingCategory(null);
               setIsAddModalOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 dark:bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Tambah Kategori</span>
@@ -176,56 +176,56 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
         </div>
       </div>
 
-      {/* Summary Metrics */}
+      {/* Summary Metrics (Matte Black / Hitam Doff) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Jumlah kategori</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-2xl matte-card p-4">
+          <p className="text-xs font-medium text-zinc-200">Jumlah kategori</p>
+          <p className="mt-1.5 text-2xl font-bold text-white tabular-nums">
             {totalCategoriesCount}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500">Kelompok aktif di kasir</p>
+          <p className="mt-0.5 text-[11px] text-zinc-300">Kelompok aktif di kasir</p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Total produk</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-2xl matte-card p-4">
+          <p className="text-xs font-medium text-zinc-200">Total produk</p>
+          <p className="mt-1.5 text-2xl font-bold text-white tabular-nums">
             {totalProductsCount}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500">Terhubung ke etalase POS</p>
+          <p className="mt-0.5 text-[11px] text-zinc-300">Terhubung ke etalase POS</p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Paling laris</p>
-          <p className="mt-1.5 text-lg font-bold text-slate-900 truncate">
+        <div className="rounded-2xl matte-card p-4">
+          <p className="text-xs font-medium text-zinc-200">Paling laris</p>
+          <p className="mt-1.5 text-lg font-bold text-white truncate">
             {topCategory ? topCategory.name : '-'}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+          <p className="mt-0.5 text-[11px] text-zinc-300 tabular-nums">
             {topCategory ? formatCurrency(getCategoryStats(topCategory.name).totalRevenue) : 'Rp 0'}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Total penjualan</p>
-          <p className="mt-1.5 text-lg font-bold text-slate-900 truncate tabular-nums">
+        <div className="rounded-2xl matte-card p-4">
+          <p className="text-xs font-medium text-zinc-200">Total penjualan</p>
+          <p className="mt-1.5 text-lg font-bold text-white truncate tabular-nums">
             {formatCurrency(totalAllRevenue)}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500">Dari seluruh transaksi</p>
+          <p className="mt-0.5 text-[11px] text-zinc-300">Dari seluruh transaksi</p>
         </div>
       </div>
 
       {/* Table Card */}
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div className="matte-surface rounded-2xl overflow-hidden">
         {/* Search & Sort Toolbar */}
-        <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+        <div className="p-4 border-b border-slate-200 dark:border-white/[0.1] flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-zinc-400" />
             <input
               id="search-category-input"
               type="text"
               placeholder="Cari nama atau keterangan kategori..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] py-2 pl-9 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
             />
           </div>
 
@@ -233,7 +233,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
             id="sort-category-select"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'name' | 'products' | 'revenue' | 'sold')}
-            className="rounded-lg border border-slate-200 bg-white py-2 px-3 text-xs font-medium text-slate-700 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+            className="rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-[#1B1E25] py-2 px-3 text-xs font-medium text-slate-700 dark:text-slate-100 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
           >
             <option value="name">Urutkan: Nama (A - Z)</option>
             <option value="products">Urutkan: Produk terbanyak</option>
@@ -246,7 +246,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-500">
+              <tr className="border-b border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-white/[0.04] text-slate-600 dark:text-zinc-300">
                 <th className="py-3 px-4 font-medium w-12 text-center">#</th>
                 <th className="py-3 px-4 font-medium min-w-[200px]">Kategori</th>
                 <th className="py-3 px-4 font-medium min-w-[200px]">Keterangan</th>
@@ -258,12 +258,12 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                 <th className="py-3 px-4 font-medium text-right min-w-[170px]">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.07]">
               {sortedCategories.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-slate-500">
-                    <Layers className="h-7 w-7 mx-auto mb-2 text-slate-300" />
-                    <p className="font-semibold text-xs text-slate-700">Belum ada kategori yang cocok</p>
+                  <td colSpan={9} className="py-12 text-center text-slate-500 dark:text-zinc-300">
+                    <Layers className="h-7 w-7 mx-auto mb-2 text-slate-300 dark:text-zinc-500" />
+                    <p className="font-semibold text-xs text-slate-700 dark:text-slate-100">Belum ada kategori yang cocok</p>
                     <p className="text-[11px] mt-0.5">Coba ganti kata kunci pencarian atau tambah kategori baru.</p>
                   </td>
                 </tr>
@@ -277,10 +277,10 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                     <React.Fragment key={category.id}>
                       <tr
                         className={`transition-colors ${
-                          isSelected ? 'bg-indigo-50/40' : 'hover:bg-slate-50/80'
+                          isSelected ? 'bg-indigo-50/40 dark:bg-indigo-500/10' : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.04]'
                         }`}
                       >
-                        <td className="py-3.5 px-4 text-center text-slate-400 tabular-nums">
+                        <td className="py-3.5 px-4 text-center text-slate-500 dark:text-zinc-400 tabular-nums">
                           {index + 1}
                         </td>
 
@@ -293,8 +293,8 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                               <IconComponent className="h-4 w-4" />
                             </div>
                             <div className="min-w-0">
-                              <p className="font-semibold text-slate-900 truncate">{category.name}</p>
-                              <span className="font-mono text-[10px] text-slate-400">
+                              <p className="font-semibold text-slate-900 dark:text-slate-50 truncate">{category.name}</p>
+                              <span className="font-mono text-[10px] text-slate-500 dark:text-zinc-400">
                                 /{category.slug}
                               </span>
                             </div>
@@ -302,20 +302,20 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                         </td>
 
                         <td className="py-3.5 px-4">
-                          <p className="text-slate-600 text-[11px] line-clamp-2 max-w-xs">
+                          <p className="text-slate-600 dark:text-zinc-300 text-[11px] line-clamp-2 max-w-xs">
                             {category.description || 'Kelompok produk di kasir.'}
                           </p>
                         </td>
 
-                        <td className="py-3.5 px-4 text-right font-medium text-slate-900 tabular-nums">
+                        <td className="py-3.5 px-4 text-right font-medium text-slate-900 dark:text-slate-100 tabular-nums">
                           {stats.productCount}
                         </td>
 
                         <td className="py-3.5 px-4 text-right tabular-nums">
                           <div className="flex flex-col items-end">
-                            <span className="font-medium text-slate-900">{stats.totalStock}</span>
+                            <span className="font-medium text-slate-900 dark:text-slate-100">{stats.totalStock}</span>
                             {stats.lowStockCount > 0 && (
-                              <span className="text-[10px] font-medium text-amber-700 inline-flex items-center gap-0.5">
+                              <span className="text-[10px] font-medium text-amber-700 dark:text-amber-300 inline-flex items-center gap-0.5">
                                 <AlertTriangle className="h-2.5 w-2.5" />
                                 {stats.lowStockCount} menipis
                               </span>
@@ -323,18 +323,18 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4 text-right font-medium text-slate-700 tabular-nums">
+                        <td className="py-3.5 px-4 text-right font-medium text-slate-700 dark:text-zinc-200 tabular-nums">
                           {stats.totalSoldItems}
                         </td>
 
-                        <td className="py-3.5 px-4 text-right font-semibold text-slate-900 tabular-nums">
+                        <td className="py-3.5 px-4 text-right font-semibold text-slate-900 dark:text-white tabular-nums">
                           {formatCurrency(stats.totalRevenue)}
                         </td>
 
                         <td className="py-3.5 px-4 text-center">
                           <span
                             className={`text-[11px] font-medium whitespace-nowrap ${
-                              stats.productCount > 0 ? 'text-emerald-700' : 'text-slate-400'
+                              stats.productCount > 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-500 dark:text-zinc-400'
                             }`}
                           >
                             {stats.productCount > 0 ? 'Aktif' : 'Kosong'}
@@ -350,7 +350,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                                 isSelected
                                   ? 'bg-indigo-700 text-white'
-                                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                                  : 'bg-slate-100 dark:bg-white/[0.08] text-slate-700 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-white/[0.14]'
                               }`}
                               title="Lihat daftar produk"
                             >
@@ -373,7 +373,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                                   setCurrentTab('products');
                                 }
                               }}
-                              className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                              className="rounded-md p-1.5 text-slate-500 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/[0.1] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                               title={`Tambah produk ke ${category.name}`}
                             >
                               <Plus className="h-3.5 w-3.5" />
@@ -383,7 +383,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                               id={`edit-cat-${category.id}`}
                               type="button"
                               onClick={(e) => handleEdit(category, e)}
-                              className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-700 transition-colors cursor-pointer"
+                              className="rounded-md p-1.5 text-slate-500 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/[0.1] hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors cursor-pointer"
                               title="Ubah kategori"
                             >
                               <Edit2 className="h-3.5 w-3.5" />
@@ -393,7 +393,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                               id={`delete-cat-${category.id}`}
                               type="button"
                               onClick={(e) => handleDelete(category, e)}
-                              className="rounded-md p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
+                              className="rounded-md p-1.5 text-slate-500 dark:text-zinc-300 hover:bg-red-50 dark:hover:bg-rose-500/15 hover:text-red-600 dark:hover:text-rose-300 transition-colors cursor-pointer"
                               title="Hapus kategori"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -405,14 +405,14 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                       {/* Expanded Product List */}
                       {isSelected && (
                         <tr>
-                          <td colSpan={9} className="bg-slate-50/70 px-4 py-4 border-b border-slate-200">
-                            <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
-                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 border-b border-slate-100">
+                          <td colSpan={9} className="bg-slate-50/70 dark:bg-white/[0.03] px-4 py-4 border-b border-slate-200 dark:border-white/[0.08]">
+                            <div className="rounded-lg border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#17191F] overflow-hidden">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 border-b border-slate-100 dark:border-white/[0.08]">
                                 <div>
-                                  <h4 className="text-xs font-semibold text-slate-900">
+                                  <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-50">
                                     Produk dalam {category.name}
                                   </h4>
-                                  <p className="text-[11px] text-slate-500 tabular-nums">
+                                  <p className="text-[11px] text-slate-500 dark:text-zinc-300 tabular-nums">
                                     {stats.productCount} produk · {stats.totalStock} stok tersedia
                                   </p>
                                 </div>
@@ -426,7 +426,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                                       setCurrentTab('products');
                                     }
                                   }}
-                                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 dark:bg-indigo-600 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                                 >
                                   <Plus className="h-3 w-3" />
                                   <span>Tambah Produk</span>
@@ -434,14 +434,14 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                               </div>
 
                               {stats.products.length === 0 ? (
-                                <p className="text-center py-6 text-xs text-slate-500">
+                                <p className="text-center py-6 text-xs text-slate-500 dark:text-zinc-300">
                                   Belum ada produk di kategori ini.
                                 </p>
                               ) : (
                                 <div className="overflow-x-auto">
                                   <table className="w-full text-left text-xs">
                                     <thead>
-                                      <tr className="border-b border-slate-100 bg-slate-50 text-slate-500 text-[11px]">
+                                      <tr className="border-b border-slate-100 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] text-slate-600 dark:text-zinc-300 text-[11px]">
                                         <th className="py-2 px-4 font-medium">Produk</th>
                                         <th className="py-2 px-4 font-medium">SKU</th>
                                         <th className="py-2 px-4 font-medium text-right">Harga modal</th>
@@ -451,42 +451,42 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                                         <th className="py-2 px-4 font-medium text-right">Aksi</th>
                                       </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100">
+                                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.07]">
                                       {stats.products.map((prod) => {
                                         const minLimit = prod.minStockAlert ?? 5;
                                         const isLow = prod.stock <= minLimit;
                                         return (
-                                          <tr key={prod.id} className="hover:bg-slate-50/70">
+                                          <tr key={prod.id} className="hover:bg-slate-50/70 dark:hover:bg-white/[0.04]">
                                             <td className="py-2.5 px-4">
                                               <div className="flex items-center gap-2.5">
                                                 <img
                                                   src={prod.image}
                                                   alt={prod.name}
-                                                  className="h-7 w-7 rounded-md object-cover border border-slate-200 shrink-0"
+                                                  className="h-7 w-7 rounded-md object-cover border border-slate-200 dark:border-white/[0.1] shrink-0"
                                                   referrerPolicy="no-referrer"
                                                 />
-                                                <span className="font-medium text-slate-900">
+                                                <span className="font-medium text-slate-900 dark:text-slate-100">
                                                   {prod.name}
                                                 </span>
                                               </div>
                                             </td>
-                                            <td className="py-2.5 px-4 font-mono text-slate-500 text-[11px]">
+                                            <td className="py-2.5 px-4 font-mono text-slate-600 dark:text-zinc-300 text-[11px]">
                                               {prod.sku}
                                             </td>
-                                            <td className="py-2.5 px-4 text-right text-slate-600 tabular-nums">
+                                            <td className="py-2.5 px-4 text-right text-slate-700 dark:text-zinc-200 tabular-nums">
                                               {formatCurrency(prod.purchasePrice)}
                                             </td>
-                                            <td className="py-2.5 px-4 text-right font-semibold text-slate-900 tabular-nums">
+                                            <td className="py-2.5 px-4 text-right font-semibold text-slate-900 dark:text-white tabular-nums">
                                               {formatCurrency(prod.sellingPrice)}
                                             </td>
                                             <td className="py-2.5 px-4 text-right tabular-nums">
                                               <span
                                                 className={`text-[11px] font-medium ${
                                                   prod.stock === 0
-                                                    ? 'text-red-700'
+                                                    ? 'text-red-700 dark:text-rose-300'
                                                     : isLow
-                                                    ? 'text-amber-700'
-                                                    : 'text-slate-700'
+                                                    ? 'text-amber-700 dark:text-amber-300'
+                                                    : 'text-slate-700 dark:text-zinc-200'
                                                 }`}
                                               >
                                                 {prod.stock === 0
@@ -496,7 +496,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                                                   : `${prod.stock} unit`}
                                               </span>
                                             </td>
-                                            <td className="py-2.5 px-4 text-right text-slate-600 tabular-nums">
+                                            <td className="py-2.5 px-4 text-right text-slate-700 dark:text-zinc-200 tabular-nums">
                                               {prod.soldCount || 0}
                                             </td>
                                             <td className="py-2.5 px-4 text-right">
@@ -509,7 +509,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                                                     setCurrentTab('products');
                                                   }
                                                 }}
-                                                className="rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+                                                className="rounded-md bg-slate-100 dark:bg-white/[0.08] px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-white/[0.14] transition-colors cursor-pointer"
                                               >
                                                 Ubah
                                               </button>

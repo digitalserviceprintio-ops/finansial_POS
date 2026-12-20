@@ -281,12 +281,12 @@ export const SettingsView: React.FC = () => {
   };
 
   return (
-    <div id="settings-view" className="space-y-5 max-w-4xl mx-auto pb-20 lg:pb-8">
+    <div id="settings-view" className="space-y-5 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-5">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">Pengaturan</h1>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Pengaturan</h1>
+          <p className="text-xs text-slate-600 dark:text-zinc-300 mt-0.5">
             Atur profil toko, rekening transfer, printer struk, keamanan, dan cadangan data.
           </p>
         </div>
@@ -294,7 +294,7 @@ export const SettingsView: React.FC = () => {
         <button
           type="button"
           onClick={handleQuickBackup}
-          className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap self-start sm:self-auto cursor-pointer"
+          className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-700 whitespace-nowrap self-start sm:self-auto cursor-pointer"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Unduh cadangan JSON</span>
@@ -305,37 +305,37 @@ export const SettingsView: React.FC = () => {
       <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
         <a
           href="#settings-store-identity"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-700 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
         >
-          <Store className="h-3.5 w-3.5 text-slate-500" />
+          <Store className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Profil toko</span>
         </a>
         <a
           href="#settings-bank-accounts"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-700 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
         >
-          <Landmark className="h-3.5 w-3.5 text-slate-500" />
+          <Landmark className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Rekening bank ({bankAccounts.length})</span>
         </a>
         <a
           href="#settings-cashier-tax"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-700 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
         >
-          <User className="h-3.5 w-3.5 text-slate-500" />
+          <User className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Kasir dan pajak</span>
         </a>
         <a
           href="#settings-printer"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-700 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
         >
-          <Bluetooth className="h-3.5 w-3.5 text-slate-500" />
+          <Bluetooth className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Printer</span>
         </a>
         <a
           href="#settings-security-lock"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-700 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
         >
-          <Lock className="h-3.5 w-3.5 text-slate-500" />
+          <Lock className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Kunci layar</span>
         </a>
       </div>
