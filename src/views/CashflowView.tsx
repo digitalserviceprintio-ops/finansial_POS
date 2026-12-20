@@ -82,15 +82,15 @@ export const CashflowView: React.FC<CashflowViewProps> = ({ onOpenAddExpenseModa
     });
 
   return (
-    <div id="cashflow-view" className="space-y-6 pb-20 lg:pb-0">
+    <div id="cashflow-view" className="space-y-5 pb-20 lg:pb-0">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-[#e2e1ec] shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-[#1b1b23] tracking-tight">
-            Keuangan & Arus Kas
+          <h1 className="text-lg sm:text-xl font-semibold text-slate-900 tracking-tight">
+            Arus Kas
           </h1>
-          <p className="text-xs text-[#767680] mt-0.5">
-            Buku kas harian dan monitoring likuiditas bisnis UMKM
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Buku kas harian dan posisi likuiditas usaha.
           </p>
         </div>
 
@@ -98,26 +98,26 @@ export const CashflowView: React.FC<CashflowViewProps> = ({ onOpenAddExpenseModa
           <button
             id="btn-export-cashflow"
             onClick={() => setIsExportModalOpen(true)}
-            className="flex items-center gap-1.5 rounded-xl border border-[#e2e1ec] bg-[#fcf8ff] px-3.5 py-2 text-xs font-bold text-[#4648d4] hover:bg-[#ebeaff] hover:border-[#4648d4] transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
             title="Ekspor Buku Kas Akuntansi (CSV / Excel Rapi)"
           >
-            <FileSpreadsheet className="h-3.5 w-3.5" />
-            <span>Ekspor Buku Kas CSV</span>
+            <FileSpreadsheet className="h-3.5 w-3.5 text-slate-500" />
+            <span>Ekspor CSV</span>
           </button>
           <button
             onClick={() => {
               setCurrentTab('reports');
               setReportSubTab('profit_loss');
             }}
-            className="flex items-center gap-1.5 rounded-xl border border-[#e2e1ec] bg-[#fcf8ff] px-3.5 py-2 text-xs font-bold text-[#46464f] hover:text-[#4648d4] hover:border-[#4648d4] transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <TrendingUp className="h-3.5 w-3.5" />
-            <span>Lihat Laba Rugi</span>
+            <TrendingUp className="h-3.5 w-3.5 text-slate-500" />
+            <span>Laba Rugi</span>
           </button>
           <button
             id="btn-catat-beban"
             onClick={onOpenAddExpenseModal}
-            className="flex items-center gap-1.5 rounded-xl bg-[#ba1a1a] px-3.5 py-2 text-xs font-bold text-white hover:bg-red-700 transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-700 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-800 transition-colors cursor-pointer whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Catat Pengeluaran</span>
@@ -125,96 +125,84 @@ export const CashflowView: React.FC<CashflowViewProps> = ({ onOpenAddExpenseModa
         </div>
       </div>
 
-      {/* 3 Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {/* Total Kas Masuk */}
-        <div className="p-5 rounded-2xl bg-white border border-[#e2e1ec] shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#767680]">Total Kas Masuk</span>
-            <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700">
-              <ArrowUpRight className="h-5 w-5" />
-            </div>
-          </div>
-          <p className="text-2xl font-extrabold text-emerald-700 mt-2 tracking-tight">
+      {/* 3 Metric Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 bg-white border border-slate-200 rounded-xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+        <div className="p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500">Total kas masuk</p>
+          <p className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-emerald-700 mt-1">
             +{formatCurrency(totalCashIn)}
           </p>
-          <span className="text-[11px] text-[#767680]">{completedTrx.length} Transaksi Penjualan</span>
+          <p className="text-xs text-slate-500 mt-0.5 tabular-nums">{completedTrx.length} transaksi penjualan</p>
         </div>
 
-        {/* Total Kas Keluar */}
-        <div className="p-5 rounded-2xl bg-white border border-[#e2e1ec] shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#767680]">Total Kas Keluar</span>
-            <div className="p-2 rounded-xl bg-red-50 text-red-700">
-              <ArrowDownRight className="h-5 w-5" />
-            </div>
-          </div>
-          <p className="text-2xl font-extrabold text-red-700 mt-2 tracking-tight">
+        <div className="p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500">Total kas keluar</p>
+          <p className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-rose-700 mt-1">
             -{formatCurrency(totalCashOut)}
           </p>
-          <span className="text-[11px] text-[#767680]">{expenses.length} Catatan Beban Operasional</span>
+          <p className="text-xs text-slate-500 mt-0.5 tabular-nums">{expenses.length} catatan beban</p>
         </div>
 
-        {/* Saldo Akhir Kas */}
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-[#ebeaff] to-white border border-[#4648d4]/30 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#4648d4]">Saldo Akhir Kas</span>
-            <div className="p-2 rounded-xl bg-[#4648d4] text-white">
-              <Wallet className="h-5 w-5" />
-            </div>
-          </div>
-          <p className="text-2xl font-extrabold text-[#1b1b23] mt-2 tracking-tight">
+        <div className="p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500">Saldo akhir kas</p>
+          <p
+            className={`text-xl sm:text-2xl font-bold font-mono tabular-nums mt-1 ${
+              netCashBalance >= 0 ? 'text-slate-900' : 'text-rose-700'
+            }`}
+          >
             {formatCurrency(netCashBalance)}
           </p>
-          <span className="text-[11px] text-emerald-700 font-semibold">Status Likuiditas Aman</span>
+          <p className={`text-xs font-medium mt-0.5 ${netCashBalance >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+            {netCashBalance >= 0 ? 'Likuiditas aman' : 'Defisit kas'}
+          </p>
         </div>
       </div>
 
       {/* Ledger Table */}
-      <div className="bg-white rounded-2xl border border-[#e2e1ec] shadow-xs p-5 space-y-4">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
         {/* Filters */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#f3f2fa]">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 border-b border-slate-100">
+          <div className="inline-flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg w-fit">
             <button
               onClick={() => setFilterType('all')}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                 filterType === 'all'
-                  ? 'bg-[#4648d4] text-white shadow-xs'
-                  : 'bg-[#f3f2fa] text-[#46464f] hover:bg-[#e8e7f0]'
+                  ? 'bg-white text-slate-900 shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Semua Arus Kas ({combinedLedger.length})
+              Semua ({combinedLedger.length})
             </button>
             <button
               onClick={() => setFilterType('in')}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 filterType === 'in'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                  ? 'bg-white text-emerald-700 shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Kas Masuk (In)
+              Kas masuk
             </button>
             <button
               onClick={() => setFilterType('out')}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 filterType === 'out'
-                  ? 'bg-red-600 text-white shadow-xs'
-                  : 'bg-red-50 text-red-800 hover:bg-red-100'
+                  ? 'bg-white text-rose-700 shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Kas Keluar (Out)
+              Kas keluar
             </button>
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#767680]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
             <input
               type="text"
               placeholder="Cari buku kas..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] py-1.5 pl-8 pr-3 text-xs focus:border-[#4648d4] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
             />
           </div>
         </div>
@@ -223,42 +211,43 @@ export const CashflowView: React.FC<CashflowViewProps> = ({ onOpenAddExpenseModa
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#e2e1ec] bg-[#fcf8ff] text-[#767680]">
-                <th className="py-2.5 px-3 font-bold uppercase">Tanggal & Waktu</th>
-                <th className="py-2.5 px-3 font-bold uppercase">Keterangan</th>
-                <th className="py-2.5 px-3 font-bold uppercase">Kategori</th>
-                <th className="py-2.5 px-3 font-bold uppercase">Metode</th>
-                <th className="py-2.5 px-3 font-bold uppercase text-right">Nominal Arus Kas</th>
+              <tr className="border-b border-slate-200 bg-slate-50 text-slate-500">
+                <th className="py-2.5 px-4 font-medium">Tanggal & waktu</th>
+                <th className="py-2.5 px-4 font-medium">Keterangan</th>
+                <th className="py-2.5 px-4 font-medium">Kategori</th>
+                <th className="py-2.5 px-4 font-medium">Metode</th>
+                <th className="py-2.5 px-4 font-medium text-right">Nominal</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f3f2fa]">
+            <tbody className="divide-y divide-slate-100">
               {combinedLedger.map((entry) => (
-                <tr key={entry.id} className="hover:bg-[#fcf8ff]">
-                  <td className="py-3 px-3 text-[#767680] whitespace-nowrap">{entry.date}</td>
-                  <td className="py-3 px-3">
-                    <p className="font-bold text-[#1b1b23]">{entry.title}</p>
-                    <p className="text-[10px] text-[#767680]">{entry.subtitle}</p>
+                <tr key={entry.id} className="hover:bg-slate-50/70">
+                  <td className="py-3 px-4 text-slate-500 font-mono tabular-nums whitespace-nowrap">{entry.date}</td>
+                  <td className="py-3 px-4">
+                    <p className="font-medium text-slate-900">{entry.title}</p>
+                    <p className="text-[11px] text-slate-500">{entry.subtitle}</p>
                   </td>
-                  <td className="py-3 px-3">
-                    <span
-                      className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
-                        entry.type === 'in'
-                          ? 'bg-emerald-50 text-emerald-800'
-                          : 'bg-red-50 text-red-800'
-                      }`}
-                    >
+                  <td className="py-3 px-4">
+                    <span className={`text-xs font-medium ${entry.type === 'in' ? 'text-emerald-700' : 'text-rose-700'}`}>
                       {entry.category}
                     </span>
                   </td>
-                  <td className="py-3 px-3 text-[#46464f]">{entry.method}</td>
-                  <td className="py-3 px-3 text-right font-extrabold text-sm whitespace-nowrap">
-                    <span className={entry.type === 'in' ? 'text-emerald-700' : 'text-red-700'}>
+                  <td className="py-3 px-4 text-slate-600">{entry.method}</td>
+                  <td className="py-3 px-4 text-right font-mono font-semibold text-xs sm:text-sm tabular-nums whitespace-nowrap">
+                    <span className={entry.type === 'in' ? 'text-emerald-700' : 'text-rose-700'}>
                       {entry.type === 'in' ? '+' : '-'}
                       {formatCurrency(entry.amount)}
                     </span>
                   </td>
                 </tr>
               ))}
+              {combinedLedger.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="py-10 text-center text-xs text-slate-500">
+                    Tidak ada catatan arus kas yang sesuai.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

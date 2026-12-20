@@ -88,41 +88,49 @@ export const TopHeader: React.FC = () => {
 
   return (
     <>
-      <header id="top-header" className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-[#e2e1ec] bg-white px-2.5 sm:px-4 md:px-6 shadow-xs">
+      <header
+        id="top-header"
+        className="sticky top-0 z-30 flex h-16 w-full items-center justify-between gap-4 border-b border-slate-200 bg-white px-3 sm:px-4 md:px-6"
+      >
         {/* Left section: Toggle & Brand */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <button
             id="toggle-sidebar-btn"
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl p-2 text-[#46464f] hover:bg-[#f3f2fa] transition-colors focus:outline-none cursor-pointer"
-            title="Toggle Sidebar"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors focus:outline-none cursor-pointer"
+            title="Buka / Tutup Menu"
           >
             <Menu className="h-5 w-5" />
           </button>
-          
-          <div className="flex items-center gap-2 sm:gap-2.5">
+
+          <div className="flex items-center gap-2.5 min-w-0">
             <DelPOSLogo variant="compact" size="md" showPoweredBy={false} />
-            <div className="hidden lg:block h-5 w-px bg-slate-200" />
-            <div className="hidden sm:block">
-              <p className="text-xs font-black text-[#1b1b23] leading-none truncate max-w-[120px] md:max-w-[180px] lg:max-w-[220px]">
+            <div className="hidden lg:block h-5 w-px bg-slate-200 shrink-0" />
+            <div className="hidden sm:flex items-center gap-2 text-xs min-w-0">
+              <span className="font-semibold text-slate-900 truncate max-w-[140px] md:max-w-[200px]">
                 {storeProfile.name}
-              </p>
-              <p className="text-[10px] text-[#767680] font-semibold leading-tight mt-0.5 truncate max-w-[120px] md:max-w-[180px] lg:max-w-[220px]">
-                {storeProfile.branch ? `Cabang ${storeProfile.branch}` : APP_CONFIG.tagline}
-              </p>
+              </span>
+              {storeProfile.branch && (
+                <>
+                  <span aria-hidden="true" className="text-slate-300">/</span>
+                  <span className="text-slate-500 truncate max-w-[140px]">
+                    {storeProfile.branch}
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </div>
 
         {/* Right section: Controls, Notifications & Profile */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {/* Real-time Digital Clock & Interactive Calendar */}
           <DigitalClockAndCalendar />
 
-          {/* Cashier Shift Status Chip (Desktop) */}
-          <div className="hidden lg:flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 border border-emerald-200 text-xs font-medium text-emerald-800 shrink-0">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Kasir: <strong className="font-semibold">{cashierName}</strong></span>
+          {/* Active Cashier Metadata (Desktop, unboxed) */}
+          <div className="hidden xl:flex items-center gap-1.5 pl-2 border-l border-slate-200 text-xs text-slate-500 whitespace-nowrap shrink-0">
+            <span>Kasir</span>
+            <span className="font-semibold text-slate-900">{cashierName}</span>
           </div>
 
           {/* In-App Notifications Center Popover */}
@@ -133,12 +141,12 @@ export const TopHeader: React.FC = () => {
                     setShowNotifications(!showNotifications);
                     setShowProfileMenu(false);
                   }}
-                  className="relative flex h-9 w-9 items-center justify-center rounded-xl text-[#46464f] hover:bg-[#f3f2fa] transition-colors focus:outline-none cursor-pointer"
-                  title="Pusat Notifikasi Stok & Sistem"
+                  className="relative flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors focus:outline-none cursor-pointer"
+                  title="Notifikasi Stok & Sistem"
                 >
-                  <Bell className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <Bell className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
                   {unreadNotificationCount > 0 && (
-                    <span className="absolute top-1 right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-600 text-[9px] font-black text-white shadow-xs animate-pulse">
+                    <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white tabular-nums">
                       {unreadNotificationCount > 9 ? '9+' : unreadNotificationCount}
                     </span>
                   )}
@@ -148,23 +156,18 @@ export const TopHeader: React.FC = () => {
                   <>
                     {/* Backdrop on mobile */}
                     <div
-                      className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-2xs md:hidden"
+                      className="fixed inset-0 z-40 bg-slate-950/35 md:hidden"
                       onClick={() => setShowNotifications(false)}
                     />
 
-                    <div className="fixed sm:absolute right-3 sm:right-0 top-16 sm:top-full mt-2 w-[calc(100vw-1.5rem)] sm:w-96 max-w-sm rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+                    <div className="fixed sm:absolute right-3 sm:right-0 top-16 sm:top-full mt-2 w-[calc(100vw-1.5rem)] sm:w-96 max-w-sm rounded-xl border border-slate-200 bg-white shadow-lg z-50 overflow-hidden">
                       {/* Header */}
-                      <div className="p-3.5 bg-gradient-to-r from-slate-50 to-indigo-50/40 border-b border-slate-100 flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <div className="h-7 w-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-xs">
-                            <Bell className="h-4 w-4" />
-                          </div>
-                          <div>
-                            <h4 className="text-xs font-bold text-slate-900 tracking-tight">Notifikasi Sistem</h4>
-                            <p className="text-[10px] text-slate-500 font-medium">
-                              {unreadNotificationCount > 0 ? `${unreadNotificationCount} belum dibaca` : 'Semua tersinkron'}
-                            </p>
-                          </div>
+                      <div className="p-4 bg-white border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                          <h4 className="text-sm font-semibold text-slate-900 tracking-tight">Notifikasi</h4>
+                          <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                            {unreadNotificationCount > 0 ? `${unreadNotificationCount} belum dibaca` : 'Tidak ada pesan baru'}
+                          </p>
                         </div>
                         
                         <div className="flex items-center gap-1">
@@ -191,12 +194,12 @@ export const TopHeader: React.FC = () => {
                       </div>
 
                       {/* Filter Tabs */}
-                      <div className="flex items-center gap-1 px-3 pt-2 pb-1.5 bg-white border-b border-slate-100 text-[11px] font-medium text-slate-600">
+                      <div className="flex items-center gap-1 px-3 py-2 bg-white border-b border-slate-100 text-[11px] font-medium text-slate-600">
                         <button
                           onClick={() => setNotifFilter('all')}
-                          className={`px-2.5 py-1 rounded-lg transition-all ${
+                          className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                             notifFilter === 'all'
-                              ? 'bg-slate-900 text-white font-semibold shadow-xs'
+                              ? 'bg-slate-900 text-white font-semibold'
                               : 'hover:bg-slate-100 text-slate-600'
                           }`}
                         >
@@ -204,20 +207,20 @@ export const TopHeader: React.FC = () => {
                         </button>
                         <button
                           onClick={() => setNotifFilter('stock')}
-                          className={`px-2.5 py-1 rounded-lg flex items-center gap-1 transition-all ${
+                          className={`px-2.5 py-1 rounded-md flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                             notifFilter === 'stock'
-                              ? 'bg-rose-600 text-white font-semibold shadow-xs'
+                              ? 'bg-rose-700 text-white font-semibold'
                               : 'hover:bg-rose-50 text-rose-700'
                           }`}
                         >
                           <AlertTriangle className="h-3 w-3" />
-                          Stok ({lowStockCount})
+                          <span>Stok ({lowStockCount})</span>
                         </button>
                         <button
                           onClick={() => setNotifFilter('system')}
-                          className={`px-2.5 py-1 rounded-lg transition-all ${
+                          className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                             notifFilter === 'system'
-                              ? 'bg-indigo-600 text-white font-semibold shadow-xs'
+                              ? 'bg-indigo-700 text-white font-semibold'
                               : 'hover:bg-indigo-50 text-indigo-700'
                           }`}
                         >
@@ -226,15 +229,15 @@ export const TopHeader: React.FC = () => {
                       </div>
 
                       {/* Notifications List */}
-                      <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto bg-slate-50/30">
+                      <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto bg-white">
                         {filteredNotifs.length === 0 ? (
                           <div className="py-10 px-4 text-center">
-                            <div className="h-10 w-10 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2">
-                              <CheckCircle2 className="h-5 w-5" />
+                            <div className="h-9 w-9 mx-auto rounded-lg bg-slate-100 text-emerald-700 flex items-center justify-center mb-2">
+                              <CheckCircle2 className="h-4 w-4" />
                             </div>
-                            <p className="text-xs font-bold text-slate-800">Tidak Ada Peringatan Stok</p>
+                            <p className="text-xs font-semibold text-slate-900">Tidak ada peringatan stok</p>
                             <p className="text-[11px] text-slate-500 mt-0.5">
-                              Semua persediaan produk aman di atas batas minimum.
+                              Seluruh persediaan produk berada di atas batas minimum.
                             </p>
                           </div>
                         ) : (
@@ -247,95 +250,89 @@ export const TopHeader: React.FC = () => {
                             return (
                               <div
                                 key={notif.id}
-                                className={`p-3 transition-colors hover:bg-white flex items-start gap-3 relative group ${
-                                  !notif.isRead ? 'bg-indigo-50/30 font-medium' : 'bg-white'
+                                className={`p-3.5 transition-colors hover:bg-slate-50 flex items-start gap-3 relative ${
+                                  !notif.isRead ? 'bg-indigo-50/35' : 'bg-white'
                                 }`}
                               >
-                                {!notif.isRead && (
-                                  <span className="absolute top-3.5 right-3 h-2 w-2 rounded-full bg-indigo-600 ring-2 ring-white"></span>
-                                )}
-
                                 <div
-                                  className={`h-8 w-8 rounded-xl shrink-0 flex items-center justify-center shadow-2xs mt-0.5 ${
+                                  className={`h-8 w-8 rounded-lg shrink-0 flex items-center justify-center mt-0.5 ${
                                     isLicenseAlert
                                       ? isCritical
-                                        ? 'bg-rose-100 text-rose-700'
-                                        : 'bg-amber-100 text-amber-700'
+                                        ? 'bg-rose-50 text-rose-700'
+                                        : 'bg-amber-50 text-amber-700'
                                       : isEmpty
-                                      ? 'bg-rose-100 text-rose-700'
+                                      ? 'bg-rose-50 text-rose-700'
                                       : isStockAlert
-                                      ? 'bg-amber-100 text-amber-700'
-                                      : 'bg-indigo-100 text-indigo-700'
+                                      ? 'bg-amber-50 text-amber-700'
+                                      : 'bg-slate-100 text-slate-600'
                                   }`}
                                 >
                                   {isLicenseAlert ? (
                                     isCritical ? (
-                                      <ShieldAlert className="h-4 w-4 text-rose-600" />
+                                      <ShieldAlert className="h-4 w-4" />
                                     ) : (
-                                      <Key className="h-4 w-4 text-amber-600" />
+                                      <Key className="h-4 w-4" />
                                     )
                                   ) : isEmpty ? (
-                                    <AlertTriangle className="h-4 w-4 text-rose-600" />
+                                    <AlertTriangle className="h-4 w-4" />
                                   ) : isStockAlert ? (
-                                    <Package className="h-4 w-4 text-amber-600" />
+                                    <Package className="h-4 w-4" />
                                   ) : (
-                                    <Sparkles className="h-4 w-4 text-indigo-600" />
+                                    <Bell className="h-4 w-4" />
                                   )}
                                 </div>
 
-                                <div className="flex-1 min-w-0 pr-4">
-                                  <div className="flex items-center gap-1.5 mb-0.5">
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center gap-1.5 mb-0.5 text-[11px]">
                                     <span
-                                      className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded tracking-wide ${
+                                      className={`font-semibold whitespace-nowrap ${
                                         isLicenseAlert
                                           ? isCritical
-                                            ? 'bg-rose-600 text-white'
-                                            : 'bg-amber-500 text-slate-950 font-black'
+                                            ? 'text-rose-700'
+                                            : 'text-amber-700'
                                           : isEmpty
-                                          ? 'bg-rose-600 text-white'
+                                          ? 'text-rose-700'
                                           : isStockAlert
-                                          ? 'bg-amber-500 text-white'
-                                          : 'bg-indigo-600 text-white'
+                                          ? 'text-amber-700'
+                                          : 'text-indigo-700'
                                       }`}
                                     >
                                       {isLicenseAlert
                                         ? isCritical
-                                          ? 'LISENSI EXPIRED'
-                                          : 'TRIAL H-1'
+                                          ? 'Lisensi berakhir'
+                                          : 'Trial H-1'
                                         : isEmpty
-                                        ? 'STOK HABIS'
+                                        ? 'Stok habis'
                                         : isStockAlert
-                                        ? 'MENIPIS'
-                                        : 'INFO'}
+                                        ? 'Stok menipis'
+                                        : 'Info'}
                                     </span>
-                                    <h5 className="text-xs font-bold text-slate-900 truncate">
-                                      {notif.title}
-                                    </h5>
-                                  </div>
-
-                                  <p className="text-[11px] text-slate-600 leading-relaxed mb-2">
-                                    {notif.message}
-                                  </p>
-
-                                  <div className="flex items-center justify-between pt-1">
-                                    <span className="text-[10px] text-slate-400 flex items-center gap-1">
-                                      <Clock className="h-3 w-3" />
+                                    <span aria-hidden="true" className="text-slate-300">·</span>
+                                    <span className="text-slate-400 tabular-nums whitespace-nowrap">
                                       {new Date(notif.timestamp).toLocaleTimeString('id-ID', {
                                         hour: '2-digit',
                                         minute: '2-digit',
                                       })} WIB
                                     </span>
-
-                                    {isStockAlert && (
-                                      <button
-                                        onClick={() => handleNotificationClick(notif)}
-                                        className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2 py-0.5 rounded-md transition-all shadow-2xs"
-                                      >
-                                        <span>Restok di Produk</span>
-                                        <ArrowRight className="h-3 w-3" />
-                                      </button>
-                                    )}
                                   </div>
+
+                                  <h5 className="text-xs font-semibold text-slate-900 truncate">
+                                    {notif.title}
+                                  </h5>
+
+                                  <p className="text-[11px] text-slate-600 leading-relaxed mt-0.5">
+                                    {notif.message}
+                                  </p>
+
+                                  {isStockAlert && (
+                                    <button
+                                      onClick={() => handleNotificationClick(notif)}
+                                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 transition-colors cursor-pointer"
+                                    >
+                                      <span>Restok produk</span>
+                                      <ArrowRight className="h-3 w-3" />
+                                    </button>
+                                  )}
                                 </div>
                               </div>
                             );
@@ -344,18 +341,20 @@ export const TopHeader: React.FC = () => {
                       </div>
 
                       {/* Footer Quick Action */}
-                      <div className="p-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                      <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px]">
                         <button
                           onClick={() => {
                             setCurrentTab('products');
                             setShowNotifications(false);
                           }}
-                          className="text-xs font-bold text-slate-700 hover:text-indigo-600 px-2 py-1 rounded transition-colors flex items-center gap-1"
+                          className="text-xs font-semibold text-slate-700 hover:text-indigo-700 px-2 py-1 rounded transition-colors flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Package className="h-3.5 w-3.5 text-indigo-600" />
-                          <span>Kelola Master Produk</span>
+                          <Package className="h-3.5 w-3.5 text-slate-500" />
+                          <span>Kelola produk</span>
                         </button>
-                        <span className="text-[10px] text-slate-400">{APP_CONFIG.brand} v{APP_CONFIG.version}</span>
+                        <span className="text-[11px] text-slate-400 tabular-nums">
+                          {APP_CONFIG.brand} v{APP_CONFIG.version}
+                        </span>
                       </div>
                     </div>
                   </>
@@ -370,52 +369,50 @@ export const TopHeader: React.FC = () => {
                     setShowProfileMenu(!showProfileMenu);
                     setShowNotifications(false);
                   }}
-                  className="flex items-center gap-1.5 sm:gap-2 rounded-full p-1 pl-1 sm:pl-2 pr-1 hover:bg-[#f3f2fa] border border-[#e2e1ec] transition-all cursor-pointer"
+                  className="flex items-center gap-2 rounded-lg p-1.5 hover:bg-slate-100 transition-colors cursor-pointer"
                 >
                   <div className="hidden md:flex flex-col text-right">
-                    <span className="text-xs font-bold text-[#1b1b23] leading-none max-w-[100px] lg:max-w-[130px] truncate">
+                    <span className="text-xs font-semibold text-slate-900 leading-none max-w-[120px] lg:max-w-[150px] truncate">
                       {currentUser?.fullName || storeProfile.owner}
                     </span>
-                    <span className="text-[10px] text-[#767680] font-medium leading-none mt-0.5">
-                      {currentUser?.role === 'cashier' ? 'Kasir POS' : 'Pemilik Toko'}
+                    <span className="text-[11px] text-slate-500 leading-none mt-1">
+                      {currentUser?.role === 'cashier' ? 'Kasir' : 'Pemilik'}
                     </span>
                   </div>
-                  <div className="relative">
-                    <img
-                      src={currentUser?.avatarUrl || storeProfile.avatarUrl}
-                      alt={currentUser?.fullName || storeProfile.owner}
-                      className="h-7 w-7 sm:h-8 sm:w-8 rounded-full object-cover ring-2 ring-white"
-                      referrerPolicy="no-referrer"
-                    />
-                    <span className="absolute bottom-0 right-0 h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
-                  </div>
-                  <ChevronDown className="h-3.5 w-3.5 text-[#767680] hidden sm:block" />
+                  <img
+                    src={currentUser?.avatarUrl || storeProfile.avatarUrl}
+                    alt={currentUser?.fullName || storeProfile.owner}
+                    className="h-8 w-8 rounded-full object-cover border border-slate-200"
+                    referrerPolicy="no-referrer"
+                  />
+                  <ChevronDown className="h-3.5 w-3.5 text-slate-400 hidden sm:block" />
                 </button>
 
                 {showProfileMenu && (
                   <>
                     {/* Backdrop on mobile */}
                     <div
-                      className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-2xs md:hidden"
+                      className="fixed inset-0 z-40 bg-slate-950/35 md:hidden"
                       onClick={() => setShowProfileMenu(false)}
                     />
 
-                    <div className="fixed sm:absolute right-3 sm:right-0 top-16 sm:top-full mt-2 w-[calc(100vw-1.5rem)] sm:w-64 max-w-xs rounded-2xl border border-[#e2e1ec] bg-white p-2 shadow-xl z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                      <div className="p-3 bg-[#fcf8ff] rounded-xl mb-2">
-                        <p className="text-xs font-bold text-[#1b1b23]">{currentUser?.fullName || storeProfile.owner}</p>
-                        <p className="text-[11px] text-[#767680] truncate">{currentUser?.email || storeProfile.branch}</p>
-                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                          <div className="flex items-center gap-1 text-[10px] text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md font-medium">
-                            <UserCheck className="h-3 w-3" />
-                            <span>Terverifikasi</span>
-                          </div>
+                    <div className="fixed sm:absolute right-3 sm:right-0 top-16 sm:top-full mt-2 w-[calc(100vw-1.5rem)] sm:w-64 max-w-xs rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg z-50">
+                      <div className="px-3 py-2.5 border-b border-slate-100 mb-1">
+                        <p className="text-xs font-semibold text-slate-900 truncate">
+                          {currentUser?.fullName || storeProfile.owner}
+                        </p>
+                        <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                          {currentUser?.email || storeProfile.branch}
+                        </p>
+                        <p className="text-[11px] text-slate-500 mt-1.5 truncate">
+                          <span className="text-emerald-700 font-medium">Terverifikasi</span>
                           {currentDeviceInfo && (
-                            <div className="flex items-center gap-1 text-[10px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md font-medium max-w-[140px]" title={currentDeviceInfo.deviceName}>
-                              <Smartphone className="h-3 w-3 text-slate-500 shrink-0" />
-                              <span className="truncate">{currentDeviceInfo.deviceName}</span>
-                            </div>
+                            <>
+                              <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
+                              <span title={currentDeviceInfo.deviceName}>{currentDeviceInfo.deviceName}</span>
+                            </>
                           )}
-                        </div>
+                        </p>
                       </div>
 
                       <button
@@ -423,57 +420,57 @@ export const TopHeader: React.FC = () => {
                           setIsBtModalOpen(true);
                           setShowProfileMenu(false);
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-[#46464f] hover:bg-[#f3f2fa] hover:text-[#1b1b23] transition-colors"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
                       >
-                        <Bluetooth className="h-4 w-4 text-blue-600" />
-                        <span>Printer Bluetooth Thermal</span>
+                        <Bluetooth className="h-4 w-4 text-slate-400" />
+                        <span>Printer Bluetooth</span>
                       </button>
                       <button
                         onClick={() => {
                           setCurrentTab('backup');
                           setShowProfileMenu(false);
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-[#46464f] hover:bg-[#f3f2fa] hover:text-[#1b1b23] transition-colors"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
                       >
-                        <HardDrive className="h-4 w-4 text-purple-600" />
-                        <span>Cadangan & Restore JSON</span>
+                        <HardDrive className="h-4 w-4 text-slate-400" />
+                        <span>Cadangan & Restore</span>
                       </button>
                       <button
                         onClick={() => {
                           setIsEditProfilePhotoModalOpen(true);
                           setShowProfileMenu(false);
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-[#4648d4] hover:bg-[#ebeaff] transition-colors"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
                       >
-                        <Camera className="h-4 w-4 text-[#4648d4]" />
-                        <span>Ubah Foto Profil (Upload / Galeri)</span>
+                        <Camera className="h-4 w-4 text-slate-400" />
+                        <span>Ubah foto profil</span>
                       </button>
                       <button
                         onClick={() => {
                           setCurrentTab('settings');
                           setShowProfileMenu(false);
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-[#46464f] hover:bg-[#f3f2fa] hover:text-[#1b1b23] transition-colors"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
                       >
-                        <Store className="h-4 w-4 text-[#4648d4]" />
-                        <span>Profil & Pengaturan Toko</span>
+                        <Store className="h-4 w-4 text-slate-400" />
+                        <span>Pengaturan toko</span>
                       </button>
                       <button
                         onClick={() => {
                           setShowProfileMenu(false);
                           lockAppNow();
                         }}
-                        className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-amber-700 hover:bg-amber-50 transition-colors"
+                        className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <Lock className="h-4 w-4 text-amber-600" />
-                          <span>Kunci Layar Kasir</span>
-                        </div>
-                        <span className="text-[10px] bg-amber-100 px-1.5 py-0.5 rounded font-bold text-amber-800">
+                        <span className="flex items-center gap-2.5">
+                          <Lock className="h-4 w-4 text-slate-400" />
+                          <span>Kunci layar</span>
+                        </span>
+                        <span className="text-[11px] text-slate-400 tabular-nums">
                           {lockDurationMinutes}m
                         </span>
                       </button>
-                      <div className="border-t border-[#f3f2fa] my-1"></div>
+                      <div className="border-t border-slate-100 my-1"></div>
                       <button
                         id="topheader-logout-btn"
                         type="button"
@@ -481,14 +478,11 @@ export const TopHeader: React.FC = () => {
                           setShowProfileMenu(false);
                           logoutUser();
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-[#ba1a1a] hover:bg-red-50 active:bg-red-100 transition-colors cursor-pointer"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
                         title="Keluar dari akun saat ini"
                       >
                         <LogOut className="h-4 w-4 shrink-0" />
-                        <div className="text-left">
-                          <span className="font-semibold">Keluar Akun (Logout)</span>
-                          <span className="block text-[10px] text-[#ba1a1a]/70 font-normal">Lepas sesi untuk pindah perangkat</span>
-                        </div>
+                        <span>Keluar akun</span>
                       </button>
                     </div>
                   </>

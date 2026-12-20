@@ -363,15 +363,17 @@ export const TransactionsView: React.FC = () => {
 
   // Helper for Payment Icon
   const getPaymentIcon = (method: PaymentMethod) => {
-    switch (method) {
+    switch (method as string) {
       case 'Tunai':
-        return <Banknote className="h-3.5 w-3.5 text-emerald-600" />;
+        return <Banknote className="h-3.5 w-3.5 text-emerald-700 shrink-0" />;
       case 'Transfer Bank':
-        return <Building className="h-3.5 w-3.5 text-blue-600" />;
+        return <Building className="h-3.5 w-3.5 text-indigo-700 shrink-0" />;
       case 'Kartu Debit':
-        return <CreditCard className="h-3.5 w-3.5 text-purple-600" />;
+        return <CreditCard className="h-3.5 w-3.5 text-slate-600 shrink-0" />;
+      case 'QRIS':
+        return <QrCode className="h-3.5 w-3.5 text-slate-700 shrink-0" />;
       default:
-        return <Banknote className="h-3.5 w-3.5 text-gray-600" />;
+        return <Banknote className="h-3.5 w-3.5 text-slate-500 shrink-0" />;
     }
   };
 
@@ -445,76 +447,58 @@ Terima kasih atas kunjungan Anda!`;
 
   return (
     <div id="transactions-view" className="space-y-5 animate-in fade-in duration-150">
-      {/* Top Header & Action Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#e2e1ec]">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-black text-[#1b1b23] tracking-tight">
-              Riwayat Transaksi & Penjualan
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex items-baseline gap-2.5 flex-wrap">
+            <h1 className="text-xl font-semibold text-slate-900 tracking-tight">
+              Riwayat Transaksi
             </h1>
-            <span className="rounded-full bg-[#ebeaff] px-2.5 py-0.5 text-xs font-extrabold text-[#4648d4]">
-              {transactions.length} Total Nota
+            <span className="text-xs text-slate-500 font-mono tabular-nums">
+              {transactions.length} nota
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#767680] mt-0.5">
-            Daftar seluruh nota kasir, laporan penjualan detail per produk & kasir, serta cetak struk ulang.
+          <p className="text-sm text-slate-500 mt-0.5">
+            Daftar nota kasir, laporan penjualan detail, dan cetak ulang struk.
           </p>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
-          {/* Toggle Button between List & Detailed Sales Report */}
-          <button
-            onClick={() => setViewMode(viewMode === 'list' ? 'detail_report' : 'list')}
-            className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all shadow-2xs cursor-pointer ${
-              viewMode === 'detail_report'
-                ? 'bg-indigo-50 border border-indigo-200 text-[#4648d4] hover:bg-indigo-100'
-                : 'bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100'
-            }`}
-            title="Beralih ke Laporan Penjualan Detail"
-          >
-            <BarChart3 className="h-3.5 w-3.5" />
-            <span>{viewMode === 'list' ? 'Laporan Penjualan Detail' : 'Kembali ke Daftar Nota'}</span>
-          </button>
-
           {viewMode === 'list' && (
             <button
               onClick={handleExportCSV}
-              className="flex items-center gap-1.5 rounded-xl border border-[#e2e1ec] bg-white px-3.5 py-2 text-xs font-bold text-[#1b1b23] hover:bg-[#f3f2fa] transition-all shadow-2xs cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Unduh Data Riwayat Format CSV"
             >
-              <Download className="h-3.5 w-3.5 text-[#767680]" />
+              <Download className="h-3.5 w-3.5 text-slate-500" />
               <span>Ekspor CSV</span>
             </button>
           )}
 
           <button
             onClick={() => setCurrentTab('pos')}
-            className="flex items-center gap-1.5 rounded-xl bg-[#4648d4] px-4 py-2 text-xs font-bold text-white hover:bg-[#3435ad] transition-all shadow-sm active:scale-98 cursor-pointer"
+            className="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <PlusCircle className="h-4 w-4" />
-            <span>Transaksi Baru (Kasir)</span>
+            <PlusCircle className="h-3.5 w-3.5" />
+            <span>Transaksi Baru</span>
           </button>
         </div>
       </div>
 
-      {/* Sub-View Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#e2e1ec] pb-1 overflow-x-auto no-scrollbar">
+      {/* Segmented Sub-View Tabs */}
+      <div className="inline-flex items-center rounded-lg bg-slate-100 p-1 max-w-full overflow-x-auto no-scrollbar">
         <button
           id="tab-transactions-list"
           onClick={() => setViewMode('list')}
-          className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-extrabold rounded-xl transition-all cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             viewMode === 'list'
-              ? 'bg-[#4648d4] text-white shadow-xs'
-              : 'bg-white text-[#767680] hover:text-[#1b1b23] hover:bg-[#f3f2fa] border border-[#e2e1ec]'
+              ? 'bg-white text-slate-900 shadow-2xs'
+              : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <Receipt className="h-4 w-4" />
-          <span>Daftar Nota Transaksi</span>
-          <span
-            className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-              viewMode === 'list' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'
-            }`}
-          >
+          <Receipt className="h-3.5 w-3.5" />
+          <span>Daftar Nota</span>
+          <span className="text-[11px] text-slate-500 font-mono tabular-nums">
             {filteredTransactions.length}
           </span>
         </button>
@@ -522,17 +506,14 @@ Terima kasih atas kunjungan Anda!`;
         <button
           id="tab-transactions-detail-report"
           onClick={() => setViewMode('detail_report')}
-          className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-extrabold rounded-xl transition-all cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             viewMode === 'detail_report'
-              ? 'bg-[#4648d4] text-white shadow-xs'
-              : 'bg-white text-[#767680] hover:text-[#1b1b23] hover:bg-[#f3f2fa] border border-[#e2e1ec]'
+              ? 'bg-white text-slate-900 shadow-2xs'
+              : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <BarChart3 className="h-4 w-4 text-emerald-500" />
-          <span>Laporan Penjualan Detail</span>
-          <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold">
-            Detail & Cetak
-          </span>
+          <BarChart3 className="h-3.5 w-3.5" />
+          <span>Laporan Detail</span>
         </button>
       </div>
 
@@ -556,710 +537,557 @@ Terima kasih atas kunjungan Anda!`;
         />
       ) : (
         <>
-          {/* Quick Banner to Detailed Report */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-indigo-50/80 via-purple-50/50 to-blue-50/80 border border-indigo-100 text-xs">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4648d4] text-white shadow-2xs shrink-0">
-                <BarChart3 className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="font-extrabold text-[#1b1b23]">
-                  Laporan Detail Transaksi Penjualan
-                </p>
-                <p className="text-[11px] text-[#767680]">
-                  Rangkuman omzet, estimasi laba kotor, rincian per produk, rekap kasir, dan cetak lembar laporan resmi.
-                </p>
-              </div>
+          {/* KPI Summary Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-slate-200 bg-white divide-y lg:divide-y-0 lg:divide-x divide-slate-200 overflow-hidden">
+            <div className="p-4 sm:px-5 space-y-1">
+              <p className="text-xs font-medium text-slate-500">Total omset selesai</p>
+              <p className="text-lg sm:text-xl font-semibold text-slate-900 font-mono tabular-nums">
+                {formatCurrency(stats.totalRev)}
+              </p>
+              <p className="text-xs text-slate-500 truncate" title={activePeriodLabel}>
+                {activePeriodLabel}
+              </p>
             </div>
-            <button
-              onClick={() => setViewMode('detail_report')}
-              className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4648d4] text-white font-bold text-xs hover:bg-[#3435ad] transition-all shadow-2xs cursor-pointer shrink-0"
-            >
-              <span>Buka Laporan Detail</span>
-              <ChevronRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
 
-          {/* KPI Cards Summary */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {/* Card 1: Total Omset */}
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-xs space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#767680] uppercase tracking-wider">
-              Total Omset Selesai
-            </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
-              <TrendingUp className="h-4 w-4" />
+            <div className="p-4 sm:px-5 space-y-1 border-l border-slate-200 lg:border-l-0">
+              <p className="text-xs font-medium text-slate-500">Transaksi selesai</p>
+              <p className="text-lg sm:text-xl font-semibold text-slate-900 font-mono tabular-nums">
+                {stats.count}
+                <span className="text-xs font-sans font-normal text-slate-500 ml-1">nota</span>
+              </p>
+              <p className="text-xs text-emerald-700">Tercatat otomatis</p>
             </div>
-          </div>
-          <p className="text-lg sm:text-xl font-black text-[#1b1b23]">
-            {formatCurrency(stats.totalRev)}
-          </p>
-          <p className="text-[10px] text-[#767680] truncate" title={activePeriodLabel}>
-            Periode: <strong className="text-[#4648d4] font-bold">{activePeriodLabel}</strong>
-          </p>
-        </div>
 
-        {/* Card 2: Total Transaksi Berhasil */}
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-xs space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#767680] uppercase tracking-wider">
-              Transaksi Selesai
-            </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-              <CheckCircle2 className="h-4 w-4" />
+            <div className="p-4 sm:px-5 space-y-1">
+              <p className="text-xs font-medium text-slate-500">Rata-rata per nota</p>
+              <p className="text-lg sm:text-xl font-semibold text-slate-900 font-mono tabular-nums">
+                {formatCurrency(Math.round(stats.aov))}
+              </p>
+              <p className="text-xs text-slate-500">Average order value</p>
             </div>
-          </div>
-          <p className="text-lg sm:text-xl font-black text-[#1b1b23]">
-            {stats.count}{' '}
-            <span className="text-xs font-normal text-[#767680]">Nota</span>
-          </p>
-          <p className="text-[10px] text-emerald-600 font-bold">100% Tercatat Otomatis</p>
-        </div>
 
-        {/* Card 3: Rata-rata Nilai Belanja (AOV) */}
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-xs space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#767680] uppercase tracking-wider">
-              Rata-rata / Nota
-            </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-              <CreditCard className="h-4 w-4" />
-            </div>
-          </div>
-          <p className="text-lg sm:text-xl font-black text-[#1b1b23]">
-            {formatCurrency(Math.round(stats.aov))}
-          </p>
-          <p className="text-[10px] text-[#767680]">Average Order Value (AOV)</p>
-        </div>
-
-        {/* Card 4: Metode Bayar Terpopuler */}
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-xs space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#767680] uppercase tracking-wider">
-              Metode Terbanyak
-            </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-              <QrCode className="h-4 w-4" />
-            </div>
-          </div>
-          <p className="text-lg sm:text-xl font-black text-[#1b1b23] truncate">
-            {stats.topMethod}
-          </p>
-          <p className="text-[10px] text-[#767680]">
-            {stats.topMethodCount} kali digunakan
-          </p>
-        </div>
-      </div>
-
-      {/* Filter & Search Toolbar */}
-      <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-xs space-y-3">
-        {/* Search row & Quick Period Presets */}
-        <div className="flex flex-col lg:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#767680]" />
-            <input
-              id="input-search-transactions"
-              type="text"
-              placeholder="Cari No. Nota (#ORD...), nama pelanggan, kasir, atau nama item barang..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-[#e2e1ec] bg-[#fcf8ff] py-2.5 pl-10 pr-9 text-xs sm:text-sm text-[#1b1b23] focus:border-[#4648d4] focus:bg-white focus:outline-hidden"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-
-          {/* Quick Period Buttons */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
-            {[
-              { id: 'all', label: 'Semua' },
-              { id: 'today', label: 'Hari Ini' },
-              { id: 'yesterday', label: 'Kemarin' },
-              { id: 'week', label: '7 Hari' },
-              { id: 'this_month', label: 'Bulan Ini' },
-              { id: 'month', label: '30 Hari' },
-            ].map((p) => (
-              <button
-                key={p.id}
-                id={`filter-period-${p.id}`}
-                onClick={() => handleSelectPeriodPreset(p.id as any)}
-                className={`whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition-all cursor-pointer ${
-                  selectedPeriod === p.id
-                    ? 'bg-[#4648d4] text-white shadow-xs'
-                    : 'bg-[#f3f2fa] text-[#46464f] hover:bg-[#e2e1ec]'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Dedicated Date Range Filter Row (Rentang Tanggal Mulai & Akhir) */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-[#fcf8ff] border border-[#e2e1ec]">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#ebeaff] text-[#4648d4] shrink-0">
-              <Calendar className="h-4 w-4" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold text-[#1b1b23]">
-                  Rentang Tanggal Penjualan:
-                </span>
-                {activePeriodLabel !== 'Semua Waktu' && (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#4648d4]/10 text-[#4648d4] px-2 py-0.5 text-[10px] font-extrabold">
-                    <span>{activePeriodLabel}</span>
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-[#767680]">
-                Pantau penjualan harian, mingguan, atau tentukan rentang tanggal mulai dan akhir secara kustom
+            <div className="p-4 sm:px-5 space-y-1 border-l border-slate-200 lg:border-l-0">
+              <p className="text-xs font-medium text-slate-500">Metode terbanyak</p>
+              <p className="text-lg sm:text-xl font-semibold text-slate-900 truncate">
+                {stats.topMethod}
+              </p>
+              <p className="text-xs text-slate-500 font-mono tabular-nums">
+                {stats.topMethodCount} transaksi
               </p>
             </div>
           </div>
 
-          {/* Date Input Pickers */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 bg-white border border-[#e2e1ec] rounded-xl px-2.5 py-1.5 shadow-2xs">
-              <label
-                htmlFor="filter-start-date"
-                className="text-[11px] font-bold text-[#767680] whitespace-nowrap cursor-pointer"
-              >
-                Mulai:
-              </label>
-              <input
-                id="filter-start-date"
-                type="date"
-                value={startDate}
-                max={endDate || undefined}
-                onChange={(e) => handleStartDateChange(e.target.value)}
-                className="text-xs font-bold text-[#1b1b23] bg-transparent focus:outline-hidden cursor-pointer"
-                title="Pilih Tanggal Mulai"
-              />
+          {/* Filter & Search Toolbar */}
+          <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+            {/* Search row & Quick Period Presets */}
+            <div className="flex flex-col lg:flex-row gap-3">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <input
+                  id="input-search-transactions"
+                  type="text"
+                  placeholder="Cari no. nota, pelanggan, kasir, atau nama produk..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-2 pl-9 pr-8 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-hidden transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                    aria-label="Hapus pencarian"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+
+              {/* Quick Period Segmented Bar */}
+              <div className="inline-flex items-center rounded-lg bg-slate-100 p-0.5 overflow-x-auto no-scrollbar self-start lg:self-auto max-w-full">
+                {[
+                  { id: 'all', label: 'Semua' },
+                  { id: 'today', label: 'Hari ini' },
+                  { id: 'yesterday', label: 'Kemarin' },
+                  { id: 'week', label: '7 hari' },
+                  { id: 'this_month', label: 'Bulan ini' },
+                  { id: 'month', label: '30 hari' },
+                ].map((p) => (
+                  <button
+                    key={p.id}
+                    id={`filter-period-${p.id}`}
+                    onClick={() => handleSelectPeriodPreset(p.id as any)}
+                    className={`whitespace-nowrap shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                      selectedPeriod === p.id
+                        ? 'bg-white text-slate-900 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <span className="text-[#767680] text-xs font-bold hidden sm:inline">-</span>
+            {/* Secondary Controls: Date Range, Payment, Status, Sort */}
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                {/* Date Range Inputs */}
+                <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
+                  <Calendar className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                  <label htmlFor="filter-start-date" className="text-slate-500 whitespace-nowrap cursor-pointer">
+                    Mulai
+                  </label>
+                  <input
+                    id="filter-start-date"
+                    type="date"
+                    value={startDate}
+                    max={endDate || undefined}
+                    onChange={(e) => handleStartDateChange(e.target.value)}
+                    className="text-xs font-medium text-slate-900 bg-transparent focus:outline-hidden cursor-pointer font-mono"
+                    title="Pilih Tanggal Mulai"
+                  />
+                </div>
 
-            <div className="flex items-center gap-1.5 bg-white border border-[#e2e1ec] rounded-xl px-2.5 py-1.5 shadow-2xs">
-              <label
-                htmlFor="filter-end-date"
-                className="text-[11px] font-bold text-[#767680] whitespace-nowrap cursor-pointer"
-              >
-                Akhir:
-              </label>
-              <input
-                id="filter-end-date"
-                type="date"
-                value={endDate}
-                min={startDate || undefined}
-                onChange={(e) => handleEndDateChange(e.target.value)}
-                className="text-xs font-bold text-[#1b1b23] bg-transparent focus:outline-hidden cursor-pointer"
-                title="Pilih Tanggal Akhir"
-              />
+                <span className="text-slate-300 text-xs hidden sm:inline">–</span>
+
+                <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
+                  <label htmlFor="filter-end-date" className="text-slate-500 whitespace-nowrap cursor-pointer">
+                    Akhir
+                  </label>
+                  <input
+                    id="filter-end-date"
+                    type="date"
+                    value={endDate}
+                    min={startDate || undefined}
+                    onChange={(e) => handleEndDateChange(e.target.value)}
+                    className="text-xs font-medium text-slate-900 bg-transparent focus:outline-hidden cursor-pointer font-mono"
+                    title="Pilih Tanggal Akhir"
+                  />
+                </div>
+
+                {(startDate || endDate) && (
+                  <button
+                    id="btn-clear-date-range"
+                    onClick={handleClearDateRange}
+                    className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    title="Hapus Filter Rentang Tanggal"
+                  >
+                    <X className="h-3 w-3" />
+                    <span>Hapus tanggal</span>
+                  </button>
+                )}
+
+                {/* Filter Payment Method */}
+                <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
+                  <span className="text-slate-500">Bayar</span>
+                  <select
+                    id="filter-payment-method"
+                    value={selectedPayment}
+                    onChange={(e) => setSelectedPayment(e.target.value)}
+                    className="bg-transparent font-medium text-slate-900 focus:outline-hidden text-xs cursor-pointer"
+                  >
+                    <option value="all">Semua</option>
+                    <option value="Tunai">Tunai</option>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                    <option value="Kartu Debit">Kartu Debit</option>
+                  </select>
+                </div>
+
+                {/* Filter Status */}
+                <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
+                  <span className="text-slate-500">Status</span>
+                  <select
+                    id="filter-status"
+                    value={selectedStatus}
+                    onChange={(e) => setSelectedStatus(e.target.value)}
+                    className="bg-transparent font-medium text-slate-900 focus:outline-hidden text-xs cursor-pointer"
+                  >
+                    <option value="all">Semua</option>
+                    <option value="Selesai">Selesai</option>
+                    <option value="Tertunda">Tertunda</option>
+                    <option value="Dibatalkan">Dibatalkan</option>
+                  </select>
+                </div>
+
+                {/* Sort Dropdown */}
+                <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
+                  <ArrowUpDown className="h-3 w-3 text-slate-400" />
+                  <select
+                    id="sort-transactions"
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as any)}
+                    className="bg-transparent font-medium text-slate-900 focus:outline-hidden text-xs cursor-pointer"
+                  >
+                    <option value="newest">Terbaru</option>
+                    <option value="oldest">Terlama</option>
+                    <option value="highest">Nominal tertinggi</option>
+                    <option value="lowest">Nominal terendah</option>
+                  </select>
+                </div>
+
+                {hasActiveFilters && (
+                  <button
+                    id="btn-reset-filters"
+                    onClick={handleResetFilters}
+                    className="flex items-center gap-1 text-xs font-medium text-rose-700 hover:text-rose-800 px-1.5 py-1 cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>Reset</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-3 text-xs text-slate-500 shrink-0">
+                {stats.totalRev > 0 && (
+                  <span className="font-mono tabular-nums text-emerald-700 font-medium">
+                    Omset {formatCurrency(stats.totalRev)}
+                  </span>
+                )}
+                <span className="tabular-nums">
+                  {filteredTransactions.length} dari {transactions.length} nota
+                </span>
+              </div>
             </div>
-
-            {(startDate || endDate) && (
-              <button
-                id="btn-clear-date-range"
-                onClick={handleClearDateRange}
-                className="flex items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] font-bold text-red-600 hover:bg-red-100 transition-colors cursor-pointer"
-                title="Hapus Filter Rentang Tanggal"
-              >
-                <X className="h-3 w-3" />
-                <span>Hapus Tanggal</span>
-              </button>
-            )}
           </div>
-        </div>
 
-        {/* Secondary Filter dropdowns */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#f3f2fa]">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            {/* Filter Payment Method */}
-            <div className="flex items-center gap-1.5 bg-[#fcf8ff] border border-[#e2e1ec] rounded-xl px-2.5 py-1.5">
-              <span className="text-[11px] font-bold text-[#767680]">Bayar:</span>
-              <select
-                id="filter-payment-method"
-                value={selectedPayment}
-                onChange={(e) => setSelectedPayment(e.target.value)}
-                className="bg-transparent font-bold text-[#1b1b23] focus:outline-hidden text-xs cursor-pointer"
-              >
-                <option value="all">Semua Metode</option>
-                <option value="Tunai">Tunai</option>
-                <option value="QRIS">QRIS</option>
-                <option value="Transfer Bank">Transfer Bank</option>
-                <option value="Kartu Debit">Kartu Debit</option>
-              </select>
+          {/* Main Transactions List / Table */}
+          {filteredTransactions.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 sm:p-12 text-center space-y-3">
+              <Receipt className="h-8 w-8 text-slate-300 mx-auto" />
+              <div className="max-w-sm mx-auto space-y-1">
+                <h3 className="text-sm font-semibold text-slate-900">
+                  Tidak ada transaksi ditemukan
+                </h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  {hasActiveFilters
+                    ? 'Tidak ada data transaksi yang cocok dengan filter pencarian Anda.'
+                    : 'Belum ada riwayat transaksi penjualan kasir yang tercatat.'}
+                </p>
+              </div>
+              <div className="pt-1">
+                {hasActiveFilters ? (
+                  <button
+                    onClick={handleResetFilters}
+                    className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                  >
+                    Reset filter
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setCurrentTab('pos')}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                  >
+                    <PlusCircle className="h-3.5 w-3.5" />
+                    <span>Buka kasir POS</span>
+                  </button>
+                )}
+              </div>
             </div>
+          ) : (
+            <>
+              {/* Desktop Table */}
+              <div className="hidden md:block rounded-xl border border-slate-200 bg-white overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-50 text-slate-500">
+                        <th className="py-2.5 px-4 font-medium">Nota & waktu</th>
+                        <th className="py-2.5 px-4 font-medium">Pelanggan</th>
+                        <th className="py-2.5 px-4 font-medium">Item terjual</th>
+                        <th className="py-2.5 px-4 font-medium">Kasir</th>
+                        <th className="py-2.5 px-4 font-medium">Metode</th>
+                        <th className="py-2.5 px-4 font-medium">Status</th>
+                        <th className="py-2.5 px-4 font-medium text-right">Total</th>
+                        <th className="py-2.5 px-4 font-medium text-right">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {filteredTransactions.map((trx) => (
+                        <tr
+                          key={trx.id}
+                          className="hover:bg-slate-50/70 transition-colors"
+                        >
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <div className="font-mono font-medium text-slate-900 tabular-nums">
+                              {trx.orderNumber}
+                            </div>
+                            <div className="text-[11px] text-slate-500 font-mono tabular-nums mt-0.5">
+                              {trx.date} · {trx.time}
+                            </div>
+                          </td>
 
-            {/* Filter Status */}
-            <div className="flex items-center gap-1.5 bg-[#fcf8ff] border border-[#e2e1ec] rounded-xl px-2.5 py-1.5">
-              <span className="text-[11px] font-bold text-[#767680]">Status:</span>
-              <select
-                id="filter-status"
-                value={selectedStatus}
-                onChange={(e) => setSelectedStatus(e.target.value)}
-                className="bg-transparent font-bold text-[#1b1b23] focus:outline-hidden text-xs cursor-pointer"
-              >
-                <option value="all">Semua Status</option>
-                <option value="Selesai">Selesai</option>
-                <option value="Tertunda">Tertunda</option>
-                <option value="Dibatalkan">Dibatalkan</option>
-              </select>
-            </div>
+                          <td className="py-3 px-4">
+                            <div className="font-medium text-slate-900">
+                              {trx.customer ? trx.customer.name : 'Pelanggan Umum'}
+                            </div>
+                            {trx.customer?.tier && (
+                              <span className="text-[11px] text-slate-500">
+                                {trx.customer.tier}
+                              </span>
+                            )}
+                          </td>
 
-            {/* Sort Dropdown */}
-            <div className="flex items-center gap-1.5 bg-[#fcf8ff] border border-[#e2e1ec] rounded-xl px-2.5 py-1.5">
-              <ArrowUpDown className="h-3 w-3 text-[#767680]" />
-              <select
-                id="sort-transactions"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-transparent font-bold text-[#1b1b23] focus:outline-hidden text-xs cursor-pointer"
-              >
-                <option value="newest">Waktu Terbaru</option>
-                <option value="oldest">Waktu Terlama</option>
-                <option value="highest">Nominal Tertinggi</option>
-                <option value="lowest">Nominal Terendah</option>
-              </select>
-            </div>
+                          <td className="py-3 px-4 max-w-[220px]">
+                            <p className="text-slate-900 truncate">
+                              {trx.items.map((i) => `${i.productName} (${i.quantity}x)`).join(', ')}
+                            </p>
+                            <p className="text-[11px] text-slate-500 tabular-nums">
+                              {trx.items.reduce((s, i) => s + i.quantity, 0)} item
+                            </p>
+                          </td>
 
-            {/* Reset filter button */}
-            {hasActiveFilters && (
-              <button
-                id="btn-reset-filters"
-                onClick={handleResetFilters}
-                className="flex items-center gap-1 text-[11px] font-bold text-red-600 hover:text-red-700 underline px-2 py-1 cursor-pointer"
-              >
-                <RotateCcw className="h-3 w-3" />
-                <span>Reset Filter</span>
-              </button>
-            )}
-          </div>
+                          <td className="py-3 px-4 whitespace-nowrap text-slate-700">
+                            {trx.cashierName || storeProfile.owner}
+                          </td>
 
-          <div className="flex items-center gap-3 text-xs">
-            {stats.totalRev > 0 && (
-              <span className="rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 text-[11px] font-bold">
-                Omset Filter: {formatCurrency(stats.totalRev)}
-              </span>
-            )}
-            <span className="font-bold text-[#767680]">
-              Menampilkan <strong>{filteredTransactions.length}</strong> dari{' '}
-              {transactions.length} transaksi
-            </span>
-          </div>
-        </div>
-      </div>
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1.5 text-slate-700">
+                              {getPaymentIcon(trx.paymentMethod)}
+                              <span>{trx.paymentMethod}</span>
+                            </span>
+                          </td>
 
-      {/* Main Transactions List / Table */}
-      {filteredTransactions.length === 0 ? (
-        /* Empty State */
-        <div className="rounded-3xl border border-dashed border-[#e2e1ec] bg-white p-8 sm:p-12 text-center space-y-4 shadow-xs">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ebeaff] text-[#4648d4]">
-            <Receipt className="h-7 w-7" />
-          </div>
-          <div className="max-w-md mx-auto space-y-1">
-            <h3 className="text-base font-black text-[#1b1b23]">
-              Tidak Ada Transaksi yang Ditemukan
-            </h3>
-            <p className="text-xs text-[#767680] leading-relaxed">
-              {hasActiveFilters
-                ? 'Tidak ada data transaksi yang cocok dengan kata kunci atau filter pencarian Anda.'
-                : 'Belum ada riwayat transaksi penjualan kasir yang tercatat.'}
-            </p>
-          </div>
-          <div className="flex items-center justify-center gap-2 pt-2">
-            {hasActiveFilters ? (
-              <button
-                onClick={handleResetFilters}
-                className="rounded-xl bg-[#f3f2fa] px-4 py-2.5 text-xs font-bold text-[#1b1b23] hover:bg-[#e2e1ec] transition-all"
-              >
-                Reset Semua Filter
-              </button>
-            ) : (
-              <button
-                onClick={() => setCurrentTab('pos')}
-                className="flex items-center gap-2 rounded-xl bg-[#4648d4] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#3435ad] transition-all shadow-sm"
-              >
-                <PlusCircle className="h-4 w-4" />
-                <span>Buka Kasir POS</span>
-              </button>
-            )}
-          </div>
-        </div>
-      ) : (
-        <>
-          {/* DESKTOP / TABLET VIEW (Table) */}
-          <div className="hidden md:block rounded-2xl border border-[#e2e1ec] bg-white shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[#e2e1ec] bg-[#fcf8ff] text-[#767680]">
-                    <th className="py-3 px-4 font-bold uppercase tracking-wider">
-                      No. Nota & Waktu
-                    </th>
-                    <th className="py-3 px-4 font-bold uppercase tracking-wider">
-                      Pelanggan
-                    </th>
-                    <th className="py-3 px-4 font-bold uppercase tracking-wider">
-                      Item Terjual
-                    </th>
-                    <th className="py-3 px-4 font-bold uppercase tracking-wider">
-                      Kasir
-                    </th>
-                    <th className="py-3 px-4 font-bold uppercase tracking-wider">
-                      Metode
-                    </th>
-                    <th className="py-3 px-4 font-bold uppercase tracking-wider">
-                      Status
-                    </th>
-                    <th className="py-3 px-4 font-bold uppercase tracking-wider text-right">
-                      Total Belanja
-                    </th>
-                    <th className="py-3 px-4 font-bold uppercase tracking-wider text-center">
-                      Aksi
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#f3f2fa]">
-                  {filteredTransactions.map((trx) => (
-                    <tr
-                      key={trx.id}
-                      className="hover:bg-[#fcf8ff] transition-colors group"
-                    >
-                      {/* Order & Time */}
-                      <td className="py-3.5 px-4">
-                        <div className="font-extrabold text-[#4648d4] flex items-center gap-1.5">
-                          <span>{trx.orderNumber}</span>
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <span
+                              className={`text-xs font-medium ${
+                                trx.status === 'Selesai'
+                                  ? 'text-emerald-700'
+                                  : trx.status === 'Tertunda'
+                                  ? 'text-amber-700'
+                                  : 'text-rose-700'
+                              }`}
+                            >
+                              {trx.status}
+                            </span>
+                          </td>
+
+                          <td className="py-3 px-4 text-right whitespace-nowrap">
+                            <span className="font-mono font-semibold text-sm text-slate-900 tabular-nums">
+                              {formatCurrency(trx.total)}
+                            </span>
+                          </td>
+
+                          <td className="py-3 px-4 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center justify-end gap-1.5">
+                              <button
+                                onClick={() => reprintReceipt(trx)}
+                                className="inline-flex items-center gap-1 rounded-lg bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                                title="Cetak Ulang Struk (Bluetooth / Printer)"
+                              >
+                                <Printer className="h-3.5 w-3.5" />
+                                <span>Reprint</span>
+                              </button>
+
+                              <button
+                                onClick={() => setDetailTransaction(trx)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                                title="Lihat Rincian Lengkap"
+                              >
+                                <Eye className="h-3.5 w-3.5 text-slate-500" />
+                                <span>Detail</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Mobile Cards */}
+              <div className="grid grid-cols-1 gap-3 md:hidden">
+                {filteredTransactions.map((trx) => (
+                  <div
+                    key={trx.id}
+                    className="rounded-xl border border-slate-200 bg-white p-4 space-y-3"
+                  >
+                    <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
+                      <div className="min-w-0">
+                        <span className="font-mono font-semibold text-sm text-slate-900 tabular-nums">
+                          {trx.orderNumber}
+                        </span>
+                        <div className="text-[11px] text-slate-500 font-mono tabular-nums mt-0.5">
+                          {trx.date} · {trx.time}
                         </div>
-                        <div className="flex items-center gap-1 text-[11px] text-[#767680] mt-0.5">
-                          <Calendar className="h-3 w-3" />
-                          <span>{trx.date}</span>
-                          <span>•</span>
-                          <Clock className="h-3 w-3" />
-                          <span>{trx.time}</span>
-                        </div>
-                      </td>
+                      </div>
 
-                      {/* Customer */}
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-1.5 font-bold text-[#1b1b23]">
-                          <User className="h-3.5 w-3.5 text-[#767680]" />
-                          <span>{trx.customer ? trx.customer.name : 'Pelanggan Umum'}</span>
-                        </div>
-                        {trx.customer?.tier && (
-                          <span className="inline-block mt-0.5 text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200">
-                            {trx.customer.tier}
-                          </span>
-                        )}
-                      </td>
+                      <span
+                        className={`text-xs font-medium shrink-0 ${
+                          trx.status === 'Selesai'
+                            ? 'text-emerald-700'
+                            : trx.status === 'Tertunda'
+                            ? 'text-amber-700'
+                            : 'text-rose-700'
+                        }`}
+                      >
+                        {trx.status}
+                      </span>
+                    </div>
 
-                      {/* Items */}
-                      <td className="py-3.5 px-4 max-w-[200px]">
-                        <p className="font-semibold text-[#1b1b23] truncate">
+                    <div className="space-y-1.5 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">Pelanggan</span>
+                        <span className="font-medium text-slate-900 truncate">
+                          {trx.customer ? trx.customer.name : 'Pelanggan Umum'}
+                        </span>
+                      </div>
+
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-slate-500 shrink-0">Item</span>
+                        <p className="text-right text-slate-900 line-clamp-1">
                           {trx.items.map((i) => `${i.productName} (${i.quantity}x)`).join(', ')}
                         </p>
-                        <p className="text-[10px] text-[#767680]">
-                          {trx.items.reduce((s, i) => s + i.quantity, 0)} item total
-                        </p>
-                      </td>
+                      </div>
 
-                      {/* Cashier */}
-                      <td className="py-3.5 px-4">
-                        <span className="font-semibold text-[#46464f]">
-                          {trx.cashierName || storeProfile.owner}
-                        </span>
-                      </td>
-
-                      {/* Payment Method */}
-                      <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#f3f2fa] px-2.5 py-1 text-xs font-bold text-[#1b1b23]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">Metode bayar</span>
+                        <span className="inline-flex items-center gap-1 font-medium text-slate-900">
                           {getPaymentIcon(trx.paymentMethod)}
                           <span>{trx.paymentMethod}</span>
                         </span>
-                      </td>
+                      </div>
+                    </div>
 
-                      {/* Status */}
-                      <td className="py-3.5 px-4">
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
-                            trx.status === 'Selesai'
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                              : trx.status === 'Tertunda'
-                              ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                              : 'bg-red-50 text-red-700 border border-red-200'
-                          }`}
-                        >
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${
-                              trx.status === 'Selesai'
-                                ? 'bg-emerald-500'
-                                : trx.status === 'Tertunda'
-                                ? 'bg-amber-500'
-                                : 'bg-red-500'
-                            }`}
-                          />
-                          <span>{trx.status}</span>
-                        </span>
-                      </td>
-
-                      {/* Total */}
-                      <td className="py-3.5 px-4 text-right">
-                        <span className="font-black text-sm text-[#1b1b23]">
+                    <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <div>
+                        <span className="text-[11px] text-slate-500 block">Total</span>
+                        <span className="font-mono font-semibold text-base text-slate-900 tabular-nums">
                           {formatCurrency(trx.total)}
                         </span>
-                      </td>
+                      </div>
 
-                      {/* Action Buttons */}
-                      <td className="py-3.5 px-4 text-center">
-                        <div className="flex items-center justify-center gap-1.5">
-                          {/* PRIMARY ACTION: REPRINT STRUK */}
-                          <button
-                            onClick={() => reprintReceipt(trx)}
-                            className="flex items-center gap-1 rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-1.5 text-xs font-bold text-white transition-all shadow-xs active:scale-95"
-                            title="Cetak Ulang Struk (Bluetooth / Printer)"
-                          >
-                            <Printer className="h-3.5 w-3.5" />
-                            <span>Reprint Struk</span>
-                          </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => setDetailTransaction(trx)}
+                          className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                        >
+                          Detail
+                        </button>
 
-                          {/* Secondary: View Detail */}
-                          <button
-                            onClick={() => setDetailTransaction(trx)}
-                            className="flex items-center gap-1 rounded-xl border border-[#e2e1ec] bg-white hover:bg-[#f3f2fa] px-2.5 py-1.5 text-xs font-bold text-[#46464f] transition-all"
-                            title="Lihat Rincian Lengkap"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                            <span>Detail</span>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* MOBILE CARDS VIEW (Responsive Android / Mobile Friendly) */}
-          <div className="grid grid-cols-1 gap-3 md:hidden">
-            {filteredTransactions.map((trx) => (
-              <div
-                key={trx.id}
-                className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-xs space-y-3"
-              >
-                {/* Card Header: Order No & Status */}
-                <div className="flex items-center justify-between pb-2 border-b border-[#f3f2fa]">
-                  <div>
-                    <span className="font-black text-sm text-[#4648d4]">
-                      {trx.orderNumber}
-                    </span>
-                    <div className="flex items-center gap-1 text-[11px] text-[#767680] mt-0.5">
-                      <span>{trx.date}</span>
-                      <span>•</span>
-                      <span>{trx.time}</span>
+                        <button
+                          onClick={() => reprintReceipt(trx)}
+                          className="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                        >
+                          <Printer className="h-3.5 w-3.5" />
+                          <span>Reprint</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
-
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
-                      trx.status === 'Selesai'
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : trx.status === 'Tertunda'
-                        ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                        : 'bg-red-50 text-red-700 border border-red-200'
-                    }`}
-                  >
-                    <span>{trx.status}</span>
-                  </span>
-                </div>
-
-                {/* Items & Customer info */}
-                <div className="space-y-1 text-xs">
-                  <div className="flex items-center justify-between text-[#767680]">
-                    <span className="flex items-center gap-1">
-                      <User className="h-3.5 w-3.5" />
-                      <span>Pelanggan:</span>
-                    </span>
-                    <strong className="text-[#1b1b23]">
-                      {trx.customer ? trx.customer.name : 'Pelanggan Umum'}
-                    </strong>
-                  </div>
-
-                  <div className="flex items-start justify-between text-[#767680] pt-1">
-                    <span className="flex items-center gap-1 shrink-0">
-                      <ShoppingBag className="h-3.5 w-3.5" />
-                      <span>Item:</span>
-                    </span>
-                    <p className="text-right font-medium text-[#1b1b23] line-clamp-1 max-w-[200px]">
-                      {trx.items.map((i) => `${i.productName} (${i.quantity}x)`).join(', ')}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between text-[#767680] pt-1">
-                    <span>Metode Bayar:</span>
-                    <span className="inline-flex items-center gap-1 font-bold text-[#1b1b23]">
-                      {getPaymentIcon(trx.paymentMethod)}
-                      <span>{trx.paymentMethod}</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Total & Action Bar */}
-                <div className="pt-2.5 border-t border-[#f3f2fa] flex items-center justify-between gap-2">
-                  <div>
-                    <span className="text-[10px] text-[#767680] block">Total Transaksi:</span>
-                    <span className="font-black text-base text-[#1b1b23]">
-                      {formatCurrency(trx.total)}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => setDetailTransaction(trx)}
-                      className="rounded-xl border border-[#e2e1ec] bg-white px-3 py-2 text-xs font-bold text-[#46464f] hover:bg-[#f3f2fa] transition-all"
-                    >
-                      Detail
-                    </button>
-
-                    {/* REPRINT BUTTON MOBILE */}
-                    <button
-                      onClick={() => reprintReceipt(trx)}
-                      className="flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-xs active:scale-95"
-                    >
-                      <Printer className="h-3.5 w-3.5" />
-                      <span>Reprint Struk</span>
-                    </button>
-                  </div>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </>
+          )}
         </>
       )}
-    </>
-  )}
 
-      {/* DETAIL MODAL / TRANSACTION RECEIPT PREVIEW */}
+      {/* Detail Modal */}
       {detailTransaction && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-lg rounded-3xl border border-[#e2e1ec] bg-white p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-[#f3f2fa]">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-                  <Receipt className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-[#1b1b23]">
-                    Rincian Nota Penjualan
-                  </h3>
-                  <p className="text-xs text-[#767680]">
-                    {detailTransaction.orderNumber} • {detailTransaction.date}{' '}
-                    {detailTransaction.time}
-                  </p>
-                </div>
+            <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
+              <div className="min-w-0">
+                <h3 className="text-base font-semibold text-slate-900">
+                  Rincian Nota Penjualan
+                </h3>
+                <p className="text-xs text-slate-500 font-mono tabular-nums mt-0.5">
+                  {detailTransaction.orderNumber} · {detailTransaction.date}{' '}
+                  {detailTransaction.time}
+                </p>
               </div>
               <button
                 onClick={() => setDetailTransaction(null)}
-                className="rounded-xl p-2 text-[#767680] hover:bg-[#f3f2fa] transition-colors"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+                aria-label="Tutup rincian"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Quick Status Bar */}
-            <div className="flex items-center justify-between p-3 rounded-2xl bg-[#fcf8ff] border border-[#e2e1ec] text-xs">
+            {/* Metadata Strip */}
+            <div className="grid grid-cols-3 gap-3 py-3 border-b border-slate-100 text-xs">
               <div>
-                <span className="text-[10px] text-[#767680] block font-semibold">
-                  Kasir:
-                </span>
-                <span className="font-bold text-[#1b1b23]">
+                <span className="text-slate-500 block">Kasir</span>
+                <span className="font-medium text-slate-900">
                   {detailTransaction.cashierName || storeProfile.owner}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-[#767680] block font-semibold">
-                  Metode Bayar:
-                </span>
-                <span className="inline-flex items-center gap-1 font-bold text-[#1b1b23]">
+                <span className="text-slate-500 block">Metode bayar</span>
+                <span className="inline-flex items-center gap-1 font-medium text-slate-900">
                   {getPaymentIcon(detailTransaction.paymentMethod)}
                   <span>{detailTransaction.paymentMethod}</span>
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-[#767680] block font-semibold">
-                  Status:
-                </span>
-                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
+                <span className="text-slate-500 block">Status</span>
+                <span
+                  className={`inline-block font-semibold ${
+                    detailTransaction.status === 'Selesai'
+                      ? 'text-emerald-700'
+                      : detailTransaction.status === 'Tertunda'
+                      ? 'text-amber-700'
+                      : 'text-rose-700'
+                  }`}
+                >
                   {detailTransaction.status}
                 </span>
               </div>
             </div>
 
-            {/* Customer Details if any */}
+            {/* Customer Info */}
             {detailTransaction.customer && (
-              <div className="p-3 rounded-2xl bg-blue-50/70 border border-blue-100 text-xs flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white font-bold">
-                    {detailTransaction.customer.name.charAt(0)}
-                  </div>
-                  <div>
-                    <p className="font-bold text-blue-950">
-                      {detailTransaction.customer.name}
-                    </p>
-                    <p className="text-[11px] text-blue-800">
-                      {detailTransaction.customer.phone || 'Tanpa no. telepon'}
-                    </p>
-                  </div>
+              <div className="flex items-center justify-between gap-3 py-2.5 px-3 rounded-lg bg-slate-50 text-xs">
+                <div className="min-w-0">
+                  <p className="font-medium text-slate-900 truncate">
+                    {detailTransaction.customer.name}
+                  </p>
+                  <p className="text-slate-500 font-mono">
+                    {detailTransaction.customer.phone || 'Tanpa no. telepon'}
+                  </p>
                 </div>
                 {detailTransaction.customer.phone && (
                   <button
                     onClick={() => handleShareWhatsApp(detailTransaction)}
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[11px] hover:bg-emerald-700"
+                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white font-medium text-xs hover:bg-emerald-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <Share2 className="h-3.5 w-3.5" />
+                    <Share2 className="h-3 w-3" />
                     <span>Kirim WA</span>
                   </button>
                 )}
               </div>
             )}
 
-            {/* Product items table */}
+            {/* Product Items */}
             <div className="space-y-2">
-              <h4 className="text-xs font-extrabold text-[#767680] uppercase tracking-wider">
-                Daftar Produk yang Dibeli
+              <h4 className="text-xs font-medium text-slate-500">
+                Produk yang dibeli
               </h4>
-              <div className="divide-y divide-[#f3f2fa] border border-[#e2e1ec] rounded-2xl overflow-hidden bg-white">
+              <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden bg-white">
                 {detailTransaction.items.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-3 flex items-center justify-between gap-3 text-xs"
+                    className="p-2.5 flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <img
                         src={item.image}
                         alt={item.productName}
-                        className="h-10 w-10 rounded-xl object-cover bg-[#f3f2fa] shrink-0"
+                        className="h-9 w-9 rounded-md object-cover bg-slate-100 shrink-0"
                         referrerPolicy="no-referrer"
                       />
                       <div className="min-w-0">
-                        <p className="font-bold text-[#1b1b23] truncate">
+                        <p className="font-medium text-slate-900 truncate">
                           {item.productName}
                         </p>
-                        <p className="text-[11px] text-[#767680]">
+                        <p className="text-[11px] text-slate-500 font-mono tabular-nums">
                           {item.quantity} × {formatCurrency(item.price)}
                         </p>
                       </div>
                     </div>
-                    <span className="font-extrabold text-[#1b1b23] shrink-0">
+                    <span className="font-mono font-semibold text-slate-900 tabular-nums shrink-0">
                       {formatCurrency(item.price * item.quantity)}
                     </span>
                   </div>
@@ -1268,67 +1096,91 @@ Terima kasih atas kunjungan Anda!`;
             </div>
 
             {/* Financial Summary */}
-            <div className="p-3.5 rounded-2xl bg-[#fcf8ff] border border-[#e2e1ec] space-y-2 text-xs">
-              <div className="flex justify-between text-[#767680]">
-                <span>Subtotal:</span>
-                <span className="font-semibold text-[#1b1b23]">
+            <div className="rounded-lg bg-slate-50 p-3.5 space-y-1.5 text-xs">
+              <div className="flex justify-between text-slate-600">
+                <span>Subtotal</span>
+                <span className="font-mono font-medium text-slate-900 tabular-nums">
                   {formatCurrency(detailTransaction.subtotal)}
                 </span>
               </div>
               {detailTransaction.discount > 0 && (
-                <div className="flex justify-between text-emerald-600">
-                  <span>Diskon Promo:</span>
-                  <span className="font-semibold">
+                <div className="flex justify-between text-emerald-700">
+                  <span>Diskon promo</span>
+                  <span className="font-mono font-medium tabular-nums">
                     -{formatCurrency(detailTransaction.discount)}
                   </span>
                 </div>
               )}
               {detailTransaction.tax > 0 && (
-                <div className="flex justify-between text-[#767680]">
-                  <span>Pajak ({Math.round(storeProfile.taxRate * 100)}%):</span>
-                  <span className="font-semibold text-[#1b1b23]">
+                <div className="flex justify-between text-slate-600">
+                  <span>
+                    Pajak (
+                    {Number.isFinite(storeProfile.taxRate)
+                      ? Math.round(storeProfile.taxRate * 100)
+                      : 0}
+                    %)
+                  </span>
+                  <span className="font-mono font-medium text-slate-900 tabular-nums">
                     {formatCurrency(detailTransaction.tax)}
                   </span>
                 </div>
               )}
-              <div className="pt-2 border-t border-[#e2e1ec] flex justify-between text-sm font-black text-[#1b1b23]">
-                <span>Total Pembayaran:</span>
-                <span className="text-[#4648d4] text-base">
+              <div className="pt-2 mt-1 border-t border-slate-200 flex justify-between items-baseline text-sm font-semibold text-slate-900">
+                <span>Total pembayaran</span>
+                <span className="font-mono text-base text-slate-900 tabular-nums">
                   {formatCurrency(detailTransaction.total)}
                 </span>
               </div>
               {detailTransaction.cashGiven !== undefined && (
-                <div className="pt-1 flex justify-between text-[11px] text-[#767680]">
-                  <span>Uang Tunai Diterima:</span>
-                  <span>{formatCurrency(detailTransaction.cashGiven)}</span>
+                <div className="pt-1 flex justify-between text-[11px] text-slate-500">
+                  <span>Uang tunai diterima</span>
+                  <span className="font-mono tabular-nums">{formatCurrency(detailTransaction.cashGiven)}</span>
                 </div>
               )}
               {detailTransaction.change !== undefined && (
-                <div className="flex justify-between text-[11px] text-[#767680]">
-                  <span>Kembalian:</span>
-                  <span>{formatCurrency(detailTransaction.change)}</span>
+                <div className="flex justify-between text-[11px] text-slate-500">
+                  <span>Kembalian</span>
+                  <span className="font-mono tabular-nums">{formatCurrency(detailTransaction.change)}</span>
+                </div>
+              )}
+              {detailTransaction.paymentMethod === 'Transfer Bank' && detailTransaction.bankName && (
+                <div className="flex justify-between text-[11px] text-slate-500">
+                  <span>Bank tujuan</span>
+                  <span className="font-medium text-slate-900">{detailTransaction.bankName}</span>
+                </div>
+              )}
+              {detailTransaction.paymentMethod === 'Transfer Bank' && detailTransaction.bankRefNumber && (
+                <div className="flex justify-between text-[11px] text-slate-500">
+                  <span>No. ref transfer</span>
+                  <span className="font-mono text-slate-900">{detailTransaction.bankRefNumber}</span>
+                </div>
+              )}
+              {detailTransaction.paymentMethod === 'Kartu Debit' && detailTransaction.cardLastDigits && (
+                <div className="flex justify-between text-[11px] text-slate-500">
+                  <span>Ref / kartu EDC</span>
+                  <span className="font-mono text-slate-900">{detailTransaction.cardLastDigits}</span>
                 </div>
               )}
             </div>
 
             {/* Modal Bottom Actions */}
-            <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-[#f3f2fa]">
+            <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-100">
               <button
                 onClick={() => {
                   reprintReceipt(detailTransaction);
                   setDetailTransaction(null);
                 }}
-                className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-md active:scale-98"
+                className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Printer className="h-4 w-4" />
-                <span>Cetak Ulang Struk (Reprint)</span>
+                <Printer className="h-3.5 w-3.5" />
+                <span>Cetak Ulang Struk</span>
               </button>
 
               <button
                 onClick={() => handleShareWhatsApp(detailTransaction)}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-3 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-all"
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                <Send className="h-4 w-4 text-emerald-600" />
+                <Send className="h-3.5 w-3.5" />
                 <span>WhatsApp</span>
               </button>
 
@@ -1337,16 +1189,16 @@ Terima kasih atas kunjungan Anda!`;
                   setCurrentTab('gmail');
                   setDetailTransaction(null);
                 }}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-xs font-bold text-red-700 hover:bg-red-100 transition-all"
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 title="Buka Gmail untuk Kirim Struk"
               >
-                <Mail className="h-4 w-4 text-red-600" />
+                <Mail className="h-3.5 w-3.5 text-slate-500" />
                 <span>Gmail</span>
               </button>
 
               <button
                 onClick={() => setDetailTransaction(null)}
-                className="rounded-xl bg-[#f3f2fa] px-4 py-3 text-xs font-bold text-[#1b1b23] hover:bg-[#e2e1ec] transition-all"
+                className="rounded-lg bg-slate-100 px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Tutup
               </button>

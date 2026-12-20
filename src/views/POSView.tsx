@@ -237,8 +237,9 @@ export const POSView: React.FC = () => {
     }
   };
 
+  const effectiveTaxRate = Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0;
   const subtotal = cart.reduce((acc, item) => acc + item.product.sellingPrice * item.quantity, 0);
-  const tax = Math.round(subtotal * storeProfile.taxRate);
+  const tax = Math.round(subtotal * effectiveTaxRate);
   const total = subtotal + tax;
   const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
@@ -255,181 +256,136 @@ export const POSView: React.FC = () => {
     <div id="pos-view" className="flex flex-col lg:flex-row h-full gap-6 pb-20 lg:pb-0">
       {/* Left side: Product Catalog & Category filters */}
       <div className="flex-1 flex flex-col space-y-4">
-        {/* Akses Cepat Transaksi & QR Code Katalog Pelanggan Banner */}
-        <div className="bg-gradient-to-r from-[#4648d4] via-[#5659e4] to-[#118eea] text-white p-3.5 sm:p-4 rounded-3xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0 shadow-inner">
-              <Zap className="h-5 w-5 text-amber-300 animate-pulse" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs sm:text-sm font-black tracking-tight">
-                  Akses Cepat Kasir & Self-Order
-                </span>
-                <span className="bg-white/20 text-[10px] font-bold px-2 py-0.2 rounded-full backdrop-blur-xs">
-                  Sistem Antrian Otomatis
-                </span>
-              </div>
-              <p className="text-[11px] text-white/90 font-medium">
-                Barcode Scanner: <kbd className="px-1 py-0.5 rounded bg-black/20 font-mono text-[10px]">F2</kbd> • QR Katalog: <kbd className="px-1 py-0.5 rounded bg-black/20 font-mono text-[10px]">F4</kbd> • Bayar: <kbd className="px-1 py-0.5 rounded bg-black/20 font-mono text-[10px]">F8</kbd>
-              </p>
-            </div>
+        {/* Compact POS Quick Toolbar */}
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="text-base font-bold text-slate-900 tracking-tight">Kasir POS</h1>
+            <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+              {filteredProducts.length} produk tersedia
+              <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
+              <span>Pintasan: F2 Scan · F3 Suara · F8 Bayar</span>
+            </p>
           </div>
 
-          {/* Quick Action Buttons */}
-          <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
-            {/* QR Katalog Standee */}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setIsCatalogQRModalOpen(true)}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-white text-[#4648d4] hover:bg-sky-50 active:scale-95 px-3 py-2 rounded-2xl text-[11px] font-black shadow-xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 transition-colors cursor-pointer whitespace-nowrap"
               title="Tampilkan QR Code Katalog Pelanggan (F4)"
             >
-              <QrCode className="h-4 w-4 text-[#118eea]" />
-              <span>QR Katalog (F4)</span>
+              <QrCode className="h-3.5 w-3.5 text-slate-500" />
+              <span>QR Katalog</span>
             </button>
 
-            {/* Antrian Pesanan Counter */}
             <button
               type="button"
               onClick={() => setCurrentTab('orders')}
-              className="flex-1 sm:flex-none relative flex items-center justify-center gap-1.5 bg-amber-400 hover:bg-amber-500 active:scale-95 text-slate-950 px-3 py-2 rounded-2xl text-[11px] font-black shadow-xs transition-all cursor-pointer"
-              title="Lihat Dashboard Antrian Pesanan Masuk"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+              title="Lihat Antrian Pesanan Masuk"
             >
-              <ChefHat className="h-4 w-4" />
+              <ChefHat className="h-3.5 w-3.5 text-slate-500" />
               <span>Antrian</span>
               {activeOrdersCount > 0 && (
-                <span className="h-4 min-w-[16px] px-1 bg-rose-600 text-white rounded-full text-[10px] font-black flex items-center justify-center">
-                  {activeOrdersCount}
+                <span className="ml-0.5 text-xs font-semibold text-amber-700 tabular-nums">
+                  ({activeOrdersCount})
                 </span>
               )}
             </button>
 
-            {/* Suara Voice Search Quick Button */}
             <button
               type="button"
               onClick={startVoiceSearch}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-2xl text-[11px] font-bold backdrop-blur-xs transition-all cursor-pointer shadow-xs active:scale-95 ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 isListening
-                  ? 'bg-rose-500 text-white animate-pulse ring-2 ring-white/50'
-                  : 'bg-white/15 hover:bg-white/25 text-white'
+                  ? 'border-rose-600 bg-rose-600 text-white'
+                  : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
               }`}
               title="Cari Produk dengan Suara (F3)"
             >
               {isListening ? (
-                <Volume2 className="h-4 w-4 text-amber-200 animate-bounce" />
+                <Volume2 className="h-3.5 w-3.5" />
               ) : (
-                <Mic className="h-4 w-4 text-amber-300" />
+                <Mic className="h-3.5 w-3.5 text-slate-500" />
               )}
-              <span className="hidden sm:inline">{isListening ? 'Mendengarkan...' : 'Suara (F3)'}</span>
-              <span className="sm:hidden">{isListening ? 'Mendengar' : 'Suara'}</span>
+              <span>{isListening ? 'Mendengarkan...' : 'Suara'}</span>
             </button>
 
-            {/* Barcode Camera Scan */}
             <button
               type="button"
               onClick={() => setIsBarcodeScannerOpen(true)}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1 bg-white/15 hover:bg-white/25 active:scale-95 text-white px-2.5 py-2 rounded-2xl text-[11px] font-bold backdrop-blur-xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               title="Scan Barcode Kamera (F2)"
             >
-              <ScanLine className="h-4 w-4 text-amber-300" />
-              <span className="hidden sm:inline">Scan (F2)</span>
+              <ScanLine className="h-3.5 w-3.5" />
+              <span>Scan Barcode</span>
             </button>
           </div>
         </div>
 
         {/* Search & Category Filter Bar */}
-        <div className="bg-white rounded-3xl p-4 border border-[#e2e1ec] shadow-xs space-y-3">
-          <div className="flex flex-col sm:flex-row items-center gap-3">
-            {/* Search Input & Barcode Scan Trigger */}
-            <div className="flex items-center gap-2 w-full flex-1">
-              <div className="relative flex-1">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#767680]" />
-                <input
-                  id="pos-search-product"
-                  type="text"
-                  placeholder="Cari menu / scan barcode / tekan F3 untuk suara..."
-                  value={posSearchQuery}
-                  onChange={(e) => setPosSearchQuery(e.target.value)}
-                  onKeyDown={handleSearchKeyDown}
-                  className={`w-full rounded-2xl border py-2.5 pl-10 pr-18 text-xs sm:text-sm text-[#1b1b23] focus:border-[#4648d4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4648d4]/20 transition-all ${
-                    isListening
-                      ? 'border-rose-400 bg-rose-50/50 ring-2 ring-rose-300'
-                      : 'border-[#d2d1dc] bg-[#fcf8ff]'
-                  }`}
-                />
-
-                {/* Right action icons: Clear & Voice Input */}
-                <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                  {posSearchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setPosSearchQuery('')}
-                      className="p-1 text-xs text-[#767680] hover:text-[#1b1b23] cursor-pointer rounded-full hover:bg-slate-200/50"
-                      title="Hapus pencarian"
-                    >
-                      ✕
-                    </button>
-                  )}
-
+        <div className="bg-white rounded-xl p-3.5 border border-slate-200 space-y-3">
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <input
+                id="pos-search-product"
+                type="text"
+                placeholder="Cari nama produk atau scan barcode..."
+                value={posSearchQuery}
+                onChange={(e) => setPosSearchQuery(e.target.value)}
+                onKeyDown={handleSearchKeyDown}
+                className={`w-full rounded-lg border py-2 pl-9 pr-16 text-xs sm:text-sm text-slate-900 focus:border-indigo-700 focus:bg-white focus:outline-none transition-colors ${
+                  isListening
+                    ? 'border-rose-500 bg-rose-50/40'
+                    : 'border-slate-200 bg-slate-50/70'
+                }`}
+              />
+              <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                {posSearchQuery && (
                   <button
                     type="button"
-                    onClick={startVoiceSearch}
-                    className={`p-1.5 rounded-xl transition-all cursor-pointer flex items-center justify-center ${
-                      isListening
-                        ? 'bg-rose-600 text-white animate-pulse shadow-xs'
-                        : 'text-[#4648d4] hover:bg-[#ebeaff]'
-                    }`}
-                    title={
-                      voiceSupported
-                        ? isListening
-                          ? 'Klik untuk berhenti mendengar'
-                          : 'Cari dengan Suara (F3)'
-                        : 'Browser tidak mendukung Web Speech API'
-                    }
+                    onClick={() => setPosSearchQuery('')}
+                    className="p-1 text-xs text-slate-400 hover:text-slate-700 cursor-pointer rounded hover:bg-slate-200/60"
+                    title="Hapus pencarian"
                   >
-                    {isListening ? (
-                      <MicOff className="h-4 w-4" />
-                    ) : (
-                      <Mic className="h-4 w-4" />
-                    )}
+                    ✕
                   </button>
-                </div>
+                )}
+                <button
+                  type="button"
+                  onClick={startVoiceSearch}
+                  className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                    isListening
+                      ? 'bg-rose-600 text-white'
+                      : 'text-slate-500 hover:bg-slate-200/60 hover:text-slate-900'
+                  }`}
+                  title={
+                    voiceSupported
+                      ? isListening
+                        ? 'Berhenti mendengar'
+                        : 'Cari dengan Suara (F3)'
+                      : 'Browser tidak mendukung Web Speech API'
+                  }
+                >
+                  {isListening ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+                </button>
               </div>
-
-              {/* Barcode Scanner Button */}
-              <button
-                id="btn-scan-barcode-pos"
-                onClick={() => setIsBarcodeScannerOpen(true)}
-                className="flex items-center gap-1.5 rounded-2xl bg-[#4648d4] px-3.5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#3435ad] active:scale-95 transition-all shrink-0 cursor-pointer"
-                title="Buka Kamera Barcode Scanner POS (Hotkey: F2)"
-              >
-                <ScanLine className="h-4 w-4" />
-                <span className="hidden sm:inline">Scan Barcode</span>
-                <span className="sm:hidden">Scan</span>
-              </button>
-
-              {/* Riwayat Transaksi Quick Button */}
-              <button
-                id="btn-pos-history-shortcut"
-                onClick={() => setCurrentTab('transactions')}
-                className="flex items-center gap-1.5 rounded-2xl border border-[#e2e1ec] bg-[#fcf8ff] px-3 py-2.5 text-xs font-bold text-[#4648d4] hover:bg-[#ebeaff] transition-all shrink-0 cursor-pointer"
-                title="Lihat Riwayat Transaksi & Cetak Ulang Struk"
-              >
-                <Receipt className="h-4 w-4" />
-                <span className="hidden sm:inline">Riwayat</span>
-              </button>
             </div>
 
-            {/* Quick Count Info */}
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#767680] whitespace-nowrap self-end sm:self-center">
-              <Tag className="h-3.5 w-3.5 text-[#4648d4]" />
-              <span>{filteredProducts.length} Menu</span>
-            </div>
+            <button
+              id="btn-pos-history-shortcut"
+              onClick={() => setCurrentTab('transactions')}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors shrink-0 cursor-pointer whitespace-nowrap"
+              title="Riwayat Transaksi"
+            >
+              <Receipt className="h-3.5 w-3.5 text-slate-500" />
+              <span className="hidden sm:inline">Riwayat</span>
+            </button>
           </div>
 
-          {/* Category Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
+          {/* Category Tabs */}
+          <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar">
             {categoryNames.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (
@@ -437,10 +393,10 @@ export const POSView: React.FC = () => {
                   key={cat}
                   id={`cat-chip-${cat.toLowerCase()}`}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#4648d4] text-white shadow-xs'
-                      : 'bg-[#f3f2fa] text-[#46464f] hover:bg-[#e8e7f0] hover:text-[#1b1b23]'
+                      ? 'bg-slate-900 text-white font-semibold'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
                   {cat}
@@ -451,26 +407,20 @@ export const POSView: React.FC = () => {
 
           {/* Voice Search Active Status Bar */}
           {isListening && (
-            <div className="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 text-white shadow-md animate-in slide-in-from-top-2 duration-200">
+            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="h-8 w-8 rounded-xl bg-white/20 flex items-center justify-center shrink-0 animate-bounce">
-                  <Mic className="h-4 w-4 text-amber-200" />
-                </div>
+                <Mic className="h-4 w-4 text-rose-600 shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-xs font-black leading-tight flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-amber-300 animate-ping" />
-                    <span>Mendengarkan Suara Kasir...</span>
-                  </p>
-                  <p className="text-[11px] text-rose-100 truncate mt-0.5 font-medium">
-                    {voiceTranscript ? `"${voiceTranscript}"` : 'Sebutkan nama produk (contoh: "Kopi Susu", "Ayam Bakar")...'}
+                  <p className="text-xs font-semibold leading-tight">Mendengarkan suara...</p>
+                  <p className="text-[11px] text-rose-700 truncate mt-0.5">
+                    {voiceTranscript ? `"${voiceTranscript}"` : 'Ucapkan nama produk'}
                   </p>
                 </div>
               </div>
-
               <button
                 type="button"
                 onClick={startVoiceSearch}
-                className="px-3 py-1.5 rounded-xl bg-white text-rose-700 text-xs font-black shadow-xs hover:bg-rose-50 active:scale-95 transition-all shrink-0 cursor-pointer"
+                className="px-3 py-1 rounded-md bg-white border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-100 transition-colors shrink-0 cursor-pointer"
               >
                 Selesai
               </button>
@@ -481,10 +431,10 @@ export const POSView: React.FC = () => {
         {/* Product Cards Grid */}
         <div className="flex-1 overflow-y-auto">
           {filteredProducts.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#d2d1dc] bg-white p-12 text-center">
-              <ShoppingBag className="h-12 w-12 text-[#767680]/50 mb-3" />
-              <p className="text-sm font-bold text-[#1b1b23]">Produk Tidak Ditemukan</p>
-              <p className="text-xs text-[#767680] mt-1 max-w-xs">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
+              <ShoppingBag className="h-10 w-10 text-slate-300 mb-3" />
+              <p className="text-sm font-semibold text-slate-900">Produk tidak ditemukan</p>
+              <p className="text-xs text-slate-500 mt-1 max-w-xs">
                 Tidak ada produk dengan kata kunci &quot;{posSearchQuery}&quot; pada kategori {selectedCategory}.
               </p>
               <button
@@ -492,9 +442,9 @@ export const POSView: React.FC = () => {
                   setSelectedCategory('Semua');
                   setPosSearchQuery('');
                 }}
-                className="mt-4 rounded-xl bg-[#ebeaff] px-4 py-2 text-xs font-bold text-[#4648d4] hover:bg-[#deddfc] transition-colors"
+                className="mt-4 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
               >
-                Reset Filter
+                Reset filter
               </button>
             </div>
           ) : (
@@ -514,40 +464,38 @@ export const POSView: React.FC = () => {
                         showToast(`Stok "${product.name}" habis!`, 'warning');
                       }
                     }}
-                    className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-white p-3 transition-all cursor-pointer ${
+                    className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border bg-white p-2.5 transition-colors cursor-pointer ${
                       isOutOfStock
-                        ? 'border-gray-200 opacity-60 cursor-not-allowed'
+                        ? 'border-slate-200 opacity-60 cursor-not-allowed'
                         : inCart
-                        ? 'border-[#4648d4] ring-2 ring-[#4648d4]/20 shadow-sm'
-                        : 'border-[#e2e1ec] hover:border-[#4648d4]/50 hover:shadow-md'
+                        ? 'border-indigo-700 ring-1 ring-indigo-700/30'
+                        : 'border-slate-200 hover:border-slate-300'
                     }`}
                   >
-                    {/* Image & Badge */}
-                    <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-[#f3f2fa] mb-2.5">
+                    {/* Image & Stock */}
+                    <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-slate-100 mb-2.5">
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover"
                         referrerPolicy="no-referrer"
                         loading="lazy"
                       />
 
-                      {/* Stock status badge */}
                       <span
-                        className={`absolute top-2 right-2 rounded-lg px-2 py-0.5 text-[10px] font-bold backdrop-blur-xs shadow-2xs ${
+                        className={`absolute top-2 right-2 rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
                           product.stock <= 0
-                            ? 'bg-rose-500 text-white'
+                            ? 'bg-rose-700 text-white'
                             : product.stock <= 5
-                            ? 'bg-amber-500 text-white'
-                            : 'bg-black/60 text-white'
+                            ? 'bg-amber-600 text-white'
+                            : 'bg-slate-900/75 text-white'
                         }`}
                       >
-                        {product.stock <= 0 ? 'Habis' : `Stok: ${product.stock}`}
+                        {product.stock <= 0 ? 'Habis' : `${product.stock}`}
                       </span>
 
-                      {/* In-cart count bubble */}
                       {inCart && (
-                        <div className="absolute top-2 left-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#4648d4] text-[11px] font-bold text-white shadow-md">
+                        <div className="absolute top-2 left-2 flex h-6 min-w-6 px-1.5 items-center justify-center rounded-md bg-indigo-700 text-[11px] font-bold text-white tabular-nums">
                           {inCart.quantity}
                         </div>
                       )}
@@ -555,17 +503,15 @@ export const POSView: React.FC = () => {
 
                     {/* Product Info */}
                     <div className="space-y-1">
-                      <div className="flex items-start justify-between gap-1">
-                        <h3 className="text-xs font-bold text-[#1b1b23] line-clamp-1 group-hover:text-[#4648d4]">
-                          {product.name}
-                        </h3>
-                      </div>
-                      <p className="text-[10px] font-mono text-[#767680]">{product.sku}</p>
-                      <div className="flex items-center justify-between pt-1">
-                        <span className="text-xs sm:text-sm font-extrabold text-[#4648d4]">
+                      <h3 className="text-xs font-semibold text-slate-900 line-clamp-1">
+                        {product.name}
+                      </h3>
+                      <p className="text-[11px] font-mono text-slate-400">{product.sku}</p>
+                      <div className="flex items-baseline justify-between pt-1">
+                        <span className="text-xs sm:text-sm font-bold text-slate-900 tabular-nums">
                           {formatCurrency(product.sellingPrice)}
                         </span>
-                        <span className="text-[10px] text-[#767680] font-medium bg-[#f3f2fa] px-1.5 py-0.5 rounded">
+                        <span className="text-[11px] text-slate-400">
                           /{product.unit}
                         </span>
                       </div>
@@ -579,21 +525,16 @@ export const POSView: React.FC = () => {
       </div>
 
       {/* Right side: Active Cart & Checkout Panel */}
-      <div id="pos-cart-panel" className="w-full lg:w-96 flex flex-col rounded-3xl border border-[#e2e1ec] bg-white shadow-xs scroll-mt-20">
+      <div id="pos-cart-panel" className="w-full lg:w-96 flex flex-col rounded-xl border border-slate-200 bg-white scroll-mt-20">
         {/* Cart Header */}
-        <div className="p-4 border-b border-[#f3f2fa] space-y-3">
+        <div className="p-4 border-b border-slate-100 space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ebeaff] text-[#4648d4]">
-                <ShoppingBag className="h-4 w-4" />
-              </div>
-              <h2 className="text-sm font-extrabold text-[#1b1b23]">Keranjang Kasir</h2>
-            </div>
+            <h2 className="text-sm font-bold text-slate-900">Keranjang</h2>
             {cart.length > 0 && (
               <button
                 id="btn-clear-cart"
                 onClick={clearCart}
-                className="flex items-center gap-1 text-[11px] font-bold text-[#ba1a1a] hover:underline cursor-pointer"
+                className="flex items-center gap-1 text-xs font-medium text-rose-700 hover:text-rose-800 hover:underline cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Kosongkan</span>
@@ -603,67 +544,70 @@ export const POSView: React.FC = () => {
 
           {/* Customer Selector Dropdown */}
           <div className="relative">
-            <div
+            <button
+              type="button"
               id="btn-select-customer-pos"
               onClick={() => setShowCustomerDropdown(!showCustomerDropdown)}
-              className="flex items-center justify-between p-2.5 rounded-2xl bg-[#fcf8ff] border border-[#e2e1ec] hover:border-[#4648d4] cursor-pointer transition-all"
+              className="flex w-full items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200 hover:border-slate-300 cursor-pointer transition-colors text-left"
             >
               <div className="flex items-center gap-2 overflow-hidden">
-                <User className="h-4 w-4 text-[#4648d4] shrink-0" />
-                <div className="truncate text-left">
-                  <p className="text-xs font-bold text-[#1b1b23] truncate">
-                    {selectedCustomer ? selectedCustomer.name : 'Pelanggan Umum (Tanpa Member)'}
+                <User className="h-4 w-4 text-slate-400 shrink-0" />
+                <div className="truncate">
+                  <p className="text-xs font-semibold text-slate-900 truncate">
+                    {selectedCustomer ? selectedCustomer.name : 'Pelanggan Umum'}
                   </p>
-                  <p className="text-[10px] text-[#767680] truncate">
+                  <p className="text-[11px] text-slate-500 truncate tabular-nums">
                     {selectedCustomer
-                      ? `${selectedCustomer.phone || 'Tanpa no HP'} • Poin: ${selectedCustomer.points || 0}`
-                      : 'Klik untuk pilih member'}
+                      ? `${selectedCustomer.phone || 'Tanpa no. HP'} · ${selectedCustomer.points || 0} poin`
+                      : 'Pilih pelanggan member'}
                   </p>
                 </div>
               </div>
-              <span className="text-[10px] font-bold text-[#4648d4] bg-[#ebeaff] px-2 py-0.5 rounded-full shrink-0">
+              <span className="text-[11px] font-medium text-slate-500 shrink-0 pl-2">
                 {selectedCustomer?.tier || 'Ganti'}
               </span>
-            </div>
+            </button>
 
             {showCustomerDropdown && (
-              <div className="absolute top-full left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-2xl border border-[#e2e1ec] bg-white p-2 shadow-xl space-y-1">
-                <div
+              <div className="absolute top-full left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg space-y-0.5">
+                <button
+                  type="button"
                   onClick={() => {
                     setSelectedCustomer(null);
                     setShowCustomerDropdown(false);
                   }}
-                  className="flex items-center gap-2 p-2 rounded-xl text-xs hover:bg-[#f3f2fa] cursor-pointer"
+                  className="flex w-full items-center gap-2 p-2 rounded-lg text-xs text-slate-700 hover:bg-slate-50 cursor-pointer text-left"
                 >
-                  <User className="h-3.5 w-3.5 text-[#767680]" />
+                  <User className="h-3.5 w-3.5 text-slate-400" />
                   <span>Pelanggan Umum</span>
-                </div>
+                </button>
 
                 {customers.map((c) => (
-                  <div
+                  <button
+                    type="button"
                     key={c.id}
                     onClick={() => {
                       setSelectedCustomer(c);
                       setShowCustomerDropdown(false);
                     }}
-                    className={`flex items-center justify-between p-2 rounded-xl text-xs cursor-pointer ${
-                      selectedCustomer?.id === c.id ? 'bg-[#ebeaff] text-[#4648d4] font-bold' : 'hover:bg-[#f3f2fa]'
+                    className={`flex w-full items-center justify-between p-2 rounded-lg text-xs cursor-pointer text-left transition-colors ${
+                      selectedCustomer?.id === c.id ? 'bg-slate-100 text-slate-900 font-semibold' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-semibold">{c.name}</span>
+                        <span className="font-medium truncate">{c.name}</span>
                         {c.tier && (
-                          <span className="text-[9px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-full border border-amber-200">
-                            {c.tier}
+                          <span className="text-[11px] text-slate-400">
+                            · {c.tier}
                           </span>
                         )}
                       </div>
-                      <span className="text-[10px] text-[#767680]">
-                        {c.phone || 'Tanpa no HP'} • {c.points || 0} Poin
+                      <span className="text-[11px] text-slate-500 tabular-nums">
+                        {c.phone || 'Tanpa no. HP'} · {c.points || 0} poin
                       </span>
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
             )}
@@ -671,19 +615,19 @@ export const POSView: React.FC = () => {
         </div>
 
         {/* Cart Itemized List */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[220px] max-h-[360px]">
+        <div className="flex-1 overflow-y-auto divide-y divide-slate-100 min-h-[220px] max-h-[360px]">
           {cart.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-center py-10">
-              <ShoppingBag className="h-10 w-10 text-[#767680]/40 mb-2" />
-              <p className="text-xs font-bold text-[#1b1b23]">Keranjang Kosong</p>
-              <p className="text-[11px] text-[#767680] mt-0.5">Pilih produk di katalog atau scan barcode barang.</p>
+            <div className="flex flex-col items-center justify-center h-full text-center py-10 px-4">
+              <ShoppingBag className="h-9 w-9 text-slate-300 mb-2" />
+              <p className="text-xs font-semibold text-slate-900">Keranjang kosong</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">Pilih produk di katalog atau scan barcode.</p>
               <button
                 id="btn-scan-empty-cart"
                 onClick={() => setIsBarcodeScannerOpen(true)}
-                className="mt-3.5 flex items-center gap-1.5 rounded-xl bg-[#ebeaff] px-3.5 py-1.5 text-xs font-bold text-[#4648d4] hover:bg-[#deddfc] transition-colors"
+                className="mt-3.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
               >
-                <ScanLine className="h-3.5 w-3.5" />
-                <span>Scan Barcode Kamera</span>
+                <ScanLine className="h-3.5 w-3.5 text-slate-500" />
+                <span>Scan barcode</span>
               </button>
             </div>
           ) : (
@@ -691,33 +635,35 @@ export const POSView: React.FC = () => {
               <div
                 key={item.product.id}
                 id={`cart-item-${item.product.id}`}
-                className="flex items-center justify-between gap-3 p-2.5 rounded-2xl border border-[#f3f2fa] bg-[#fcf8ff]"
+                className="flex items-center justify-between gap-3 px-4 py-3"
               >
                 <img
                   src={item.product.image}
                   alt={item.product.name}
-                  className="h-12 w-12 rounded-xl object-cover bg-white"
+                  className="h-11 w-11 rounded-lg object-cover bg-slate-100 shrink-0"
                   referrerPolicy="no-referrer"
                 />
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-xs font-bold text-[#1b1b23] truncate">{item.product.name}</h4>
-                  <p className="text-[11px] font-semibold text-[#4648d4]">
+                  <h4 className="text-xs font-semibold text-slate-900 truncate">{item.product.name}</h4>
+                  <p className="text-[11px] text-slate-500 tabular-nums mt-0.5">
                     {formatCurrency(item.product.sellingPrice)}
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 bg-white rounded-xl border border-[#e2e1ec] p-1">
+                <div className="flex items-center gap-1 bg-slate-100 rounded-lg p-0.5 shrink-0">
                   <button
                     id={`cart-minus-${item.product.id}`}
                     onClick={() => updateCartQuantity(item.product.id, item.quantity - 1)}
-                    className="h-5 w-5 flex items-center justify-center rounded-lg text-[#767680] hover:bg-[#f3f2fa] hover:text-[#1b1b23]"
+                    className="h-6 w-6 flex items-center justify-center rounded-md text-slate-600 hover:bg-white hover:text-slate-900 transition-colors cursor-pointer"
+                    title={item.quantity === 1 ? 'Hapus item' : 'Kurangi jumlah'}
                   >
-                    {item.quantity === 1 ? <Trash2 className="h-3 w-3 text-[#ba1a1a]" /> : <Minus className="h-3 w-3" />}
+                    {item.quantity === 1 ? <Trash2 className="h-3 w-3 text-rose-600" /> : <Minus className="h-3 w-3" />}
                   </button>
-                  <span className="w-5 text-center text-xs font-bold text-[#1b1b23]">{item.quantity}</span>
+                  <span className="w-6 text-center text-xs font-semibold text-slate-900 tabular-nums">{item.quantity}</span>
                   <button
                     id={`cart-plus-${item.product.id}`}
                     onClick={() => updateCartQuantity(item.product.id, item.quantity + 1)}
-                    className="h-5 w-5 flex items-center justify-center rounded-lg text-[#767680] hover:bg-[#f3f2fa] hover:text-[#1b1b23]"
+                    className="h-6 w-6 flex items-center justify-center rounded-md text-slate-600 hover:bg-white hover:text-slate-900 transition-colors cursor-pointer"
+                    title="Tambah jumlah"
                   >
                     <Plus className="h-3 w-3" />
                   </button>
@@ -728,75 +674,73 @@ export const POSView: React.FC = () => {
         </div>
 
         {/* Bill Calculations & Payment Trigger */}
-        <div className="p-4 border-t border-[#f3f2fa] bg-[#fcf8ff] space-y-3 rounded-b-3xl">
-          <div className="space-y-1.5 text-xs">
-            <div className="flex justify-between text-[#767680]">
+        <div className="p-4 border-t border-slate-100 bg-slate-50/70 space-y-3 rounded-b-xl">
+          <div className="space-y-1.5 text-xs tabular-nums">
+            <div className="flex justify-between text-slate-600">
               <span>Subtotal ({totalItemsCount} item)</span>
-              <span className="font-semibold text-[#1b1b23]">{formatCurrency(subtotal)}</span>
+              <span className="font-medium text-slate-900">{formatCurrency(subtotal)}</span>
             </div>
-            <div className="flex justify-between text-[#767680]">
-              <span>Pajak Resto / PB1 ({Math.round(storeProfile.taxRate * 100)}%)</span>
-              <span className="font-semibold text-[#1b1b23]">{formatCurrency(tax)}</span>
+            <div className="flex justify-between text-slate-600">
+              <span>Pajak ({Math.round(effectiveTaxRate * 100)}%)</span>
+              <span className="font-medium text-slate-900">{formatCurrency(tax)}</span>
             </div>
-            <div className="border-t border-[#e2e1ec] pt-2 flex justify-between items-baseline">
-              <span className="text-sm font-bold text-[#1b1b23]">Total Pembayaran</span>
-              <span className="text-lg font-extrabold text-[#4648d4]">{formatCurrency(total)}</span>
+            <div className="border-t border-slate-200 pt-2.5 flex justify-between items-baseline">
+              <span className="text-sm font-semibold text-slate-900">Total</span>
+              <span className="text-lg font-bold text-slate-900">{formatCurrency(total)}</span>
             </div>
           </div>
 
-          {/* Quick Payment Action Buttons */}
           <div className="grid grid-cols-2 gap-2 pt-1">
             <button
               id="pos-pay-transfer-btn"
               disabled={cart.length === 0}
               onClick={() => handleQuickPay('Transfer Bank')}
-              className="flex items-center justify-center gap-2 rounded-2xl border border-[#4648d4] bg-[#ebeaff] py-2.5 text-xs font-bold text-[#4648d4] hover:bg-[#4648d4] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-xs"
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
-              <Building2 className="h-4 w-4" />
-              <span>Transfer Bank</span>
+              <Building2 className="h-3.5 w-3.5" />
+              <span>Transfer</span>
             </button>
             <button
               id="pos-pay-cash-btn"
               disabled={cart.length === 0}
               onClick={() => handleQuickPay('Tunai')}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-xs"
+              className="flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
-              <Banknote className="h-4 w-4" />
-              <span>Bayar Tunai</span>
+              <Banknote className="h-3.5 w-3.5" />
+              <span>Bayar</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Floating Bottom Quick Cart Bar for Mobile (when items in cart) */}
+      {/* Floating Bottom Quick Cart Bar for Mobile (compact to respect 15% sticky cap) */}
       {cart.length > 0 && (
-        <div className="fixed bottom-20 left-3.5 right-3.5 sm:left-6 sm:right-6 lg:hidden z-30 flex items-center justify-between gap-3 p-3 bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700/60 backdrop-blur-md animate-in slide-in-from-bottom-3 duration-200">
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 font-black text-xs text-white shrink-0 shadow-xs">
-              {totalItemsCount}
-            </div>
-            <div className="truncate">
-              <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Total Belanja</p>
-              <p className="text-sm font-black text-white truncate">{formatCurrency(total)}</p>
-            </div>
+        <div className="fixed bottom-16 left-0 right-0 lg:hidden z-30 flex items-center justify-between gap-3 px-4 py-2.5 bg-slate-900 text-white border-t border-slate-800">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="text-xs font-medium text-slate-300 tabular-nums shrink-0">
+              {totalItemsCount} item
+            </span>
+            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span className="text-sm font-bold text-white tabular-nums truncate">
+              {formatCurrency(total)}
+            </span>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => {
                 const el = document.getElementById('pos-cart-panel');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition-all cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
             >
-              Lihat Rincian
+              Rincian
             </button>
             <button
               onClick={() => handleQuickPay('Tunai')}
-              className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-xs font-extrabold text-white transition-all shadow-md active:scale-95 cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors cursor-pointer"
             >
-              <Banknote className="h-4 w-4" />
-              <span>Bayar</span>
+              Bayar
             </button>
           </div>
         </div>

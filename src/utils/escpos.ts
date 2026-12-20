@@ -185,7 +185,7 @@ export function buildReceiptEscPos(
   // Totals
   encoder
     .row('Subtotal', formatRupiah(trx.subtotal), maxCols)
-    .row(`Pajak (${Math.round((store.taxRate || 0.1) * 100)}%)`, formatRupiah(trx.tax), maxCols);
+    .row(`Pajak (${Math.round((Number.isFinite(store.taxRate) ? store.taxRate : 0) * 100)}%)`, formatRupiah(trx.tax), maxCols);
 
   if (trx.discount && trx.discount > 0) {
     encoder.row('Diskon', `-${formatRupiah(trx.discount)}`, maxCols);
@@ -204,20 +204,27 @@ export function buildReceiptEscPos(
   // Payment Details
   encoder.row('Metode Bayar', trx.paymentMethod.toUpperCase(), maxCols);
 
-  if (trx.paymentMethod === 'Tunai' && trx.cashGiven) {
+  if (trx.paymentMethod === 'Tunai' && trx.cashGiven !== undefined) {
     encoder
       .row('Tunai Diterima', formatRupiah(trx.cashGiven), maxCols)
       .bold(true)
       .row('Kembalian', formatRupiah(trx.change || 0), maxCols)
       .bold(false);
   } else if (trx.paymentMethod === 'Transfer Bank') {
-    encoder
-      .row('Jenis Transaksi', 'Transfer Bank', maxCols)
-      .row('Status Bayar', 'LUNAS (TERVERIFIKASI)', maxCols);
+    encoder.row('Jenis Transaksi', 'Transfer Bank', maxCols);
+    if (trx.bankName) {
+      encoder.row('Bank Tujuan', trx.bankName, maxCols);
+    }
+    if (trx.bankRefNumber) {
+      encoder.row('Ref Transfer', trx.bankRefNumber, maxCols);
+    }
+    encoder.row('Status Bayar', 'LUNAS (TERVERIFIKASI)', maxCols);
   } else if (trx.paymentMethod === 'Kartu Debit') {
-    encoder
-      .row('Jenis Transaksi', 'Kartu Debit / EDC', maxCols)
-      .row('Status Bayar', 'LUNAS (EDC SETTLED)', maxCols);
+    encoder.row('Jenis Transaksi', 'Kartu Debit / EDC', maxCols);
+    if (trx.cardLastDigits) {
+      encoder.row('Ref/Kartu EDC', trx.cardLastDigits, maxCols);
+    }
+    encoder.row('Status Bayar', 'LUNAS (EDC SETTLED)', maxCols);
   }
 
   encoder.divider('=', maxCols);
@@ -349,7 +356,7 @@ export function buildQueueOrderTicketEscPos(
   // Totals
   encoder
     .row('Subtotal', formatRupiah(order.subtotal), maxCols)
-    .row(`Pajak (${Math.round((store.taxRate || 0.1) * 100)}%)`, formatRupiah(order.tax), maxCols);
+    .row(`Pajak (${Math.round((Number.isFinite(store.taxRate) ? store.taxRate : 0) * 100)}%)`, formatRupiah(order.tax), maxCols);
 
   // Grand Total in Bold Large
   encoder

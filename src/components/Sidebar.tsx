@@ -12,17 +12,15 @@ import {
   Settings,
   HelpCircle,
   LogOut,
-  Sparkles,
   ChevronRight,
-  TrendingUp,
   ChefHat,
   QrCode,
   FileSpreadsheet,
   Mail,
   X,
   Smartphone,
-  Download,
   Pin,
+  PanelLeft,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { MainTab } from '../types';
@@ -40,126 +38,61 @@ export const Sidebar: React.FC = () => {
     customers,
     transactions,
     customerOrders,
-    googleSheetsConfig,
     logoutUser,
     storeProfile,
     setIsPwaInstallModalOpen,
   } = useApp();
 
+  const cartQty = cart.reduce((a, c) => a + c.quantity, 0);
   const lowStockCount = products.filter((p) => p.stock <= (p.minStockAlert ?? 5)).length;
   const activeOrdersCount = customerOrders.filter(
     (o) => o.status === 'MENUNGGU' || o.status === 'DIPROSES'
   ).length;
 
-  const isSheetsConnected = !!googleSheetsConfig.webAppUrl && googleSheetsConfig.lastSyncStatus === 'success';
+  const primaryNav: {
+    id: MainTab;
+    label: string;
+    icon: React.FC<{ className?: string }>;
+    count?: number;
+    alert?: boolean;
+  }[] = [
+    { id: 'dashboard', label: 'Ringkasan', icon: LayoutDashboard },
+    { id: 'pos', label: 'Kasir POS', icon: ShoppingCart, count: cartQty > 0 ? cartQty : undefined },
+    { id: 'orders', label: 'Antrian Pesanan', icon: ChefHat, count: activeOrdersCount > 0 ? activeOrdersCount : undefined, alert: activeOrdersCount > 0 },
+    { id: 'transactions', label: 'Riwayat Transaksi', icon: Receipt, count: transactions.length > 0 ? transactions.length : undefined },
+    { id: 'products', label: 'Produk & Stok', icon: Package, count: lowStockCount > 0 ? lowStockCount : undefined, alert: lowStockCount > 0 },
+    { id: 'categories', label: 'Kategori', icon: Layers, count: categories.length > 0 ? categories.length : undefined },
+    { id: 'customers', label: 'Pelanggan', icon: Users, count: customers.length > 0 ? customers.length : undefined },
+  ];
 
-  const navItems: { id: MainTab; label: string; icon: React.FC<{ className?: string }>; badge?: string; badgeColor?: string }[] = [
-    {
-      id: 'dashboard',
-      label: 'Dashboard',
-      icon: LayoutDashboard,
-    },
-    {
-      id: 'pos',
-      label: 'Penjualan (POS)',
-      icon: ShoppingCart,
-      badge: cart.length > 0 ? `${cart.reduce((a, c) => a + c.quantity, 0)} item` : 'Kasir',
-      badgeColor: cart.length > 0 ? 'bg-[#ba1a1a] text-white font-black' : 'bg-[#ebeaff] text-[#4648d4]',
-    },
-    {
-      id: 'orders',
-      label: 'Antrian Pesanan',
-      icon: ChefHat,
-      badge: activeOrdersCount > 0 ? `${activeOrdersCount} antri` : 'Live',
-      badgeColor: activeOrdersCount > 0 ? 'bg-amber-500 text-slate-950 font-black' : 'bg-emerald-100 text-emerald-800',
-    },
-    {
-      id: 'customer_catalog',
-      label: 'Katalog QR Mandiri',
-      icon: QrCode,
-      badge: 'Scan HP',
-      badgeColor: 'bg-purple-100 text-purple-800',
-    },
-    {
-      id: 'google_apps_script',
-      label: 'Integrasi Spreadsheet',
-      icon: FileSpreadsheet,
-      badge: isSheetsConnected ? 'Auto-Sync' : 'Setup',
-      badgeColor: isSheetsConnected ? 'bg-emerald-100 text-emerald-800 font-black' : 'bg-amber-100 text-amber-800',
-    },
-    {
-      id: 'gmail',
-      label: 'Integrasi Gmail',
-      icon: Mail,
-      badge: 'Google',
-      badgeColor: 'bg-red-50 text-red-700 border border-red-200 font-bold',
-    },
-    {
-      id: 'transactions',
-      label: 'Riwayat Transaksi',
-      icon: Receipt,
-      badge: `${transactions.length}`,
-      badgeColor: 'bg-blue-100 text-blue-800',
-    },
-    {
-      id: 'products',
-      label: 'Produk & Stok',
-      icon: Package,
-      badge: lowStockCount > 0 ? `${lowStockCount} minim` : undefined,
-      badgeColor: 'bg-amber-100 text-amber-800 font-bold',
-    },
-    {
-      id: 'categories',
-      label: 'Kategori Produk',
-      icon: Layers,
-      badge: `${categories.length}`,
-      badgeColor: 'bg-[#ebeaff] text-[#4648d4]',
-    },
-    {
-      id: 'customers',
-      label: 'Atur Pelanggan',
-      icon: Users,
-      badge: `${customers.length}`,
-      badgeColor: 'bg-blue-100 text-blue-800',
-    },
-    {
-      id: 'cashflow',
-      label: 'Keuangan & Kas',
-      icon: Wallet,
-    },
-    {
-      id: 'reports',
-      label: 'Laporan Finansial',
-      icon: BarChart3,
-      badge: 'Lengkap',
-      badgeColor: 'bg-emerald-100 text-emerald-800',
-    },
-    {
-      id: 'backup',
-      label: 'Cadangan (Backup JSON)',
-      icon: HardDrive,
-      badge: 'Lokal',
-      badgeColor: 'bg-purple-100 text-purple-800',
-    },
+  const financeNav: {
+    id: MainTab;
+    label: string;
+    icon: React.FC<{ className?: string }>;
+  }[] = [
+    { id: 'cashflow', label: 'Arus Kas', icon: Wallet },
+    { id: 'reports', label: 'Laporan Finansial', icon: BarChart3 },
+    { id: 'customer_catalog', label: 'Katalog QR', icon: QrCode },
+  ];
+
+  const utilityNav: {
+    id: MainTab;
+    label: string;
+    icon: React.FC<{ className?: string }>;
+  }[] = [
+    { id: 'google_apps_script', label: 'Spreadsheet', icon: FileSpreadsheet },
+    { id: 'gmail', label: 'Gmail', icon: Mail },
+    { id: 'backup', label: 'Cadangan Data', icon: HardDrive },
   ];
 
   const bottomNavItems: { id: MainTab; label: string; icon: React.FC<{ className?: string }> }[] = [
-    {
-      id: 'settings',
-      label: 'Pengaturan Toko',
-      icon: Settings,
-    },
-    {
-      id: 'about',
-      label: 'Bantuan & Info',
-      icon: HelpCircle,
-    },
+    { id: 'settings', label: 'Pengaturan Toko', icon: Settings },
+    { id: 'about', label: 'Bantuan & Info', icon: HelpCircle },
   ];
 
   const [isHovered, setIsHovered] = useState(false);
-  const leaveTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Clear timer on component unmount
   useEffect(() => {
     return () => {
       if (leaveTimerRef.current) {
@@ -180,10 +113,9 @@ export const Sidebar: React.FC = () => {
     if (leaveTimerRef.current) {
       clearTimeout(leaveTimerRef.current);
     }
-    // Smooth delay before auto-closing when cursor leaves
     leaveTimerRef.current = setTimeout(() => {
       setIsHovered(false);
-    }, 280);
+    }, 240);
   };
 
   const effectiveOpen = isSidebarOpen || isHovered;
@@ -194,16 +126,60 @@ export const Sidebar: React.FC = () => {
       setIsSidebarOpen(false);
       setIsHovered(false);
     } else if (!isSidebarOpen) {
-      // Auto-close when item is clicked in hover-auto mode
       setIsHovered(false);
     }
   };
 
+  const renderNavButton = (item: {
+    id: MainTab;
+    label: string;
+    icon: React.FC<{ className?: string }>;
+    count?: number;
+    alert?: boolean;
+  }) => {
+    const Icon = item.icon;
+    const isActive = currentTab === item.id;
+    return (
+      <button
+        key={item.id}
+        id={`sidebar-nav-${item.id}`}
+        onClick={() => handleNavClick(item.id)}
+        className={`group flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-[13px] transition-colors cursor-pointer whitespace-nowrap ${
+          isActive
+            ? 'bg-slate-100 text-slate-900 font-semibold'
+            : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900'
+        }`}
+      >
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Icon
+            className={`h-4 w-4 shrink-0 transition-colors ${
+              isActive ? 'text-indigo-700' : 'text-slate-400 group-hover:text-slate-700'
+            }`}
+          />
+          <span className="truncate">{item.label}</span>
+        </div>
+        {item.count !== undefined && (
+          <span
+            className={`text-xs tabular-nums shrink-0 pl-2 ${
+              item.alert
+                ? 'font-semibold text-amber-700'
+                : isActive
+                ? 'font-semibold text-slate-700'
+                : 'text-slate-400'
+            }`}
+          >
+            {item.count}
+          </span>
+        )}
+      </button>
+    );
+  };
+
   return (
     <>
-      {/* Mobile Dark Backdrop with smooth fade transition */}
+      {/* Mobile Backdrop */}
       <div
-        className={`fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-300 ease-in-out lg:hidden ${
+        className={`fixed inset-0 z-40 bg-slate-950/40 transition-opacity duration-200 lg:hidden ${
           effectiveOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => {
@@ -213,14 +189,14 @@ export const Sidebar: React.FC = () => {
         aria-hidden="true"
       />
 
-      {/* Desktop Left-Edge Sensor for Auto Open on Hover */}
+      {/* Desktop Left-Edge Hover Trigger */}
       {!effectiveOpen && (
         <div
           onMouseEnter={handleMouseEnter}
-          className="hidden lg:flex fixed left-0 top-16 bottom-0 w-3 hover:w-5 z-40 cursor-pointer items-center justify-center group transition-all duration-200"
-          title="Arahkan kursor ke sini untuk membuka menu otomatis (Hover)"
+          className="hidden lg:flex fixed left-0 top-16 bottom-0 w-2.5 hover:w-4 z-40 cursor-pointer items-center justify-center group transition-all duration-150"
+          title="Arahkan kursor ke tepi kiri untuk membuka menu"
         >
-          <div className="h-16 w-1 rounded-r-full bg-[#4648d4]/30 group-hover:bg-[#4648d4] group-hover:w-1.5 group-hover:h-24 transition-all duration-300 shadow-xs" />
+          <div className="h-14 w-1 rounded-r-full bg-slate-300/70 group-hover:bg-indigo-600 transition-colors" />
         </div>
       )}
 
@@ -228,126 +204,88 @@ export const Sidebar: React.FC = () => {
         id="main-sidebar"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col justify-between border-r bg-white transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] no-scrollbar lg:static lg:z-auto lg:h-[calc(100vh-4rem)] ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col justify-between border-r bg-white transition-all duration-200 ease-out no-scrollbar lg:static lg:z-auto lg:h-[calc(100vh-4rem)] ${
           effectiveOpen
-            ? 'w-72 max-w-[85vw] translate-x-0 shadow-2xl border-[#e2e1ec] lg:w-64 lg:translate-x-0 lg:opacity-100 lg:shadow-none'
+            ? 'w-72 max-w-[85vw] translate-x-0 shadow-xl border-slate-200 lg:w-60 lg:translate-x-0 lg:opacity-100 lg:shadow-none'
             : '-translate-x-full pointer-events-none border-transparent lg:w-0 lg:translate-x-0 lg:opacity-0 lg:border-r-0 lg:overflow-hidden lg:pointer-events-none'
         }`}
       >
-        <div className="w-72 max-w-[85vw] lg:w-64 shrink-0 flex flex-col justify-between h-full overflow-hidden">
-          {/* Mobile Header in Drawer */}
-          <div className="flex items-center justify-between border-b border-slate-100 p-4 lg:hidden">
-            <div className="flex items-center gap-2">
+        <div className="w-72 max-w-[85vw] lg:w-60 shrink-0 flex flex-col justify-between h-full overflow-hidden">
+          {/* Mobile Header */}
+          <div className="flex items-center justify-between border-b border-slate-200 px-4 h-16 lg:hidden">
+            <div className="flex items-center gap-2 min-w-0">
               <DelPOSLogo variant="compact" size="sm" showPoweredBy={false} />
-              <div className="overflow-hidden">
-                <p className="text-xs font-bold text-slate-900 truncate max-w-[140px]">{storeProfile.name}</p>
-                <p className="text-[10px] text-slate-500 font-medium">Menu Navigasi</p>
-              </div>
+              <span className="text-xs font-semibold text-slate-900 truncate">{storeProfile.name}</span>
             </div>
             <button
               onClick={() => {
                 setIsSidebarOpen(false);
                 setIsHovered(false);
               }}
-              className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 transition-colors"
+              className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 transition-colors cursor-pointer"
               title="Tutup Menu"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          {/* Scrollable Content (No visible scrollbar) */}
-          <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-5 no-scrollbar">
-            {/* Quick Cashier Action Banner */}
-            <div className="rounded-2xl bg-gradient-to-br from-[#4648d4] to-[#3435ad] p-3.5 text-white shadow-md">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#ebeaff]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Kasir Cepat POS</span>
-                </div>
-                <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold">Aktif</span>
-              </div>
-              <p className="mt-1.5 text-xs text-[#ebeaff]/90 leading-relaxed">
-                Transaksi kilat, barcode scanner, & QR katalog antrian.
-              </p>
-              <button
-                id="open-pos-quick-btn"
-                onClick={() => handleNavClick('pos')}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2 text-xs font-bold text-[#4648d4] shadow-xs hover:bg-[#f3f2fa] transition-all cursor-pointer"
-              >
-                <ShoppingCart className="h-3.5 w-3.5" />
-                <span>Buka Layar Kasir</span>
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+          {/* Primary Action & Navigation Groups */}
+          <div className="flex-1 overflow-y-auto p-3 space-y-5 no-scrollbar">
+            {/* Clean Flat Primary Action */}
+            <button
+              id="open-pos-quick-btn"
+              onClick={() => handleNavClick('pos')}
+              className="flex w-full items-center justify-between rounded-lg bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <ShoppingCart className="h-4 w-4 text-slate-300" />
+                <span>Buka Kasir</span>
+              </span>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            </button>
 
-            {/* Primary Navigation List */}
-            <div>
-              <div className="flex items-center justify-between px-2.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#767680]">
-                  Menu Utama
-                </span>
+            {/* Group 1: Operasional */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between px-2.5 pb-1">
+                <span className="text-[11px] font-medium text-slate-400">Operasional</span>
                 <button
                   type="button"
                   onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                  className="hidden lg:flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-[10px] font-bold transition-all cursor-pointer text-[#4648d4] hover:bg-[#ebeaff] border border-[#ebeaff]"
-                  title={
-                    isSidebarOpen
-                      ? 'Menu disematkan (Klik untuk aktifkan mode buka-tutup otomatis)'
-                      : 'Mode buka-tutup otomatis aktif (Klik untuk sematkan menu)'
-                  }
+                  className="hidden lg:inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+                  title={isSidebarOpen ? 'Menu disematkan' : 'Mode buka otomatis aktif'}
                 >
-                  {isSidebarOpen ? (
-                    <>
-                      <Pin className="h-3 w-3 fill-current" />
-                      <span>Sematkan</span>
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles className="h-3 w-3" />
-                      <span>Otomatis</span>
-                    </>
-                  )}
+                  {isSidebarOpen ? <Pin className="h-3 w-3" /> : <PanelLeft className="h-3 w-3" />}
+                  <span>{isSidebarOpen ? 'Semat' : 'Auto'}</span>
                 </button>
               </div>
-              <nav className="mt-1.5 space-y-1">
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = currentTab === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      id={`sidebar-nav-${item.id}`}
-                      onClick={() => handleNavClick(item.id)}
-                      className={`group flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-[#ebeaff] text-[#4648d4] shadow-xs'
-                          : 'text-[#46464f] hover:bg-[#f3f2fa] hover:text-[#1b1b23]'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <Icon
-                          className={`h-4 w-4 shrink-0 transition-colors ${
-                            isActive ? 'text-[#4648d4]' : 'text-[#767680] group-hover:text-[#1b1b23]'
-                          }`}
-                        />
-                        <span className="truncate">{item.label}</span>
-                      </div>
-                      {item.badge && (
-                        <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold shrink-0 ${item.badgeColor}`}>
-                          {item.badge}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
+              <nav className="space-y-0.5">
+                {primaryNav.map(renderNavButton)}
+              </nav>
+            </div>
+
+            {/* Group 2: Keuangan & Katalog */}
+            <div className="space-y-1 pt-3 border-t border-slate-100">
+              <div className="px-2.5 pb-1">
+                <span className="text-[11px] font-medium text-slate-400">Keuangan & Katalog</span>
+              </div>
+              <nav className="space-y-0.5">
+                {financeNav.map(renderNavButton)}
+              </nav>
+            </div>
+
+            {/* Group 3: Integrasi & Data */}
+            <div className="space-y-1 pt-3 border-t border-slate-100">
+              <div className="px-2.5 pb-1">
+                <span className="text-[11px] font-medium text-slate-400">Integrasi & Data</span>
+              </div>
+              <nav className="space-y-0.5">
+                {utilityNav.map(renderNavButton)}
               </nav>
             </div>
           </div>
 
-          {/* Bottom Section */}
-          <div className="border-t border-[#f3f2fa] p-3.5 bg-slate-50/50 space-y-2.5">
-            {/* Pasang APK / Standalone App Button */}
+          {/* Bottom Utility Controls */}
+          <div className="border-t border-slate-200 p-3 bg-white space-y-0.5">
             <button
               id="sidebar-pwa-install-btn"
               onClick={() => {
@@ -357,73 +295,46 @@ export const Sidebar: React.FC = () => {
                   setIsHovered(false);
                 }
               }}
-              className="flex w-full items-center justify-between p-2 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-indigo-200/80 hover:bg-indigo-100/70 hover:border-indigo-300 transition-all text-left shadow-2xs group cursor-pointer"
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-2">
-                <div className="p-1 rounded-lg bg-indigo-600 text-white shadow-2xs">
-                  <Smartphone className="h-3.5 w-3.5" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-bold text-indigo-950">Pasang APK / PWA</p>
-                  <p className="text-[9px] text-indigo-600 font-semibold">Mode Layar Penuh HP</p>
-                </div>
-              </div>
-              <Download className="h-3.5 w-3.5 text-indigo-500 group-hover:translate-y-0.5 transition-transform" />
+              <Smartphone className="h-4 w-4 text-slate-400 shrink-0" />
+              <span>Pasang Aplikasi</span>
             </button>
 
-            {/* Quick Analytics Pill */}
-            <div
-              onClick={() => handleNavClick('reports')}
-              className="flex items-center justify-between p-2 rounded-xl bg-white border border-[#e2e1ec] cursor-pointer hover:border-[#4648d4]/30 transition-all shadow-2xs"
+            {bottomNavItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = currentTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  id={`sidebar-bottom-${item.id}`}
+                  onClick={() => handleNavClick(item.id)}
+                  className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-slate-100 text-slate-900 font-semibold'
+                      : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900'
+                  }`}
+                >
+                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-indigo-700' : 'text-slate-400'}`} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+
+            <button
+              id="sidebar-logout-btn"
+              type="button"
+              onClick={() => {
+                setIsSidebarOpen(false);
+                setIsHovered(false);
+                logoutUser();
+              }}
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+              title="Keluar dari akun saat ini"
             >
-              <div className="flex items-center gap-2">
-                <div className="p-1 rounded-lg bg-emerald-100 text-emerald-700">
-                  <TrendingUp className="h-3.5 w-3.5" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-bold text-[#1b1b23]">Kesehatan Usaha</p>
-                  <p className="text-[9px] text-emerald-600 font-semibold">Margin Positif 28%</p>
-                </div>
-              </div>
-              <ChevronRight className="h-3.5 w-3.5 text-[#767680]" />
-            </div>
-
-            <div className="space-y-0.5">
-              {bottomNavItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = currentTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    id={`sidebar-bottom-${item.id}`}
-                    onClick={() => handleNavClick(item.id)}
-                    className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-[#ebeaff] text-[#4648d4]'
-                        : 'text-[#46464f] hover:bg-[#f3f2fa] hover:text-[#1b1b23]'
-                    }`}
-                  >
-                    <Icon className="h-4 w-4 text-[#767680]" />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-
-              <button
-                id="sidebar-logout-btn"
-                type="button"
-                onClick={() => {
-                  setIsSidebarOpen(false);
-                  setIsHovered(false);
-                  logoutUser();
-                }}
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[#ba1a1a] hover:bg-red-50 active:bg-red-100 transition-colors cursor-pointer"
-                title="Keluar dari akun kasir / pemilik"
-              >
-                <LogOut className="h-4 w-4 shrink-0" />
-                <span>Keluar Akun</span>
-              </button>
-            </div>
+              <LogOut className="h-4 w-4 shrink-0" />
+              <span>Keluar</span>
+            </button>
           </div>
         </div>
       </aside>

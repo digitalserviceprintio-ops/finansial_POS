@@ -216,7 +216,7 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#fcf8ff] text-[#1b1b23] font-sans antialiased">
+    <div className="flex min-h-screen flex-col bg-[#F6F7F9] text-[#0F172A] font-sans antialiased">
       {/* Top Header */}
       <TopHeader />
 

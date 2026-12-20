@@ -396,8 +396,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                 >
                   <option value="Semua">Semua Metode</option>
                   <option value="Tunai">Tunai / Cash</option>
-                  <option value="QRIS">QRIS Dinamis</option>
-                  <option value="Transfer">Transfer Bank</option>
+                  <option value="Transfer Bank">Transfer Bank</option>
                   <option value="Kartu Debit">Kartu Debit</option>
                 </select>
               </div>

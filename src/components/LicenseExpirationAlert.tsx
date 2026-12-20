@@ -148,120 +148,98 @@ export const LicenseExpirationAlert: React.FC = () => {
   // 1. TAMPILAN KRITIS: JIKA TRIAL / LISENSI SUDAH EXPIRED
   if (isExpired) {
     return (
-      <div className="mb-4 w-full rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 p-4 sm:p-5 text-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 border border-red-500/50">
+      <div className="mb-4 w-full rounded-xl bg-rose-50 p-4 sm:p-5 text-slate-900 border border-rose-200">
         <div className="flex flex-col gap-4">
           {/* Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/15">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-200/70">
             <div className="flex items-start gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/20 text-white shadow-inner">
-                <ShieldAlert className="h-6 w-6 animate-pulse text-amber-300" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose-100 text-rose-700">
+                <ShieldAlert className="h-5 w-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="text-sm sm:text-base font-black tracking-tight text-white">
-                    {isTrial ? 'Masa Uji Coba (Trial) Telah Berakhir!' : 'Masa Berlaku Lisensi Telah Kadaluarsa!'}
+                  <h4 className="text-sm font-semibold text-rose-900">
+                    {isTrial ? 'Masa uji coba telah berakhir' : 'Masa berlaku lisensi telah berakhir'}
                   </h4>
-                  <span className="rounded-full bg-white/25 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-200 border border-white/30">
-                    {isTrial ? 'TRIAL EXPIRED' : `${currentLicense.tier} EXPIRED`}
+                  <span className="text-xs font-medium text-rose-700">
+                    · {isTrial ? 'Trial berakhir' : `${currentLicense.tier} berakhir`}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-rose-100 leading-relaxed">
-                  Masa aktif telah berakhir pada <strong>{formattedExpiry || 'Hari ini'}</strong>. Segera pilih produk lisensi resmi dari Super Admin di bawah ini untuk mengaktifkan kembali kasir & pencatatan keuangan:
+                <p className="mt-0.5 text-xs text-rose-800 leading-relaxed">
+                  Berakhir pada <strong className="font-semibold">{formattedExpiry || 'hari ini'}</strong>. Pilih paket lisensi di bawah ini untuk mengaktifkan kembali seluruh fitur kasir.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-              <button
-                onClick={() => setCurrentTab('settings')}
-                className="flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-black text-red-700 hover:bg-rose-50 shadow-md transition-all active:scale-95 cursor-pointer"
-              >
-                <Key className="h-3.5 w-3.5" />
-                <span>Masukkan Serial</span>
-                <ArrowRight className="h-3 w-3" />
-              </button>
-            </div>
+            <button
+              onClick={() => setCurrentTab('settings')}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-rose-700 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-800 transition-colors self-start sm:self-auto whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Key className="h-3.5 w-3.5" />
+              <span>Masukkan Serial</span>
+            </button>
           </div>
 
-          {/* Universal Lifetime Quick Activation Banner */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-black/30 border border-white/20">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400 text-slate-950 font-black">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-xs font-black text-white">
-                    Aktivasi Otomatis Lisensi Seumur Hidup (Lifetime)
-                  </p>
-                  <span className="text-[10px] bg-amber-400/20 text-amber-200 px-1.5 py-0.5 rounded-sm font-semibold border border-amber-300/30">
-                    Enterprise
-                  </span>
-                </div>
-                <p className="text-[11px] text-rose-200">
-                  Aktifkan lisensi permanen toko Anda sekarang untuk menikmati seluruh fitur tanpa batas waktu.
-                </p>
-              </div>
+          {/* Universal Lifetime Quick Activation Row */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg bg-white border border-rose-200">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-slate-900">
+                Aktivasi Lisensi Seumur Hidup (Enterprise)
+              </p>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                Aktifkan lisensi permanen tanpa batas waktu untuk toko Anda.
+              </p>
             </div>
             <button
               onClick={handleQuickActivateLifetime}
               disabled={isActivatingLifetime}
-              className="px-3.5 py-2 rounded-lg bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-black shadow-md transition-all shrink-0 cursor-pointer disabled:opacity-50"
+              className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
-              {isActivatingLifetime ? 'Mengaktifkan...' : 'Aktivasi Lifetime Sekarang'}
+              {isActivatingLifetime ? 'Mengaktifkan...' : 'Aktivasi Lifetime'}
             </button>
           </div>
 
-          {/* Integrated License Products Pricing Grid (Katalog Super Admin) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+          {/* Integrated License Products Pricing Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {licenseProducts.map((pkg) => (
               <div
                 key={pkg.tier}
-                className={`relative rounded-xl p-3.5 transition-all text-slate-900 bg-white/95 backdrop-blur-xs shadow-md border ${
-                  pkg.highlight ? 'border-amber-400 ring-2 ring-amber-300' : 'border-white/40 hover:bg-white'
+                className={`rounded-lg p-3.5 bg-white border ${
+                  pkg.highlight ? 'border-indigo-300' : 'border-slate-200'
                 }`}
               >
-                {pkg.highlight && (
-                  <span className="absolute -top-2.5 right-3 bg-amber-500 text-slate-950 font-black text-[9px] uppercase px-2 py-0.5 rounded-full shadow-xs">
-                    {pkg.badge}
-                  </span>
-                )}
-                {!pkg.highlight && (
-                  <span className="absolute -top-2.5 right-3 bg-slate-800 text-white font-bold text-[9px] uppercase px-2 py-0.5 rounded-full shadow-xs">
-                    {pkg.badge}
-                  </span>
-                )}
-
-                <div className="flex items-center justify-between mb-1">
-                  <h5 className="text-xs font-black text-slate-900 uppercase tracking-wide">
+                <div className="flex items-center justify-between gap-2">
+                  <h5 className="text-xs font-semibold text-slate-900">
                     Paket {pkg.name}
                   </h5>
-                  <span className="text-[10px] text-slate-500 font-semibold">{pkg.period}</span>
+                  <span className={`text-[11px] font-medium ${pkg.highlight ? 'text-indigo-700' : 'text-slate-500'}`}>
+                    {pkg.highlight ? `${pkg.badge} · ${pkg.period}` : pkg.period}
+                  </span>
                 </div>
 
-                <div className="my-1.5">
-                  <span className="text-base sm:text-lg font-black text-rose-600 tracking-tight">
+                <div className="my-2">
+                  <span className="text-lg font-bold font-mono tabular-nums text-slate-900">
                     {formatCurrency(pkg.price)}
                   </span>
                 </div>
 
-                <p className="text-[11px] text-slate-600 leading-snug mb-3">
-                  {pkg.cashiers} • {pkg.products} • Cetak Bluetooth & Cloud
+                <p className="text-[11px] text-slate-500 leading-snug mb-3">
+                  {pkg.cashiers} · {pkg.products}
                 </p>
 
                 <a
                   href={getOrderWaLink(pkg.name, pkg.price)}
                   target="_blank"
                   rel="noreferrer"
-                  className={`w-full py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-xs ${
+                  className={`w-full py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                     pkg.highlight
-                      ? 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-black'
+                      ? 'bg-indigo-700 hover:bg-indigo-800 text-white'
                       : 'bg-slate-900 hover:bg-slate-800 text-white'
                   }`}
                 >
-                  <Phone className="h-3 w-3" />
+                  <Phone className="h-3.5 w-3.5" />
                   <span>Pesan {pkg.name}</span>
-                  <ExternalLink className="h-2.5 w-2.5 opacity-70" />
+                  <ExternalLink className="h-3 w-3 opacity-70" />
                 </a>
               </div>
             ))}
@@ -271,31 +249,27 @@ export const LicenseExpirationAlert: React.FC = () => {
     );
   }
 
-  // 2. TAMPILAN PERINGATAN H-1 MASA TRIAL EXPIRED (AMBER / ORANGE)
+  // 2. TAMPILAN PERINGATAN H-1 MASA TRIAL EXPIRED
   return (
-    <div className="mb-4 w-full rounded-2xl bg-gradient-to-r from-amber-500 via-amber-600 to-orange-500 p-4 sm:p-5 text-slate-950 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200 border border-amber-400">
+    <div className="mb-4 w-full rounded-xl bg-amber-50 p-4 sm:p-5 text-slate-900 border border-amber-200">
       <div className="flex flex-col gap-3.5">
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-200/70">
           <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/15 text-slate-950 shadow-inner">
-              <Clock className="h-6 w-6 animate-bounce text-slate-950" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-800">
+              <Clock className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h4 className="text-sm sm:text-base font-black tracking-tight text-slate-950 flex items-center gap-1.5">
-                  <span>{isTrial ? 'Peringatan H-1: Masa Trial Berakhir Besok!' : `Peringatan Lisensi: Tersisa ${daysLeft} Hari Lagi!`}</span>
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-600 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-700"></span>
-                  </span>
+                <h4 className="text-sm font-semibold text-amber-950">
+                  {isTrial ? 'Masa trial berakhir besok' : `Lisensi tersisa ${daysLeft} hari lagi`}
                 </h4>
-                <span className="rounded-full bg-black/20 px-2.5 py-0.5 text-[10px] font-black uppercase text-slate-950 border border-black/20">
-                  {isTrial ? 'H-1 TRIAL EXPIRED' : `${currentLicense.tier} EXPIRING`}
+                <span className="text-xs font-medium text-amber-800">
+                  · {isTrial ? 'H-1 trial' : currentLicense.tier}
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-amber-950 font-medium leading-relaxed">
-                Masa uji coba gratis toko Anda akan jatuh tempo pada <strong>{formattedExpiry}</strong>. Pilih paket lisensi terdaftar di bawah ini (harga terintegrasi dari Super Admin) agar operasional kasir tetap aktif:
+              <p className="mt-0.5 text-xs text-amber-900 leading-relaxed">
+                Jatuh tempo pada <strong className="font-semibold">{formattedExpiry}</strong>. Pilih paket lisensi di bawah ini agar operasional kasir tetap aktif.
               </p>
             </div>
           </div>
@@ -303,101 +277,83 @@ export const LicenseExpirationAlert: React.FC = () => {
           <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
             <button
               onClick={() => setCurrentTab('settings')}
-              className="flex items-center gap-1.5 rounded-xl bg-slate-950 px-3.5 py-2 text-xs font-bold text-amber-300 hover:bg-slate-900 shadow-xs transition-all active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer"
             >
-              <Key className="h-3.5 w-3.5 text-amber-400" />
+              <Key className="h-3.5 w-3.5" />
               <span>Aktivasi Serial</span>
             </button>
 
             <button
               onClick={() => setIsDismissed(true)}
-              className="rounded-xl p-2 text-slate-950/70 hover:bg-black/10 transition-colors cursor-pointer"
-              title="Tutup Peringatan Sesi Ini"
+              className="rounded-lg p-2 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer"
+              title="Tutup peringatan sesi ini"
+              aria-label="Tutup peringatan"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Universal Lifetime Quick Activation Banner */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-black/20 border border-black/10">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-950 text-amber-300 font-black">
-              <Sparkles className="h-4 w-4 text-amber-400" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <p className="text-xs font-black text-slate-950">
-                  Aktivasi Otomatis Lisensi Seumur Hidup (Lifetime)
-                </p>
-                <span className="text-[10px] bg-slate-950 text-amber-300 px-1.5 py-0.5 rounded-sm font-bold">
-                  Enterprise
-                </span>
-              </div>
-              <p className="text-[11px] text-amber-950">
-                Aktifkan lisensi Seumur Hidup untuk toko Anda tanpa batasan waktu.
-              </p>
-            </div>
+        {/* Universal Lifetime Quick Activation Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg bg-white border border-amber-200">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-slate-900">
+              Aktivasi Lisensi Seumur Hidup (Enterprise)
+            </p>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              Aktifkan lisensi permanen tanpa batasan waktu.
+            </p>
           </div>
           <button
             onClick={handleQuickActivateLifetime}
             disabled={isActivatingLifetime}
-            className="px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-900 text-amber-300 text-xs font-black shadow-md transition-all shrink-0 cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
           >
-            {isActivatingLifetime ? 'Mengaktifkan...' : 'Aktivasi Lifetime Sekarang'}
+            {isActivatingLifetime ? 'Mengaktifkan...' : 'Aktivasi Lifetime'}
           </button>
         </div>
 
-        {/* Integrated License Products Pricing Grid (Katalog Super Admin) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+        {/* Integrated License Products Pricing Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {licenseProducts.map((pkg) => (
             <div
               key={pkg.tier}
-              className={`relative rounded-xl p-3.5 transition-all text-slate-900 bg-white/95 backdrop-blur-xs shadow-sm border ${
-                pkg.highlight ? 'border-amber-500 ring-2 ring-amber-400 shadow-md' : 'border-amber-200/80 hover:bg-white'
+              className={`rounded-lg p-3.5 bg-white border ${
+                pkg.highlight ? 'border-indigo-300' : 'border-slate-200'
               }`}
             >
-              {pkg.highlight && (
-                <span className="absolute -top-2.5 right-3 bg-amber-500 text-slate-950 font-black text-[9px] uppercase px-2 py-0.5 rounded-full shadow-xs">
-                  {pkg.badge}
-                </span>
-              )}
-              {!pkg.highlight && (
-                <span className="absolute -top-2.5 right-3 bg-slate-800 text-white font-bold text-[9px] uppercase px-2 py-0.5 rounded-full shadow-xs">
-                  {pkg.badge}
-                </span>
-              )}
-
-              <div className="flex items-center justify-between mb-1">
-                <h5 className="text-xs font-black text-slate-900 uppercase tracking-wide">
+              <div className="flex items-center justify-between gap-2">
+                <h5 className="text-xs font-semibold text-slate-900">
                   Paket {pkg.name}
                 </h5>
-                <span className="text-[10px] text-slate-500 font-semibold">{pkg.period}</span>
+                <span className={`text-[11px] font-medium ${pkg.highlight ? 'text-indigo-700' : 'text-slate-500'}`}>
+                  {pkg.highlight ? `${pkg.badge} · ${pkg.period}` : pkg.period}
+                </span>
               </div>
 
-              <div className="my-1.5">
-                <span className="text-base sm:text-lg font-black text-indigo-700 tracking-tight">
+              <div className="my-2">
+                <span className="text-lg font-bold font-mono tabular-nums text-slate-900">
                   {formatCurrency(pkg.price)}
                 </span>
               </div>
 
-              <p className="text-[11px] text-slate-600 leading-snug mb-3">
-                {pkg.cashiers} • {pkg.products} • Laporan Lengkap
+              <p className="text-[11px] text-slate-500 leading-snug mb-3">
+                {pkg.cashiers} · {pkg.products}
               </p>
 
               <a
                 href={getOrderWaLink(pkg.name, pkg.price)}
                 target="_blank"
                 rel="noreferrer"
-                className={`w-full py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-xs ${
+                className={`w-full py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                   pkg.highlight
-                    ? 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-black'
+                    ? 'bg-indigo-700 hover:bg-indigo-800 text-white'
                     : 'bg-slate-900 hover:bg-slate-800 text-white'
                 }`}
               >
-                <Phone className="h-3 w-3" />
+                <Phone className="h-3.5 w-3.5" />
                 <span>Pesan {pkg.name}</span>
-                <ExternalLink className="h-2.5 w-2.5 opacity-70" />
+                <ExternalLink className="h-3 w-3 opacity-70" />
               </a>
             </div>
           ))}

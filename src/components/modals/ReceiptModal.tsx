@@ -84,13 +84,20 @@ export const ReceiptModal: React.FC = () => {
       .join('\n');
 
     let paymentDetails = '';
-    if (trx.paymentMethod === 'Tunai' && trx.cashGiven) {
+    if (trx.paymentMethod === 'Tunai' && trx.cashGiven !== undefined) {
       paymentDetails = `\nTunai Diterima: ${formatCurrency(trx.cashGiven)}\nKembalian: ${formatCurrency(
         trx.change || 0
       )}`;
-    } else if (trx.paymentMethod === 'QRIS') {
+    } else if (trx.paymentMethod === 'Transfer Bank') {
+      if (trx.bankName) paymentDetails += `\nBank Tujuan   : ${trx.bankName}`;
+      if (trx.bankRefNumber) paymentDetails += `\nRef Transfer  : ${trx.bankRefNumber}`;
+    } else if (trx.paymentMethod === 'Kartu Debit') {
+      if (trx.cardLastDigits) paymentDetails += `\nRef/Kartu EDC : ${trx.cardLastDigits}`;
+    } else if ((trx.paymentMethod as string) === 'QRIS') {
       paymentDetails = `\nStatus Bayar  : LUNAS (QRIS/ASPI)`;
     }
+
+    const taxPercent = Math.round((Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0) * 100);
 
     return `${storeProfile.branch ? storeProfile.branch.toUpperCase() : storeProfile.name.toUpperCase()}
 ${storeProfile.address}
@@ -105,9 +112,9 @@ ITEMS:
 ${itemsText}
 ${subDivider}
 Subtotal  : ${formatCurrency(trx.subtotal)}
-Pajak(${Math.round((storeProfile.taxRate || 0.1) * 100)}%): ${formatCurrency(trx.tax)}
+Pajak(${taxPercent}%): ${formatCurrency(trx.tax)}
 TOTAL     : ${formatCurrency(trx.total)}
-Metode    : ${trx.paymentMethod === 'QRIS' ? 'QRIS (E-Wallet)' : trx.paymentMethod}${paymentDetails}
+Metode    : ${(trx.paymentMethod as string) === 'QRIS' ? 'QRIS (E-Wallet)' : trx.paymentMethod}${paymentDetails}
 ${divider}
 Terima Kasih Atas Kunjungan Anda!
 DelPOS • powered by microdata2r system`;
@@ -181,8 +188,16 @@ DelPOS • powered by microdata2r system`;
         )
         .join('');
 
+      const escapeHtml = (val: string) =>
+        val
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
       let cashHtml = '';
-      if (trx.paymentMethod === 'Tunai' && trx.cashGiven) {
+      if (trx.paymentMethod === 'Tunai' && trx.cashGiven !== undefined) {
         cashHtml = `
           <div style="display: flex; justify-content: space-between; margin-top: 3px;">
             <span>Tunai</span>
@@ -193,6 +208,15 @@ DelPOS • powered by microdata2r system`;
             <span>${formatCurrency(trx.change || 0)}</span>
           </div>
         `;
+      } else if (trx.paymentMethod === 'Transfer Bank') {
+        if (trx.bankName) {
+          cashHtml += `<div style="display: flex; justify-content: space-between; margin-top: 3px;"><span>Bank Tujuan</span><span>${escapeHtml(trx.bankName)}</span></div>`;
+        }
+        if (trx.bankRefNumber) {
+          cashHtml += `<div style="display: flex; justify-content: space-between; margin-top: 3px;"><span>Ref Transfer</span><span>${escapeHtml(trx.bankRefNumber)}</span></div>`;
+        }
+      } else if (trx.paymentMethod === 'Kartu Debit' && trx.cardLastDigits) {
+        cashHtml += `<div style="display: flex; justify-content: space-between; margin-top: 3px;"><span>Ref/Kartu EDC</span><span>${escapeHtml(trx.cardLastDigits)}</span></div>`;
       }
 
       const printContent = `
@@ -255,7 +279,7 @@ DelPOS • powered by microdata2r system`;
             <span>${formatCurrency(trx.subtotal)}</span>
           </div>
           <div class="row">
-            <span>Pajak (${Math.round((storeProfile.taxRate || 0.1) * 100)}%)</span>
+            <span>Pajak (${Math.round((Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0) * 100)}%)</span>
             <span>${formatCurrency(trx.tax)}</span>
           </div>
           <div class="total-row">
@@ -327,49 +351,45 @@ DelPOS • powered by microdata2r system`;
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-        <div className="w-full max-w-md rounded-3xl border border-[#e2e1ec] bg-white p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs animate-in fade-in duration-150">
+        <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto">
           {/* Header Actions */}
-          <div className="flex items-center justify-between pb-2 border-b border-[#f3f2fa]">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2 text-emerald-700">
-              <CheckCircle2 className="h-5 w-5" />
-              <span className="text-xs font-bold">Transaksi Sukses Berhasil</span>
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <span className="text-sm font-semibold text-slate-900">Transaksi selesai</span>
             </div>
             <button
               onClick={() => setIsReceiptModalOpen(false)}
-              className="rounded-xl p-1 text-[#767680] hover:bg-[#f3f2fa] hover:text-[#1b1b23]"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+              aria-label="Tutup struk"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
 
-          {/* Bluetooth Status Banner & Quick Switch */}
-          <div className="flex items-center justify-between rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50/70 p-3 border border-blue-200/80">
-            <div className="flex items-center gap-2.5">
+          {/* Bluetooth Printer Status Row */}
+          <div className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2.5 border border-slate-200">
+            <div className="flex items-center gap-2.5 min-w-0">
               <div
-                className={`flex h-8 w-8 items-center justify-center rounded-xl ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                   btState.isConnected
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-blue-100 text-blue-700'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'bg-white text-slate-500 border border-slate-200'
                 }`}
               >
                 <Bluetooth className="h-4 w-4" />
               </div>
-              <div>
-                <p className="text-xs font-extrabold text-[#1b1b23] flex items-center gap-1.5">
-                  <span>
-                    {btState.isConnected
-                      ? `Printer: ${btState.deviceName}`
-                      : 'Bluetooth Thermal'}
-                  </span>
-                  {btState.isConnected && (
-                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  )}
-                </p>
-                <p className="text-[10px] text-[#767680]">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-slate-900 truncate">
                   {btState.isConnected
-                    ? `Kertas ${paperWidth} • Siap Cetak ESC/POS`
-                    : 'Printer nirkabel belum terhubung'}
+                    ? `Printer: ${btState.deviceName}`
+                    : 'Printer Bluetooth'}
+                </p>
+                <p className="text-[11px] text-slate-500 truncate">
+                  {btState.isConnected
+                    ? `${paperWidth} · Terhubung`
+                    : 'Belum terhubung'}
                 </p>
               </div>
             </div>
@@ -377,18 +397,18 @@ DelPOS • powered by microdata2r system`;
             <button
               type="button"
               onClick={() => setIsBtModalOpen(true)}
-              className="flex items-center gap-1 rounded-xl bg-white border border-blue-200 px-2.5 py-1.5 text-[11px] font-bold text-blue-700 hover:bg-blue-50 transition-all shadow-2xs"
+              className="flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Settings2 className="h-3.5 w-3.5" />
+              <Settings2 className="h-3.5 w-3.5 text-slate-500" />
               <span>{btState.isConnected ? 'Kelola' : 'Hubungkan'}</span>
             </button>
           </div>
 
           {/* Paper Size Selector */}
-          <div className="flex items-center justify-between rounded-xl bg-[#f3f2fa] p-1 border border-[#e2e1ec] text-xs font-semibold">
-            <span className="px-2 text-[#767680] flex items-center gap-1">
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-100 p-1 text-xs">
+            <span className="px-2 text-slate-500 font-medium flex items-center gap-1.5 whitespace-nowrap">
               <Sliders className="h-3.5 w-3.5" />
-              Format Kertas:
+              <span>Kertas</span>
             </span>
             <div className="flex items-center gap-1">
               <button
@@ -396,26 +416,26 @@ DelPOS • powered by microdata2r system`;
                   setPaperWidth('58mm');
                   bluetoothPrinter.setPaperWidth('58mm');
                 }}
-                className={`rounded-lg px-2.5 py-1 transition-all ${
+                className={`rounded-md px-2.5 py-1 font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   paperWidth === '58mm'
-                    ? 'bg-white text-[#4648d4] shadow-xs font-bold'
-                    : 'text-[#767680] hover:text-[#1b1b23]'
+                    ? 'bg-white text-slate-900 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Thermal 58mm
+                58mm
               </button>
               <button
                 onClick={() => {
                   setPaperWidth('80mm');
                   bluetoothPrinter.setPaperWidth('80mm');
                 }}
-                className={`rounded-lg px-2.5 py-1 transition-all ${
+                className={`rounded-md px-2.5 py-1 font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   paperWidth === '80mm'
-                    ? 'bg-white text-[#4648d4] shadow-xs font-bold'
-                    : 'text-[#767680] hover:text-[#1b1b23]'
+                    ? 'bg-white text-slate-900 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Thermal 80mm
+                80mm
               </button>
             </div>
           </div>
@@ -423,120 +443,139 @@ DelPOS • powered by microdata2r system`;
           {/* Printable Thermal Receipt Card Preview */}
           <div
             id="printable-receipt"
-            className={`mx-auto rounded-2xl border-2 border-dashed border-[#d2d1dc] bg-[#fcf8ff] p-5 font-mono text-xs text-[#1b1b23] shadow-inner space-y-3 transition-all ${
+            className={`mx-auto rounded-lg border border-dashed border-slate-300 bg-slate-50/70 p-4 font-mono text-xs text-slate-900 space-y-2.5 transition-all ${
               paperWidth === '58mm' ? 'max-w-[290px]' : 'max-w-[340px]'
             }`}
           >
             {/* Store Branding */}
-            <div className="text-center space-y-1">
+            <div className="text-center space-y-0.5">
               <h3 className="font-bold text-sm tracking-tight uppercase">
                 {storeProfile.branch || storeProfile.name}
               </h3>
-              <p className="text-[11px] text-[#46464f] leading-tight">{storeProfile.address}</p>
-              <p className="text-[10px] text-[#767680]">Telp: {storeProfile.phone}</p>
+              <p className="text-[11px] text-slate-600 leading-tight">{storeProfile.address}</p>
+              <p className="text-[10px] text-slate-500">Telp: {storeProfile.phone}</p>
             </div>
 
-            <div className="border-t border-dashed border-[#767680]/40 my-2"></div>
+            <div className="border-t border-dashed border-slate-300 my-2"></div>
 
             {/* Transaction Metadata */}
-            <div className="space-y-1 text-[11px]">
-              <div className="flex justify-between">
-                <span className="text-[#767680]">No. Order:</span>
-                <span className="font-bold flex items-center gap-1">
-                  {trx.orderNumber}
-                </span>
+            <div className="space-y-1 text-[11px] tabular-nums">
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">No. Order</span>
+                <span className="font-semibold text-slate-900">{trx.orderNumber}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-[#767680]">Waktu:</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Waktu</span>
                 <span>{trx.date}, {trx.time}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-[#767680]">Kasir:</span>
-                <span className="font-semibold">{trx.cashierName}</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Kasir</span>
+                <span className="font-medium">{trx.cashierName}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-[#767680]">Pelanggan:</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Pelanggan</span>
                 <span>{trx.customer ? trx.customer.name : 'Pelanggan Umum'}</span>
               </div>
             </div>
 
-            <div className="border-t border-dashed border-[#767680]/40 my-2"></div>
+            <div className="border-t border-dashed border-slate-300 my-2"></div>
 
             {/* Itemized Table */}
-            <div className="space-y-2 text-[11px]">
+            <div className="space-y-1.5 text-[11px] tabular-nums">
               {trx.items.map((item, idx) => (
                 <div key={idx} className="space-y-0.5">
-                  <div className="flex justify-between font-semibold">
+                  <div className="flex justify-between gap-2 font-medium">
                     <span className="truncate max-w-[170px]">{item.productName}</span>
-                    <span>{formatCurrency(item.price * item.quantity)}</span>
+                    <span className="shrink-0">{formatCurrency(item.price * item.quantity)}</span>
                   </div>
-                  <div className="text-[10px] text-[#767680]">
+                  <div className="text-[10px] text-slate-500">
                     {item.quantity} x {formatCurrency(item.price)}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="border-t border-dashed border-[#767680]/40 my-2"></div>
+            <div className="border-t border-dashed border-slate-300 my-2"></div>
 
             {/* Totals Calculation */}
-            <div className="space-y-1 text-[11px]">
-              <div className="flex justify-between text-[#46464f]">
+            <div className="space-y-1 text-[11px] tabular-nums">
+              <div className="flex justify-between text-slate-600">
                 <span>Subtotal</span>
                 <span>{formatCurrency(trx.subtotal)}</span>
               </div>
-              <div className="flex justify-between text-[#46464f]">
-                <span>Pajak Resto ({Math.round((storeProfile.taxRate || 0.1) * 100)}%)</span>
+              <div className="flex justify-between text-slate-600">
+                <span>Pajak Resto ({Math.round((Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0) * 100)}%)</span>
                 <span>{formatCurrency(trx.tax)}</span>
               </div>
-              <div className="flex justify-between font-bold text-sm text-[#1b1b23] pt-1">
+              <div className="flex justify-between font-bold text-sm text-slate-900 pt-1">
                 <span>TOTAL</span>
                 <span>{formatCurrency(trx.total)}</span>
               </div>
-              <div className="flex justify-between text-[#46464f] pt-1">
+              <div className="flex justify-between text-slate-600 pt-1">
                 <span>Metode Bayar</span>
-                <span className="font-bold uppercase">{trx.paymentMethod}</span>
+                <span className="font-semibold text-slate-900 uppercase">{trx.paymentMethod}</span>
               </div>
-              {trx.paymentMethod === 'Tunai' && trx.cashGiven && (
+              {trx.paymentMethod === 'Tunai' && trx.cashGiven !== undefined && (
                 <>
-                  <div className="flex justify-between text-[#46464f]">
+                  <div className="flex justify-between text-slate-600">
                     <span>Uang Tunai</span>
                     <span>{formatCurrency(trx.cashGiven)}</span>
                   </div>
-                  <div className="flex justify-between font-bold text-emerald-800">
+                  <div className="flex justify-between font-semibold text-emerald-700">
                     <span>Kembalian</span>
                     <span>{formatCurrency(trx.change || 0)}</span>
                   </div>
                 </>
               )}
+              {trx.paymentMethod === 'Transfer Bank' && (trx.bankName || trx.bankRefNumber) && (
+                <>
+                  {trx.bankName && (
+                    <div className="flex justify-between text-slate-600">
+                      <span>Bank Tujuan</span>
+                      <span className="font-semibold">{trx.bankName}</span>
+                    </div>
+                  )}
+                  {trx.bankRefNumber && (
+                    <div className="flex justify-between text-slate-600">
+                      <span>Ref Transfer</span>
+                      <span className="font-mono text-[10px]">{trx.bankRefNumber}</span>
+                    </div>
+                  )}
+                </>
+              )}
+              {trx.paymentMethod === 'Kartu Debit' && trx.cardLastDigits && (
+                <div className="flex justify-between text-slate-600">
+                  <span>Ref / Kartu EDC</span>
+                  <span className="font-mono text-[10px]">{trx.cardLastDigits}</span>
+                </div>
+              )}
             </div>
 
-            <div className="border-t border-dashed border-[#767680]/40 my-2"></div>
+            <div className="border-t border-dashed border-slate-300 my-2"></div>
 
             {/* Receipt Footer */}
-            <div className="text-center text-[10px] text-[#767680] space-y-1">
-              <p className="font-bold uppercase">Terima Kasih Atas Kunjungan Anda!</p>
+            <div className="text-center text-[10px] text-slate-500 space-y-0.5">
+              <p className="font-semibold text-slate-700">Terima kasih atas kunjungan Anda</p>
               <p>Struk ini sah sebagai bukti pembayaran resmi.</p>
-              <p className="font-mono text-[9px] pt-1">DelPOS • powered by microdata2r system</p>
+              <p className="text-[9px] pt-1 text-slate-400">DelPos · microdata2r system</p>
             </div>
           </div>
 
           {/* Primary Action Buttons: Bluetooth Thermal & Regular Print */}
           <div className="space-y-2 pt-1">
-            {/* Primary Bluetooth Print Button */}
             <button
               id="btn-print-bluetooth"
               onClick={handlePrintBluetooth}
               disabled={btState.isPrinting}
-              className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 px-4 text-xs font-extrabold text-white hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md active:scale-98 disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 rounded-lg bg-indigo-700 py-2.5 px-4 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors disabled:opacity-50 cursor-pointer"
             >
-              <Bluetooth className="h-4 w-4" />
-              <span>
+              <Bluetooth className="h-4 w-4 shrink-0" />
+              <span className="truncate">
                 {btState.isPrinting
-                  ? 'Sedang Mengirim ke Printer Bluetooth...'
+                  ? 'Mengirim ke printer...'
                   : btState.isConnected
-                  ? `Cetak via Bluetooth (${btState.deviceName || 'Thermal'})`
-                  : 'Cetak via Bluetooth (Hubungkan Perangkat)'}
+                  ? `Cetak Bluetooth (${btState.deviceName || 'Thermal'})`
+                  : 'Cetak via Bluetooth'}
               </span>
             </button>
 
@@ -544,42 +583,42 @@ DelPOS • powered by microdata2r system`;
               <button
                 id="btn-print-thermal-receipt"
                 onClick={handlePrintBrowser}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#e2e1ec] bg-[#fcf8ff] py-2.5 text-xs font-bold text-[#46464f] hover:bg-[#f3f2fa] transition-all"
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white py-2 px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap cursor-pointer"
                 title="Cetak via dialog printer sistem / PDF"
               >
-                <Printer className="h-3.5 w-3.5 text-[#4648d4]" />
-                <span>Cetak Sistem / PDF</span>
+                <Printer className="h-3.5 w-3.5 text-slate-500" />
+                <span>Cetak / PDF</span>
               </button>
 
               <button
                 onClick={handlePrintRawBT}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50/70 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition-all"
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white py-2 px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap cursor-pointer"
                 title="Cetak lewat aplikasi RawBT Android"
               >
-                <Smartphone className="h-3.5 w-3.5 text-amber-700" />
-                <span>Cetak RawBT App</span>
+                <Smartphone className="h-3.5 w-3.5 text-slate-500" />
+                <span>RawBT App</span>
               </button>
             </div>
           </div>
 
           {/* Multi-channel Share & Actions */}
-          <div className="grid grid-cols-4 gap-1.5 pt-1 border-t border-[#f3f2fa]">
+          <div className="grid grid-cols-4 gap-1.5 pt-3 border-t border-slate-100">
             <button
               onClick={handleCopyText}
-              className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#e2e1ec] bg-[#fcf8ff] p-2 text-xs font-semibold text-[#46464f] hover:bg-[#f3f2fa] transition-all"
+              className="flex flex-col items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
               title="Salin teks struk"
             >
               {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
-              <span className="text-[10px]">{copied ? 'Tersalin' : 'Salin Teks'}</span>
+              <span className="text-[11px] font-medium whitespace-nowrap">{copied ? 'Tersalin' : 'Salin'}</span>
             </button>
 
             <button
               onClick={handleShareWhatsApp}
-              className="flex flex-col items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-all"
+              className="flex flex-col items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-colors cursor-pointer"
               title="Kirim ke WhatsApp"
             >
-              <Send className="h-4 w-4 text-emerald-600" />
-              <span className="text-[10px]">WhatsApp</span>
+              <Send className="h-4 w-4" />
+              <span className="text-[11px] font-medium whitespace-nowrap">WhatsApp</span>
             </button>
 
             <button
@@ -587,30 +626,30 @@ DelPOS • powered by microdata2r system`;
                 setIsReceiptModalOpen(false);
                 setCurrentTab('gmail');
               }}
-              className="flex flex-col items-center justify-center gap-1 rounded-xl border border-red-200 bg-red-50 p-2 text-xs font-semibold text-red-700 hover:bg-red-100 transition-all"
+              className="flex flex-col items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
               title="Kirim Struk via Gmail"
             >
-              <Mail className="h-4 w-4 text-red-600" />
-              <span className="text-[10px]">Gmail</span>
+              <Mail className="h-4 w-4" />
+              <span className="text-[11px] font-medium whitespace-nowrap">Gmail</span>
             </button>
 
             <button
               onClick={handleDownloadTxt}
-              className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#e2e1ec] bg-[#fcf8ff] p-2 text-xs font-semibold text-[#46464f] hover:bg-[#f3f2fa] transition-all"
+              className="flex flex-col items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
               title="Download file .txt"
             >
               <Download className="h-4 w-4" />
-              <span className="text-[10px]">Unduh File</span>
+              <span className="text-[11px] font-medium whitespace-nowrap">Unduh</span>
             </button>
           </div>
 
           {/* Finish & New Order */}
-          <div className="pt-2">
+          <div className="pt-1">
             <button
               onClick={() => {
                 setIsReceiptModalOpen(false);
               }}
-              className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#e2e1ec] bg-white py-2.5 text-xs font-bold text-[#1b1b23] hover:bg-[#f3f2fa] transition-all"
+              className="w-full flex items-center justify-center gap-2 rounded-lg bg-slate-900 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 transition-colors cursor-pointer"
             >
               <span>Tutup & Transaksi Baru</span>
             </button>

@@ -101,7 +101,7 @@ DAFTAR PESANAN:
 ${itemsText}
 ${subDivider}
 Subtotal   : ${formatRupiah(order.subtotal)}
-Pajak (${Math.round((storeProfile.taxRate || 0.1) * 100)}%): ${formatRupiah(order.tax)}
+Pajak (${Math.round((Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0) * 100)}%): ${formatRupiah(order.tax)}
 ${divider}
 TOTAL TAGIHAN: ${formatRupiah(order.total)}
 ${divider}
@@ -310,7 +310,7 @@ DelPOS • powered by microdata2r system`;
 
             <!-- Totals -->
             <div class="row"><span>Subtotal:</span> <span>Rp ${order.subtotal.toLocaleString('id-ID')}</span></div>
-            <div class="row"><span>Pajak (${Math.round((storeProfile.taxRate || 0.1) * 100)}%):</span> <span>Rp ${order.tax.toLocaleString('id-ID')}</span></div>
+            <div class="row"><span>Pajak (${Math.round((Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0) * 100)}%):</span> <span>Rp ${order.tax.toLocaleString('id-ID')}</span></div>
             
             <div class="divider-double"></div>
             
@@ -411,37 +411,37 @@ DelPOS • powered by microdata2r system`;
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-        <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-[#e2e1ec] overflow-hidden my-auto flex flex-col md:flex-row max-h-[92vh]">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150">
+        <div className="relative w-full max-w-4xl bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden my-auto flex flex-col md:flex-row max-h-[92vh]">
           
           {/* LEFT COLUMN: Thermal Paper Preview (Ritel Print Thermal Look) */}
-          <div className="flex-1 bg-[#1e1e24] p-4 sm:p-6 overflow-y-auto flex flex-col items-center justify-center">
+          <div className="flex-1 bg-slate-900 p-4 sm:p-6 overflow-y-auto flex flex-col items-center justify-center">
             
-            {/* Paper Width Selector Pill */}
+            {/* Paper Width Selector */}
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-[11px] font-bold text-gray-300">Format Kertas:</span>
-              <div className="flex bg-black/40 p-0.5 rounded-xl border border-white/10">
+              <span className="text-[11px] font-medium text-slate-300">Kertas</span>
+              <div className="flex bg-slate-800 p-0.5 rounded-lg border border-slate-700">
                 <button
                   type="button"
                   onClick={() => setPaperWidth('58mm')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     paperWidth === '58mm'
-                      ? 'bg-[#4648d4] text-white shadow-xs'
-                      : 'text-gray-400 hover:text-white'
+                      ? 'bg-white text-slate-900'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  58mm (Kasir Standar)
+                  58mm
                 </button>
                 <button
                   type="button"
                   onClick={() => setPaperWidth('80mm')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     paperWidth === '80mm'
-                      ? 'bg-[#4648d4] text-white shadow-xs'
-                      : 'text-gray-400 hover:text-white'
+                      ? 'bg-white text-slate-900'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  80mm (Lebar)
+                  80mm
                 </button>
               </div>
             </div>
@@ -570,7 +570,7 @@ DelPOS • powered by microdata2r system`;
                     <span>{formatRupiah(order.subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-gray-800">
-                    <span>Pajak ({Math.round((storeProfile.taxRate || 0.1) * 100)}%)</span>
+                    <span>Pajak ({Math.round((Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0) * 100)}%)</span>
                     <span>{formatRupiah(order.tax)}</span>
                   </div>
 
@@ -642,59 +642,58 @@ DelPOS • powered by microdata2r system`;
           </div>
 
           {/* RIGHT COLUMN: Controls, Printer Connection, & Sharing */}
-          <div className="w-full md:w-88 p-5 sm:p-6 bg-white flex flex-col justify-between overflow-y-auto space-y-4">
+          <div className="w-full md:w-88 p-5 bg-white flex flex-col justify-between overflow-y-auto space-y-4">
             
             {/* Top Modal Header */}
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-[#f3f2fa]">
-                <div className="flex items-center gap-2">
-                  <div className="h-9 w-9 rounded-xl bg-[#ebeaff] text-[#4648d4] flex items-center justify-center">
-                    <Printer className="h-5 w-5" />
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-8 w-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                    <Printer className="h-4 w-4" />
                   </div>
                   <div>
-                    <h2 className="text-base font-extrabold text-[#1b1b23]">Struk Antrian Ritel</h2>
-                    <p className="text-xs text-[#767680] font-medium">Format Thermal ESC/POS</p>
+                    <h2 className="text-sm font-semibold text-slate-900">Struk Antrian</h2>
+                    <p className="text-xs text-slate-500">Format thermal ESC/POS</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-2 rounded-xl text-[#767680] hover:bg-[#f3f2fa] cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+                  aria-label="Tutup struk antrian"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
 
               {/* Bluetooth Printer Status Card */}
-              <div className="mt-4 p-3.5 rounded-2xl border border-[#e2e1ec] bg-[#fcf8ff] space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
+              <div className="mt-4 p-3.5 rounded-lg border border-slate-200 bg-slate-50 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
                     <Bluetooth
-                      className={`h-4 w-4 ${
+                      className={`h-4 w-4 shrink-0 ${
                         btState.isConnected ? 'text-emerald-600' : 'text-slate-400'
                       }`}
                     />
-                    <span className="text-xs font-black text-[#1b1b23]">
-                      Printer Bluetooth Thermal
+                    <span className="text-xs font-semibold text-slate-900 truncate">
+                      Bluetooth Thermal
                     </span>
                   </div>
                   <span
-                    className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
-                      btState.isConnected
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-slate-100 text-slate-600'
+                    className={`text-xs font-medium whitespace-nowrap shrink-0 ${
+                      btState.isConnected ? 'text-emerald-700' : 'text-slate-500'
                     }`}
                   >
-                    {btState.isConnected ? 'Terhubung' : 'Belum Konek'}
+                    {btState.isConnected ? 'Terhubung' : 'Belum konek'}
                   </span>
                 </div>
 
                 {btState.isConnected ? (
-                  <p className="text-xs font-bold text-emerald-700 truncate">
-                    ✓ {btState.deviceName || 'Thermal POS Printer'} ({paperWidth})
+                  <p className="text-xs font-medium text-emerald-700 truncate">
+                    {btState.deviceName || 'Thermal POS Printer'} · {paperWidth}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-[#767680] font-medium">
+                  <p className="text-[11px] text-slate-500 leading-relaxed">
                     Hubungkan printer thermal mini (Panda, Goojprt, RPP02, MPT-II) via Bluetooth Web.
                   </p>
                 )}
@@ -702,57 +701,53 @@ DelPOS • powered by microdata2r system`;
                 <button
                   type="button"
                   onClick={() => setIsBtModalOpen(true)}
-                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-white border border-[#cac4d0] hover:bg-[#ebeaff] hover:border-[#4648d4] text-xs font-black text-[#4648d4] transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-700 transition-colors cursor-pointer"
                 >
-                  <Sliders className="h-3.5 w-3.5" />
-                  <span>{btState.isConnected ? 'Ganti Printer / Pengaturan' : 'Hubungkan Printer Bluetooth'}</span>
+                  <Sliders className="h-3.5 w-3.5 text-slate-500" />
+                  <span>{btState.isConnected ? 'Kelola Printer' : 'Hubungkan Printer'}</span>
                 </button>
               </div>
             </div>
 
             {/* Main Action Buttons */}
-            <div className="space-y-2.5">
-              {/* 1. Direct Bluetooth ESC/POS Print */}
+            <div className="space-y-2">
               <button
                 type="button"
                 onClick={handlePrintBluetooth}
                 disabled={btState.isPrinting}
-                className="w-full flex items-center justify-center gap-2 bg-[#4648d4] hover:bg-[#383ab2] active:scale-98 text-white py-3 px-4 rounded-2xl text-xs font-black shadow-md transition-all cursor-pointer disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 bg-indigo-700 hover:bg-indigo-800 text-white py-2.5 px-4 rounded-lg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Printer className="h-4 w-4" />
                 <span>
                   {btState.isConnected
-                    ? `Cetak ke Bluetooth (${paperWidth})`
-                    : 'Cetak via Bluetooth Thermal'}
+                    ? `Cetak Bluetooth (${paperWidth})`
+                    : 'Cetak via Bluetooth'}
                 </span>
               </button>
 
-              {/* 2. System / Browser Thermal Print */}
               <button
                 type="button"
                 onClick={handlePrintBrowser}
-                className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white py-2.5 px-4 rounded-2xl text-xs font-black shadow-sm transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white py-2.5 px-4 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Printer className="h-4 w-4" />
-                <span>Cetak Driver POS / Browser (58/80mm)</span>
+                <span>Cetak Driver / Browser ({paperWidth})</span>
               </button>
 
-              {/* 3. Android RawBT App Fallback */}
               <button
                 type="button"
                 onClick={handlePrintRawBT}
-                className="w-full flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 active:scale-98 text-white py-2.5 px-4 rounded-2xl text-xs font-black transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 py-2 px-4 rounded-lg text-xs font-medium transition-colors cursor-pointer"
               >
-                <Smartphone className="h-4 w-4" />
-                <span>Cetak via RawBT Android App</span>
+                <Smartphone className="h-4 w-4 text-slate-500" />
+                <span>RawBT Android App</span>
               </button>
 
-              {/* Secondary Actions: WhatsApp, Salin, Unduh */}
-              <div className="grid grid-cols-2 gap-2 pt-2">
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={handleSendWhatsApp}
-                  className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold border border-emerald-200 transition-all cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-medium border border-slate-200 hover:border-emerald-200 transition-colors cursor-pointer"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>Kirim WA</span>
@@ -761,9 +756,9 @@ DelPOS • powered by microdata2r system`;
                 <button
                   type="button"
                   onClick={handleCopyText}
-                  className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#f3f2fa] hover:bg-[#ebeaff] text-[#4648d4] text-xs font-extrabold border border-[#cac4d0] transition-all cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium border border-slate-200 transition-colors cursor-pointer"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5 text-slate-500" />}
                   <span>{copied ? 'Tersalin' : 'Salin Teks'}</span>
                 </button>
               </div>
@@ -771,7 +766,7 @@ DelPOS • powered by microdata2r system`;
               <button
                 type="button"
                 onClick={handleDownloadTxt}
-                className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gray-50 hover:bg-gray-100 text-gray-700 text-xs font-bold border border-gray-200 transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-white hover:bg-slate-50 text-slate-600 text-xs font-medium border border-slate-200 transition-colors cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Unduh File Struk (.txt)</span>

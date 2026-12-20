@@ -230,7 +230,15 @@ interface AppContextType {
   setCompletedTransaction: (trx: Transaction | null) => void;
   isReceiptModalOpen: boolean;
   setIsReceiptModalOpen: (open: boolean) => void;
-  processPayment: (method: PaymentMethod, cashGiven?: number) => Transaction;
+  processPayment: (
+    method: PaymentMethod,
+    cashGiven?: number,
+    paymentDetails?: {
+      bankName?: string;
+      bankRefNumber?: string;
+      cardLastDigits?: string;
+    }
+  ) => Transaction;
 
   // Backup & Restore
   exportBackupJson: () => BackupData;
@@ -491,6 +499,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [customerOrders, setCustomerOrders] = useState<CustomerOrder[]>(() => {
     return SecureVault.getTenantItem<CustomerOrder[]>(currentTenantId, 'customer_orders', initialCustomerOrders);
   });
+  const [pendingQueueOrderId, setPendingQueueOrderId] = useState<string | null>(null);
   const [isCatalogQRModalOpen, setIsCatalogQRModalOpen] = useState<boolean>(false);
   const [isPwaInstallModalOpen, setIsPwaInstallModalOpen] = useState<boolean>(false);
   const [isEditProfilePhotoModalOpen, setIsEditProfilePhotoModalOpen] = useState<boolean>(false);
@@ -2301,6 +2310,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const clearCart = () => {
     setCart([]);
+    setPendingQueueOrderId(null);
   };
 
   const addExpense = (expData: Omit<ExpenseRecord, 'id' | 'timestamp'>) => {
@@ -2390,12 +2400,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
-  const processPayment = (method: PaymentMethod, cashGiven?: number): Transaction => {
+  const processPayment = (
+    method: PaymentMethod,
+    cashGiven?: number,
+    paymentDetails?: {
+      bankName?: string;
+      bankRefNumber?: string;
+      cardLastDigits?: string;
+    }
+  ): Transaction => {
+    const taxRate = Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0;
     const subtotal = cart.reduce(
       (acc, item) => acc + item.product.sellingPrice * item.quantity,
       0
     );
-    const tax = Math.round(subtotal * storeProfile.taxRate);
+    const tax = Math.round(subtotal * taxRate);
     const discount = 0;
     const total = subtotal + tax - discount;
 
@@ -2408,16 +2427,41 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const timeFormatted = `${String(now.getHours()).padStart(2, '0')}:${String(
       now.getMinutes()
     ).padStart(2, '0')} WIB`;
-    const orderNum = `#ORD-${now.getFullYear()}${String(now.getMonth() + 1).padStart(
+
+    const dateStamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(
       2,
       '0'
-    )}${String(now.getDate()).padStart(2, '0')}-${String(transactions.length + 1).padStart(
-      3,
-      '0'
-    )}`;
+    )}${String(now.getDate()).padStart(2, '0')}`;
+
+    // Generate collision-resistant ID and order number (safe after deletions)
+    const maxTrxNum = transactions.reduce((max, t) => {
+      const match = t.id?.match(/^TRX-(\d+)$/);
+      const num = match ? parseInt(match[1], 10) : 0;
+      return num > max ? num : max;
+    }, 1000);
+    const nextTrxSeq = maxTrxNum + 1;
+
+    const todayOrderPrefix = `#ORD-${dateStamp}-`;
+    const maxDailyOrderSeq = transactions.reduce((max, t) => {
+      if (t.orderNumber?.startsWith(todayOrderPrefix)) {
+        const suffix = parseInt(t.orderNumber.slice(todayOrderPrefix.length), 10);
+        if (!isNaN(suffix) && suffix > max) return suffix;
+      }
+      return max;
+    }, 0);
+    const orderNum = `${todayOrderPrefix}${String(maxDailyOrderSeq + 1).padStart(3, '0')}`;
+
+    const linkedOrder = pendingQueueOrderId
+      ? customerOrders.find((o) => o.id === pendingQueueOrderId)
+      : undefined;
+
+    const normalizedCashGiven =
+      method === 'Tunai'
+        ? (cashGiven !== undefined && Number.isFinite(cashGiven) ? Math.max(0, cashGiven) : total)
+        : undefined;
 
     const newTransaction: Transaction = {
-      id: `TRX-${String(1000 + transactions.length + 1)}`,
+      id: `TRX-${String(nextTrxSeq)}`,
       orderNumber: orderNum,
       date: dateFormatted,
       time: timeFormatted,
@@ -2436,11 +2480,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       discount,
       total,
       paymentMethod: method,
-      cashGiven: method === 'Tunai' ? cashGiven || total : undefined,
-      change: method === 'Tunai' && cashGiven ? Math.max(0, cashGiven - total) : 0,
+      cashGiven: normalizedCashGiven,
+      change: method === 'Tunai' && normalizedCashGiven !== undefined
+        ? Math.max(0, normalizedCashGiven - total)
+        : 0,
+      bankName: method === 'Transfer Bank' ? paymentDetails?.bankName : undefined,
+      bankRefNumber: method === 'Transfer Bank' ? paymentDetails?.bankRefNumber : undefined,
+      cardLastDigits: method === 'Kartu Debit' ? paymentDetails?.cardLastDigits : undefined,
       status: 'Selesai',
       type: 'Penjualan',
+      queueNumber: linkedOrder?.queueNumber,
+      tableOrRoom: linkedOrder?.tableOrRoom,
     };
+
+    // Guard against empty cart submission
+    if (cart.length === 0) {
+      showToast('Keranjang belanja masih kosong!', 'warning');
+      setIsPaymentModalOpen(false);
+      return newTransaction;
+    }
 
     // Deduct stock and increment sold count
     setProducts((prev) =>
@@ -2490,6 +2548,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return c;
         })
       );
+    }
+
+    // Mark linked queue order as paid & completed
+    if (pendingQueueOrderId) {
+      setCustomerOrders((prev) =>
+        prev.map((o) =>
+          o.id === pendingQueueOrderId
+            ? { ...o, status: 'SELESAI', isPaid: true }
+            : o
+        )
+      );
+      setSelectedCustomer(null);
     }
 
     // Save transaction
@@ -2644,9 +2714,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setSelectedCustomer(tempCust);
     }
 
+    setPendingQueueOrderId(order.id);
     setCurrentTab('pos');
+    setPendingPaymentMethod(
+      order.paymentMethod === 'Transfer Bank'
+        ? 'Transfer Bank'
+        : order.paymentMethod === 'Kartu Debit'
+        ? 'Kartu Debit'
+        : 'Tunai'
+    );
     setIsPaymentModalOpen(true);
-    setPendingPaymentMethod(order.paymentMethod === 'Transfer Bank' ? 'Transfer Bank' : 'Tunai');
     showToast(`Pesanan #${order.queueNumber} (${order.customerName}) dimuat ke Kasir POS`, 'success');
   };
 

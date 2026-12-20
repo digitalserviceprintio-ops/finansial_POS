@@ -7,6 +7,7 @@ export const NotificationPopupManager: React.FC = () => {
   const {
     completedTransaction,
     setCompletedTransaction,
+    isReceiptModalOpen,
     setIsReceiptModalOpen,
     customerOrders,
     products,
@@ -31,33 +32,35 @@ export const NotificationPopupManager: React.FC = () => {
 
       // Trigger Browser Web Notification
       sendBrowserNotification('Transaksi Kasir Berhasil!', {
-        body: `No: ${completedTransaction.invoiceNumber} • Total: ${formatCurrency(completedTransaction.total)} • ${completedTransaction.paymentMethod}`,
+        body: `No: ${completedTransaction.orderNumber} • Total: ${formatCurrency(completedTransaction.total)} • ${completedTransaction.paymentMethod}`,
       });
 
-      // Show interactive modal popup
-      setActivePopup({
-        id: completedTransaction.id,
-        type: 'success',
-        title: 'Transaksi Kasir Berhasil Disimpan!',
-        message: `Faktur #${completedTransaction.invoiceNumber} senilai ${formatCurrency(completedTransaction.total)} telah tercatat ke dalam laporan pembukuan.`,
-        subMessage: `Kasir: ${completedTransaction.cashierName} • Metode: ${completedTransaction.paymentMethod} • Item: ${completedTransaction.items.length} jenis barang.`,
-        actionLabel: 'Cetak Struk Transaksi',
-        onAction: () => {
-          setIsReceiptModalOpen(true);
-        },
-        secondaryActionLabel: 'Transaksi Baru',
-        onSecondaryAction: () => {
-          setCompletedTransaction(null);
-        },
-      });
+      // Avoid covering the receipt modal when it is already open
+      if (!isReceiptModalOpen) {
+        setActivePopup({
+          id: completedTransaction.id,
+          type: 'success',
+          title: 'Transaksi Kasir Berhasil Disimpan!',
+          message: `Faktur ${completedTransaction.orderNumber} senilai ${formatCurrency(completedTransaction.total)} telah tercatat ke dalam laporan pembukuan.`,
+          subMessage: `Kasir: ${completedTransaction.cashierName} • Metode: ${completedTransaction.paymentMethod} • Item: ${completedTransaction.items.length} jenis barang.`,
+          actionLabel: 'Cetak Struk Transaksi',
+          onAction: () => {
+            setIsReceiptModalOpen(true);
+          },
+          secondaryActionLabel: 'Transaksi Baru',
+          onSecondaryAction: () => {
+            setCompletedTransaction(null);
+          },
+        });
+      }
     }
-  }, [completedTransaction, formatCurrency, setIsReceiptModalOpen, setCompletedTransaction]);
+  }, [completedTransaction, isReceiptModalOpen, formatCurrency, setIsReceiptModalOpen, setCompletedTransaction]);
 
   // 2. Listen for new incoming customer orders (from Catalog QR)
   useEffect(() => {
-    const pendingOrders = customerOrders.filter((o) => o.status === 'Menunggu');
+    const pendingOrders = customerOrders.filter((o) => o.status === 'MENUNGGU');
     if (pendingOrders.length > 0) {
-      const latestOrder = pendingOrders[pendingOrders.length - 1];
+      const latestOrder = pendingOrders[0];
       if (latestOrder && latestOrder.id !== lastProcessedOrderId.current) {
         lastProcessedOrderId.current = latestOrder.id;
 
@@ -66,7 +69,7 @@ export const NotificationPopupManager: React.FC = () => {
 
         // Browser Web Notification
         sendBrowserNotification('Pesanan Pelanggan Baru Masuk!', {
-          body: `Antrian #${latestOrder.queueNumber} oleh ${latestOrder.customerName} (${latestOrder.orderType})`,
+          body: `Antrian #${latestOrder.queueNumber} oleh ${latestOrder.customerName} (${latestOrder.tableOrRoom || 'Pesanan'})`,
         });
 
         // Show interactive popup
@@ -75,10 +78,10 @@ export const NotificationPopupManager: React.FC = () => {
           type: 'order',
           title: `Pesanan Baru Masuk: Antrian #${latestOrder.queueNumber}`,
           message: `Pelanggan ${latestOrder.customerName} baru saja memesan ${latestOrder.items.length} item melalui Menu QR Mandiri.`,
-          subMessage: `Tipe: ${latestOrder.orderType} ${latestOrder.tableNumber ? `(Meja ${latestOrder.tableNumber})` : ''} • Total: ${formatCurrency(latestOrder.totalAmount)}`,
+          subMessage: `${latestOrder.tableOrRoom || 'Pesanan'} • Total: ${formatCurrency(latestOrder.total)}`,
           actionLabel: 'Lihat Antrian Pesanan',
           onAction: () => {
-            setCurrentTab('pos');
+            setCurrentTab('orders');
           },
           secondaryActionLabel: 'Tutup',
         });

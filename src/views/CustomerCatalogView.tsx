@@ -146,7 +146,8 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
 
   const totalItemsCount = customerCart.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = customerCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const tax = Math.round(subtotal * (storeProfile.taxRate || 0.1));
+  const effectiveTaxRate = Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0;
+  const tax = Math.round(subtotal * effectiveTaxRate);
   const total = subtotal + tax;
 
   // Submit Order to Queue
@@ -656,7 +657,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                     <span className="font-bold text-[#1b1b23]">{formatCurrency(subtotal)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Pajak Resto / PB1 ({Math.round((storeProfile.taxRate || 0.1) * 100)}%)</span>
+                    <span>Pajak Resto / PB1 ({Math.round(effectiveTaxRate * 100)}%)</span>
                     <span className="font-bold text-[#1b1b23]">{formatCurrency(tax)}</span>
                   </div>
                   <div className="flex justify-between text-sm font-black text-[#1b1b23] pt-1.5 border-t border-[#e2e1ec]">
