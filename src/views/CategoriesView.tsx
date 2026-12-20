@@ -1,26 +1,18 @@
 import React, { useState } from 'react';
 import {
-  Tag,
   Plus,
   Search,
   Package,
   Layers,
   Edit2,
   Trash2,
-  TrendingUp,
-  ShoppingCart,
   ChevronRight,
   ChevronDown,
-  Sparkles,
   Utensils,
   Coffee,
   Cookie,
   ShoppingBag,
   Gift,
-  ArrowRight,
-  Boxes,
-  CheckCircle2,
-  AlertCircle,
   Eye,
   AlertTriangle,
 } from 'lucide-react';
@@ -61,18 +53,15 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
   const [selectedCategoryDetail, setSelectedCategoryDetail] = useState<CategoryItem | null>(null);
   const [sortBy, setSortBy] = useState<'name' | 'products' | 'revenue' | 'sold'>('name');
 
-  // Filter categories by search
   const filteredCategories = categories.filter(
     (c) =>
       c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (c.description && c.description.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
-  // Analytics calculations
   const totalCategoriesCount = categories.length;
   const totalProductsCount = products.length;
 
-  // Compute sales and items per category
   const getCategoryStats = (categoryName: string) => {
     const categoryProducts = products.filter(
       (p) => p.category.toLowerCase() === categoryName.toLowerCase()
@@ -104,7 +93,6 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
     };
   };
 
-  // Sort categories
   const sortedCategories = [...filteredCategories].sort((a, b) => {
     const statsA = getCategoryStats(a.name);
     const statsB = getCategoryStats(b.name);
@@ -116,7 +104,6 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
     return 0;
   });
 
-  // Find top category by revenue
   const topCategory = categories.reduce<CategoryItem | null>((top, current) => {
     const currentStats = getCategoryStats(current.name);
     if (!top) return current;
@@ -141,7 +128,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
     if (
       stats.productCount > 0 &&
       !window.confirm(
-        `Kategori "${cat.name}" masih memiliki ${stats.productCount} produk. Yakin ingin menghapus?`
+        `Kategori "${cat.name}" masih berisi ${stats.productCount} produk. Tetap hapus kategori ini?`
       )
     ) {
       return;
@@ -153,160 +140,131 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
   };
 
   return (
-    <div id="categories-view" className="space-y-5 animate-in fade-in duration-150 pb-20 lg:pb-0">
-      {/* Top Header & Overview */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-white p-5 rounded-2xl border border-[#e2e1ec] shadow-xs">
+    <div id="categories-view" className="space-y-5 pb-20 lg:pb-0">
+      {/* Page Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2.5">
-            <span className="rounded-xl bg-[#ebeaff] p-2 text-[#4648d4]">
-              <Layers className="h-5 w-5" />
-            </span>
-            <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1b1b23]">
-                Kategori Produk
-              </h1>
-              <p className="text-xs text-[#767680] mt-0.5">
-                Tabel master kategori barang, pengelompokan etalase POS, dan rekapitulasi penjualan per kelompok
-              </p>
-            </div>
-          </div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            Kategori Produk
+          </h1>
+          <p className="text-xs text-slate-500 mt-1">
+            Atur kelompok produk supaya mudah dicari saat melayani di kasir.
+          </p>
         </div>
 
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => setCurrentTab('products')}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-[#e2e1ec] bg-[#fcf8ff] px-3.5 py-2.5 text-xs font-bold text-[#1b1b23] hover:bg-[#f3f2fa] transition-all"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Package className="h-4 w-4 text-[#767680]" />
-            <span>Lihat Semua Produk</span>
+            <Package className="h-3.5 w-3.5 text-slate-500" />
+            <span>Semua Produk</span>
           </button>
           <button
             id="btn-add-category"
+            type="button"
             onClick={() => {
               setEditingCategory(null);
               setIsAddModalOpen(true);
             }}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#4648d4] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#3435ad] shadow-xs transition-all active:scale-98"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Plus className="h-4 w-4" />
-            <span>Tambah Kategori Baru</span>
+            <Plus className="h-3.5 w-3.5" />
+            <span>Tambah Kategori</span>
           </button>
         </div>
       </div>
 
-      {/* Metric Cards Banner */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#767680]">Total Kategori</span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ebeaff] text-[#4648d4]">
-              <Layers className="h-4 w-4" />
-            </div>
-          </div>
-          <p className="mt-2 text-2xl font-extrabold text-[#1b1b23]">{totalCategoriesCount}</p>
-          <p className="mt-0.5 text-[11px] text-[#767680]">Kelompok etalase aktif</p>
+      {/* Summary Metrics */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-medium text-slate-500">Jumlah kategori</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+            {totalCategoriesCount}
+          </p>
+          <p className="mt-0.5 text-[11px] text-slate-500">Kelompok aktif di kasir</p>
         </div>
 
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#767680]">Total Produk Terdaftar</span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-              <Package className="h-4 w-4" />
-            </div>
-          </div>
-          <p className="mt-2 text-2xl font-extrabold text-[#1b1b23]">{totalProductsCount}</p>
-          <p className="mt-0.5 text-[11px] text-emerald-700 font-semibold">Tersinkron di kasir POS</p>
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-medium text-slate-500">Total produk</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+            {totalProductsCount}
+          </p>
+          <p className="mt-0.5 text-[11px] text-slate-500">Terhubung ke etalase POS</p>
         </div>
 
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#767680]">Kategori Terlaris</span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-              <TrendingUp className="h-4 w-4" />
-            </div>
-          </div>
-          <p className="mt-2 text-lg font-extrabold text-[#1b1b23] truncate">
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-medium text-slate-500">Paling laris</p>
+          <p className="mt-1.5 text-lg font-bold text-slate-900 truncate">
             {topCategory ? topCategory.name : '-'}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#767680]">
-            Omset:{' '}
-            <strong className="text-[#4648d4]">
-              {topCategory ? formatCurrency(getCategoryStats(topCategory.name).totalRevenue) : 'Rp 0'}
-            </strong>
+          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+            {topCategory ? formatCurrency(getCategoryStats(topCategory.name).totalRevenue) : 'Rp 0'}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#767680]">Total Omset Keseluruhan</span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
-              <ShoppingCart className="h-4 w-4" />
-            </div>
-          </div>
-          <p className="mt-2 text-lg font-extrabold text-[#1b1b23] truncate">
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-medium text-slate-500">Total penjualan</p>
+          <p className="mt-1.5 text-lg font-bold text-slate-900 truncate tabular-nums">
             {formatCurrency(totalAllRevenue)}
           </p>
-          <p className="mt-0.5 text-[11px] text-purple-700 font-semibold">Dari semua transaksi selesai</p>
+          <p className="mt-0.5 text-[11px] text-slate-500">Dari seluruh transaksi</p>
         </div>
       </div>
 
-      {/* Search & Filter Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-[#e2e1ec] shadow-xs">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-          {/* Search Input */}
-          <div className="relative sm:col-span-2">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#767680]" />
+      {/* Table Card */}
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        {/* Search & Sort Toolbar */}
+        <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+          <div className="relative flex-1 max-w-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <input
               id="search-category-input"
               type="text"
-              placeholder="Cari nama atau deskripsi kategori..."
+              placeholder="Cari nama atau keterangan kategori..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] py-2 pl-9 pr-3 text-xs text-[#1b1b23] placeholder-[#767680] focus:border-[#4648d4] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
             />
           </div>
 
-          {/* Sort Selector */}
-          <div>
-            <select
-              id="sort-category-select"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
-              className="w-full rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] py-2 px-3 text-xs font-medium text-[#1b1b23] focus:border-[#4648d4] focus:bg-white focus:outline-none"
-            >
-              <option value="name">Urutan: Nama Kategori (A - Z)</option>
-              <option value="products">Urutan: Jumlah Produk Terbanyak</option>
-              <option value="revenue">Urutan: Omset Penjualan Tertinggi</option>
-              <option value="sold">Urutan: Item Terjual Terbanyak</option>
-            </select>
-          </div>
+          <select
+            id="sort-category-select"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as 'name' | 'products' | 'revenue' | 'sold')}
+            className="rounded-lg border border-slate-200 bg-white py-2 px-3 text-xs font-medium text-slate-700 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+          >
+            <option value="name">Urutkan: Nama (A - Z)</option>
+            <option value="products">Urutkan: Produk terbanyak</option>
+            <option value="revenue">Urutkan: Penjualan tertinggi</option>
+            <option value="sold">Urutkan: Terjual terbanyak</option>
+          </select>
         </div>
-      </div>
 
-      {/* Clean Category Data Table */}
-      <div className="bg-white rounded-2xl border border-[#e2e1ec] shadow-xs overflow-hidden">
+        {/* Data Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#e2e1ec] bg-[#fcf8ff] text-[#767680]">
-                <th className="py-3 px-4 font-bold uppercase w-12 text-center">No</th>
-                <th className="py-3 px-4 font-bold uppercase min-w-[200px]">Kategori</th>
-                <th className="py-3 px-4 font-bold uppercase min-w-[220px]">Deskripsi</th>
-                <th className="py-3 px-4 font-bold uppercase text-center">Jumlah Produk</th>
-                <th className="py-3 px-4 font-bold uppercase text-center">Total Stok</th>
-                <th className="py-3 px-4 font-bold uppercase text-center">Item Terjual</th>
-                <th className="py-3 px-4 font-bold uppercase">Total Omset</th>
-                <th className="py-3 px-4 font-bold uppercase text-center">Status POS</th>
-                <th className="py-3 px-4 font-bold uppercase text-right min-w-[180px]">Aksi</th>
+              <tr className="border-b border-slate-200 bg-slate-50 text-slate-500">
+                <th className="py-3 px-4 font-medium w-12 text-center">#</th>
+                <th className="py-3 px-4 font-medium min-w-[200px]">Kategori</th>
+                <th className="py-3 px-4 font-medium min-w-[200px]">Keterangan</th>
+                <th className="py-3 px-4 font-medium text-right">Produk</th>
+                <th className="py-3 px-4 font-medium text-right">Stok</th>
+                <th className="py-3 px-4 font-medium text-right">Terjual</th>
+                <th className="py-3 px-4 font-medium text-right">Penjualan</th>
+                <th className="py-3 px-4 font-medium text-center">Status</th>
+                <th className="py-3 px-4 font-medium text-right min-w-[170px]">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f3f2fa]">
+            <tbody className="divide-y divide-slate-100">
               {sortedCategories.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-[#767680]">
-                    <Layers className="h-8 w-8 mx-auto mb-2 opacity-40 text-[#4648d4]" />
-                    <p className="font-bold text-xs text-[#1b1b23]">Tidak ada kategori yang ditemukan</p>
-                    <p className="text-[11px] mt-0.5">Coba sesuaikan kata kunci pencarian Anda</p>
+                  <td colSpan={9} className="py-12 text-center text-slate-500">
+                    <Layers className="h-7 w-7 mx-auto mb-2 text-slate-300" />
+                    <p className="font-semibold text-xs text-slate-700">Belum ada kategori yang cocok</p>
+                    <p className="text-[11px] mt-0.5">Coba ganti kata kunci pencarian atau tambah kategori baru.</p>
                   </td>
                 </tr>
               ) : (
@@ -319,107 +277,85 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                     <React.Fragment key={category.id}>
                       <tr
                         className={`transition-colors ${
-                          isSelected ? 'bg-[#ebeaff]/40' : 'hover:bg-[#fcf8ff]'
+                          isSelected ? 'bg-indigo-50/40' : 'hover:bg-slate-50/80'
                         }`}
                       >
-                        {/* Number */}
-                        <td className="py-3.5 px-4 text-center font-bold text-[#767680]">
+                        <td className="py-3.5 px-4 text-center text-slate-400 tabular-nums">
                           {index + 1}
                         </td>
 
-                        {/* Category Name & Icon */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
                             <div
-                              className="flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-2xs shrink-0"
-                              style={{ backgroundColor: category.color || '#4648d4' }}
+                              className="flex h-8 w-8 items-center justify-center rounded-lg text-white shrink-0"
+                              style={{ backgroundColor: category.color || '#3730A3' }}
                             >
                               <IconComponent className="h-4 w-4" />
                             </div>
-                            <div>
-                              <p className="font-bold text-[#1b1b23] text-xs">{category.name}</p>
-                              <span className="font-mono text-[10px] text-[#767680]">
+                            <div className="min-w-0">
+                              <p className="font-semibold text-slate-900 truncate">{category.name}</p>
+                              <span className="font-mono text-[10px] text-slate-400">
                                 /{category.slug}
                               </span>
                             </div>
                           </div>
                         </td>
 
-                        {/* Description */}
                         <td className="py-3.5 px-4">
-                          <p className="text-[#767680] text-[11px] line-clamp-2 max-w-xs">
-                            {category.description || 'Pengelompokan produk etalase kasir.'}
+                          <p className="text-slate-600 text-[11px] line-clamp-2 max-w-xs">
+                            {category.description || 'Kelompok produk di kasir.'}
                           </p>
                         </td>
 
-                        {/* Product Count */}
-                        <td className="py-3.5 px-4 text-center">
-                          <span className="inline-flex items-center rounded-full bg-[#f3f2fa] px-2.5 py-1 text-xs font-bold text-[#1b1b23]">
-                            {stats.productCount} Produk
-                          </span>
+                        <td className="py-3.5 px-4 text-right font-medium text-slate-900 tabular-nums">
+                          {stats.productCount}
                         </td>
 
-                        {/* Total Stock */}
-                        <td className="py-3.5 px-4 text-center">
-                          <div className="flex flex-col items-center">
-                            <span className="font-bold text-[#1b1b23]">{stats.totalStock} unit</span>
+                        <td className="py-3.5 px-4 text-right tabular-nums">
+                          <div className="flex flex-col items-end">
+                            <span className="font-medium text-slate-900">{stats.totalStock}</span>
                             {stats.lowStockCount > 0 && (
-                              <span className="text-[10px] font-bold text-amber-700 flex items-center gap-0.5">
+                              <span className="text-[10px] font-medium text-amber-700 inline-flex items-center gap-0.5">
                                 <AlertTriangle className="h-2.5 w-2.5" />
-                                {stats.lowStockCount} perlu restok
+                                {stats.lowStockCount} menipis
                               </span>
                             )}
                           </div>
                         </td>
 
-                        {/* Items Sold */}
+                        <td className="py-3.5 px-4 text-right font-medium text-slate-700 tabular-nums">
+                          {stats.totalSoldItems}
+                        </td>
+
+                        <td className="py-3.5 px-4 text-right font-semibold text-slate-900 tabular-nums">
+                          {formatCurrency(stats.totalRevenue)}
+                        </td>
+
                         <td className="py-3.5 px-4 text-center">
-                          <span className="font-bold text-emerald-700">
-                            {stats.totalSoldItems} unit
+                          <span
+                            className={`text-[11px] font-medium whitespace-nowrap ${
+                              stats.productCount > 0 ? 'text-emerald-700' : 'text-slate-400'
+                            }`}
+                          >
+                            {stats.productCount > 0 ? 'Aktif' : 'Kosong'}
                           </span>
                         </td>
 
-                        {/* Revenue */}
-                        <td className="py-3.5 px-4">
-                          <span className="font-extrabold text-[#1b1b23]">
-                            {formatCurrency(stats.totalRevenue)}
-                          </span>
-                        </td>
-
-                        {/* POS Status */}
-                        <td className="py-3.5 px-4 text-center">
-                          {stats.productCount > 0 ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200">
-                              <CheckCircle2 className="h-3 w-3" />
-                              Aktif di Kasir
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#f3f2fa] px-2.5 py-0.5 text-[10px] font-semibold text-[#767680]">
-                              Belum Ada Menu
-                            </span>
-                          )}
-                        </td>
-
-                        {/* Actions */}
                         <td className="py-3.5 px-4 text-right">
-                          <div className="flex items-center justify-end gap-1.5">
-                            {/* View Products Toggle */}
+                          <div className="flex items-center justify-end gap-1">
                             <button
                               id={`toggle-cat-detail-${category.id}`}
-                              onClick={() =>
-                                setSelectedCategoryDetail(
-                                  isSelected ? null : category
-                                )
-                              }
-                              className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors ${
+                              type="button"
+                              onClick={() => setSelectedCategoryDetail(isSelected ? null : category)}
+                              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                                 isSelected
-                                  ? 'bg-[#4648d4] text-white shadow-xs'
-                                  : 'bg-[#ebeaff] text-[#4648d4] hover:bg-[#d8d6fc]'
+                                  ? 'bg-indigo-700 text-white'
+                                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                               }`}
-                              title="Lihat Daftar Produk"
+                              title="Lihat daftar produk"
                             >
                               <Eye className="h-3 w-3" />
-                              <span>{isSelected ? 'Tutup' : 'Lihat'}</span>
+                              <span>{isSelected ? 'Tutup' : 'Isi'}</span>
                               {isSelected ? (
                                 <ChevronDown className="h-3 w-3" />
                               ) : (
@@ -427,9 +363,9 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                               )}
                             </button>
 
-                            {/* Add Product directly to category */}
                             <button
                               id={`add-prod-to-${category.id}`}
+                              type="button"
                               onClick={() => {
                                 if (onOpenAddProductModal) {
                                   onOpenAddProductModal(category.name);
@@ -437,28 +373,28 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                                   setCurrentTab('products');
                                 }
                               }}
-                              className="rounded-lg bg-[#f3f2fa] p-1.5 text-[#1b1b23] hover:bg-[#ebeaff] hover:text-[#4648d4] transition-colors"
-                              title={`Tambah Produk ke "${category.name}"`}
+                              className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                              title={`Tambah produk ke ${category.name}`}
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
 
-                            {/* Edit Category */}
                             <button
                               id={`edit-cat-${category.id}`}
+                              type="button"
                               onClick={(e) => handleEdit(category, e)}
-                              className="rounded-lg p-1.5 text-[#767680] hover:bg-[#ebeaff] hover:text-[#4648d4] transition-colors"
-                              title="Edit Kategori"
+                              className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-700 transition-colors cursor-pointer"
+                              title="Ubah kategori"
                             >
                               <Edit2 className="h-3.5 w-3.5" />
                             </button>
 
-                            {/* Delete Category */}
                             <button
                               id={`delete-cat-${category.id}`}
+                              type="button"
                               onClick={(e) => handleDelete(category, e)}
-                              className="rounded-lg p-1.5 text-[#767680] hover:bg-red-50 hover:text-red-600 transition-colors"
-                              title="Hapus Kategori"
+                              className="rounded-md p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
+                              title="Hapus kategori"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -466,116 +402,106 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                         </td>
                       </tr>
 
-                      {/* Expandable Product List Row */}
+                      {/* Expanded Product List */}
                       {isSelected && (
                         <tr>
-                          <td colSpan={9} className="bg-[#fcf8ff] p-4 border-b border-[#e2e1ec]">
-                            <div className="rounded-2xl border border-[#d8d6fc] bg-white p-4 space-y-3 shadow-2xs animate-in fade-in duration-150">
-                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#f3f2fa]">
-                                <div className="flex items-center gap-2">
-                                  <div
-                                    className="flex h-7 w-7 items-center justify-center rounded-lg text-white"
-                                    style={{ backgroundColor: category.color || '#4648d4' }}
-                                  >
-                                    <IconComponent className="h-3.5 w-3.5" />
-                                  </div>
-                                  <div>
-                                    <h4 className="text-xs font-bold text-[#1b1b23]">
-                                      Daftar Produk dalam Kategori: {category.name}
-                                    </h4>
-                                    <p className="text-[11px] text-[#767680]">
-                                      {stats.productCount} menu terdaftar • Total stok {stats.totalStock} unit
-                                    </p>
-                                  </div>
+                          <td colSpan={9} className="bg-slate-50/70 px-4 py-4 border-b border-slate-200">
+                            <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 border-b border-slate-100">
+                                <div>
+                                  <h4 className="text-xs font-semibold text-slate-900">
+                                    Produk dalam {category.name}
+                                  </h4>
+                                  <p className="text-[11px] text-slate-500 tabular-nums">
+                                    {stats.productCount} produk · {stats.totalStock} stok tersedia
+                                  </p>
                                 </div>
 
-                                <div className="flex items-center gap-2">
-                                  <button
-                                    onClick={() => {
-                                      if (onOpenAddProductModal) {
-                                        onOpenAddProductModal(category.name);
-                                      } else {
-                                        setCurrentTab('products');
-                                      }
-                                    }}
-                                    className="flex items-center gap-1 rounded-xl bg-[#4648d4] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#3435ad] transition-colors"
-                                  >
-                                    <Plus className="h-3.5 w-3.5" />
-                                    <span>+ Produk Baru ke {category.name}</span>
-                                  </button>
-                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (onOpenAddProductModal) {
+                                      onOpenAddProductModal(category.name);
+                                    } else {
+                                      setCurrentTab('products');
+                                    }
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                                >
+                                  <Plus className="h-3 w-3" />
+                                  <span>Tambah Produk</span>
+                                </button>
                               </div>
 
                               {stats.products.length === 0 ? (
-                                <p className="text-center py-6 text-xs text-[#767680]">
-                                  Belum ada produk dalam kategori ini. Klik tombol di atas untuk menambahkan produk baru.
+                                <p className="text-center py-6 text-xs text-slate-500">
+                                  Belum ada produk di kategori ini.
                                 </p>
                               ) : (
                                 <div className="overflow-x-auto">
                                   <table className="w-full text-left text-xs">
                                     <thead>
-                                      <tr className="border-b border-[#f3f2fa] bg-[#fcf8ff] text-[#767680] text-[10px] uppercase">
-                                        <th className="py-2 px-3">Produk</th>
-                                        <th className="py-2 px-3">SKU</th>
-                                        <th className="py-2 px-3">Harga Beli</th>
-                                        <th className="py-2 px-3">Harga Jual</th>
-                                        <th className="py-2 px-3">Stok & Alert</th>
-                                        <th className="py-2 px-3">Terjual</th>
-                                        <th className="py-2 px-3 text-right">Aksi</th>
+                                      <tr className="border-b border-slate-100 bg-slate-50 text-slate-500 text-[11px]">
+                                        <th className="py-2 px-4 font-medium">Produk</th>
+                                        <th className="py-2 px-4 font-medium">SKU</th>
+                                        <th className="py-2 px-4 font-medium text-right">Harga modal</th>
+                                        <th className="py-2 px-4 font-medium text-right">Harga jual</th>
+                                        <th className="py-2 px-4 font-medium text-right">Stok</th>
+                                        <th className="py-2 px-4 font-medium text-right">Terjual</th>
+                                        <th className="py-2 px-4 font-medium text-right">Aksi</th>
                                       </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[#f3f2fa]">
+                                    <tbody className="divide-y divide-slate-100">
                                       {stats.products.map((prod) => {
                                         const minLimit = prod.minStockAlert ?? 5;
                                         const isLow = prod.stock <= minLimit;
                                         return (
-                                          <tr key={prod.id} className="hover:bg-[#fcf8ff]">
-                                            <td className="py-2.5 px-3">
+                                          <tr key={prod.id} className="hover:bg-slate-50/70">
+                                            <td className="py-2.5 px-4">
                                               <div className="flex items-center gap-2.5">
                                                 <img
                                                   src={prod.image}
                                                   alt={prod.name}
-                                                  className="h-8 w-8 rounded-lg object-cover border border-[#e2e1ec]"
+                                                  className="h-7 w-7 rounded-md object-cover border border-slate-200 shrink-0"
                                                   referrerPolicy="no-referrer"
                                                 />
-                                                <div>
-                                                  <span className="font-bold text-[#1b1b23] block">
-                                                    {prod.name}
-                                                  </span>
-                                                </div>
+                                                <span className="font-medium text-slate-900">
+                                                  {prod.name}
+                                                </span>
                                               </div>
                                             </td>
-                                            <td className="py-2.5 px-3 font-mono text-[#767680] text-[11px]">
+                                            <td className="py-2.5 px-4 font-mono text-slate-500 text-[11px]">
                                               {prod.sku}
                                             </td>
-                                            <td className="py-2.5 px-3 text-[#767680]">
+                                            <td className="py-2.5 px-4 text-right text-slate-600 tabular-nums">
                                               {formatCurrency(prod.purchasePrice)}
                                             </td>
-                                            <td className="py-2.5 px-3 font-bold text-[#1b1b23]">
+                                            <td className="py-2.5 px-4 text-right font-semibold text-slate-900 tabular-nums">
                                               {formatCurrency(prod.sellingPrice)}
                                             </td>
-                                            <td className="py-2.5 px-3">
+                                            <td className="py-2.5 px-4 text-right tabular-nums">
                                               <span
-                                                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                                className={`text-[11px] font-medium ${
                                                   prod.stock === 0
-                                                    ? 'bg-red-100 text-red-800'
+                                                    ? 'text-red-700'
                                                     : isLow
-                                                    ? 'bg-amber-100 text-amber-900'
-                                                    : 'bg-emerald-50 text-emerald-800'
+                                                    ? 'text-amber-700'
+                                                    : 'text-slate-700'
                                                 }`}
                                               >
                                                 {prod.stock === 0
-                                                  ? 'Habis (0)'
+                                                  ? 'Habis'
                                                   : isLow
-                                                  ? `Menipis (${prod.stock})`
+                                                  ? `${prod.stock} (menipis)`
                                                   : `${prod.stock} unit`}
                                               </span>
                                             </td>
-                                            <td className="py-2.5 px-3 text-[#767680]">
-                                              {prod.soldCount || 0} unit
+                                            <td className="py-2.5 px-4 text-right text-slate-600 tabular-nums">
+                                              {prod.soldCount || 0}
                                             </td>
-                                            <td className="py-2.5 px-3 text-right">
+                                            <td className="py-2.5 px-4 text-right">
                                               <button
+                                                type="button"
                                                 onClick={() => {
                                                   if (onOpenEditProductModal) {
                                                     onOpenEditProductModal(prod);
@@ -583,9 +509,9 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                                                     setCurrentTab('products');
                                                   }
                                                 }}
-                                                className="rounded-lg bg-[#ebeaff] px-2 py-1 text-[10px] font-bold text-[#4648d4] hover:bg-[#d8d6fc]"
+                                                className="rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
                                               >
-                                                Edit Produk
+                                                Ubah
                                               </button>
                                             </td>
                                           </tr>
@@ -608,7 +534,6 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
         </div>
       </div>
 
-      {/* Add / Edit Category Modal */}
       <AddCategoryModal
         isOpen={isAddModalOpen}
         onClose={() => {

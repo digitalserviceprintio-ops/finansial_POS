@@ -6,16 +6,13 @@ import {
   Copy,
   Check,
   Calendar,
-  Layers,
   Settings2,
   Table as TableIcon,
-  HelpCircle,
   TrendingUp,
   Wallet,
   ShoppingBag,
   BarChart3,
   FileText,
-  Sparkles,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -186,7 +183,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
 
   const handleDownload = () => {
     downloadCSV(generated.csvContent, generated.filename);
-    showToast(`File ${generated.filename} berhasil diunduh dengan tabel rapi!`, 'success');
+    showToast(`File ${generated.filename} berhasil diunduh.`, 'success');
     onClose();
   };
 
@@ -208,7 +205,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
       });
       await navigator.clipboard.writeText(tsvData.csvContent.replace(/^\uFEFF/, ''));
       setIsCopied(true);
-      showToast('Tabel berhasil disalin ke clipboard! Buka Excel dan tekan Ctrl+V / Paste.', 'success');
+      showToast('Tabel disalin. Buka Excel lalu tempel (Ctrl+V).', 'success');
       setTimeout(() => setIsCopied(false), 3000);
     } catch (err) {
       showToast('Gagal menyalin ke clipboard', 'error');
@@ -218,70 +215,72 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
   const reportOptions: { id: AccountingReportType; title: string; desc: string; icon: any }[] = [
     {
       id: 'sales_journal',
-      title: 'Buku Jurnal Penjualan',
-      desc: 'Daftar invoice transaksi, kasir, pelanggan, produk dibeli, subtotal, diskon, PPN, omzet & margin profit.',
+      title: 'Jurnal Penjualan',
+      desc: 'Daftar nota, kasir, pelanggan, produk, diskon, pajak, omzet, dan margin.',
       icon: ShoppingBag,
     },
     {
       id: 'profit_loss',
-      title: 'Laporan Laba & Rugi (P&L)',
-      desc: 'Standar akuntansi: Pendapatan bersih, HPP per kategori, Laba Kotor, Rincian Beban Operasional, dan Laba Bersih Usaha.',
+      title: 'Laba dan Rugi',
+      desc: 'Pendapatan bersih, HPP, laba kotor, biaya operasional, dan laba bersih.',
       icon: TrendingUp,
     },
     {
       id: 'cashflow_ledger',
-      title: 'Buku Kas & Mutasi Arus Kas',
-      desc: 'Buku kas besar: mutasi debit (masuk) & kredit (keluar), referensi bukti, pihak terkait, dan saldo kumulatif berjalan.',
+      title: 'Buku Kas dan Arus Kas',
+      desc: 'Mutasi kas masuk dan keluar, keterangan, pihak terkait, serta saldo berjalan.',
       icon: Wallet,
     },
     {
       id: 'product_sales',
-      title: 'Rekap Penjualan per Produk',
-      desc: 'Performa penjualan tiap SKU: harga beli/HPP, harga jual, total qty terjual, omzet, laba kotor, dan margin.',
+      title: 'Rekap per Produk',
+      desc: 'Harga beli, harga jual, jumlah terjual, omzet, laba kotor, dan margin tiap produk.',
       icon: BarChart3,
     },
     {
       id: 'all_in_one',
-      title: 'Master Akuntansi Terpadu (All-in-One)',
-      desc: 'Ringkasan eksekutif, tabel laba rugi, dan jurnal penjualan yang digabung rapi dalam satu file spreadsheet.',
+      title: 'Laporan Lengkap',
+      desc: 'Ringkasan usaha, laba rugi, dan jurnal penjualan dalam satu file.',
       icon: FileText,
     },
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="flex flex-col w-full max-w-5xl rounded-3xl border border-[#e2e1ec] bg-white shadow-2xl overflow-hidden max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+      <div className="flex flex-col w-full max-w-5xl rounded-xl border border-slate-200 bg-white overflow-hidden max-h-[92vh]">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e2e1ec] bg-[#fcf8ff]">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#ebeaff] text-[#4648d4] shadow-xs">
-              <FileSpreadsheet className="h-5 w-5" />
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700">
+              <FileSpreadsheet className="h-4 w-4" />
             </div>
-            <div>
-              <h2 className="text-lg font-black text-[#1b1b23] tracking-tight">
-                Ekspor Laporan Keuangan &amp; Akuntansi
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-slate-900 truncate">
+                Ekspor Laporan ke Spreadsheet
               </h2>
-              <p className="text-xs text-[#767680]">
-                Tabel spreadsheet rapi, kompatibel 100% dengan Microsoft Excel, Google Sheets, dan software akuntansi.
+              <p className="text-xs text-slate-500">
+                Format CSV siap dibuka di Microsoft Excel, Google Sheets, atau aplikasi pembukuan.
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="rounded-xl p-2 text-[#767680] hover:bg-[#f3f2fa] hover:text-[#1b1b23] transition-colors"
+            aria-label="Tutup jendela ekspor"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 transition-colors cursor-pointer shrink-0"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Modal Body: Controls & Preview */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
           {/* Step 1: Select Report Type */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#767680] mb-2.5">
-              1. Pilih Jenis Laporan Akuntansi
+            <label className="block text-xs font-semibold text-slate-700 mb-2.5">
+              1. Pilih jenis laporan
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               {reportOptions.map((opt) => {
                 const Icon = opt.icon;
                 const isSelected = reportType === opt.id;
@@ -290,29 +289,29 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
                     key={opt.id}
                     type="button"
                     onClick={() => setReportType(opt.id)}
-                    className={`flex flex-col text-left p-3.5 rounded-2xl border transition-all cursor-pointer ${
+                    className={`flex flex-col text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-[#4648d4] bg-[#f5f4ff] ring-2 ring-[#4648d4]/20 shadow-xs'
-                        : 'border-[#e2e1ec] bg-white hover:border-[#d2d1dc] hover:bg-[#fcf8ff]'
+                        ? 'border-indigo-700 bg-indigo-50/70'
+                        : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 mb-1.5">
                       <div
-                        className={`p-2 rounded-xl ${
-                          isSelected ? 'bg-[#4648d4] text-white' : 'bg-[#f3f2fa] text-[#46464f]'
+                        className={`p-1.5 rounded-lg ${
+                          isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-600'
                         }`}
                       >
-                        <Icon className="h-4 w-4" />
+                        <Icon className="h-3.5 w-3.5" />
                       </div>
                       <span
-                        className={`text-xs font-bold ${
-                          isSelected ? 'text-[#4648d4]' : 'text-[#1b1b23]'
+                        className={`text-xs font-semibold ${
+                          isSelected ? 'text-indigo-800' : 'text-slate-900'
                         }`}
                       >
                         {opt.title}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#767680] leading-relaxed line-clamp-2">
+                    <p className="text-[11px] text-slate-500 leading-relaxed line-clamp-2">
                       {opt.desc}
                     </p>
                   </button>
@@ -322,45 +321,45 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
           </div>
 
           {/* Step 2 & 3: Filter & Format Settings */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#fcf8ff] p-4 rounded-2xl border border-[#e2e1ec]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
             {/* Periode Filter */}
             <div className="space-y-2">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#767680] flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-[#4648d4]" />
-                <span>2. Periode Transaksi</span>
+              <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5 text-slate-500" />
+                <span>2. Periode transaksi</span>
               </label>
               <select
                 value={periodPreset}
                 onChange={(e) => setPeriodPreset(e.target.value)}
-                className="w-full rounded-xl border border-[#d2d1dc] bg-white px-3 py-2 text-xs font-semibold text-[#1b1b23] focus:border-[#4648d4] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-indigo-700 focus:outline-none"
               >
-                <option value="this_month">📅 Bulan Ini (Rekomendasi)</option>
-                <option value="last_month">📅 Bulan Lalu</option>
-                <option value="today">⚡ Hari Ini Saja</option>
-                <option value="last_7_days">📆 7 Hari Terakhir</option>
-                <option value="this_year">🗓️ Tahun Berjalan Ini</option>
-                <option value="all">🌐 Semua Periode Data</option>
-                <option value="custom">🛠️ Kustom Rentang Tanggal</option>
+                <option value="this_month">Bulan ini</option>
+                <option value="last_month">Bulan lalu</option>
+                <option value="today">Hari ini</option>
+                <option value="last_7_days">7 hari terakhir</option>
+                <option value="this_year">Tahun ini</option>
+                <option value="all">Semua periode</option>
+                <option value="custom">Pilih tanggal sendiri</option>
               </select>
 
               {periodPreset === 'custom' && (
-                <div className="grid grid-cols-2 gap-2 pt-1 animate-in fade-in">
+                <div className="grid grid-cols-2 gap-2 pt-1">
                   <div>
-                    <span className="text-[10px] text-[#767680] block font-semibold">Dari Tanggal:</span>
+                    <span className="text-[11px] text-slate-500 block mb-1">Dari tanggal</span>
                     <input
                       type="date"
                       value={customStartDate}
                       onChange={(e) => setCustomStartDate(e.target.value)}
-                      className="w-full rounded-lg border border-[#d2d1dc] bg-white p-1.5 text-xs text-[#1b1b23]"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#767680] block font-semibold">Sampai Tanggal:</span>
+                    <span className="text-[11px] text-slate-500 block mb-1">Sampai tanggal</span>
                     <input
                       type="date"
                       value={customEndDate}
                       onChange={(e) => setCustomEndDate(e.target.value)}
-                      className="w-full rounded-lg border border-[#d2d1dc] bg-white p-1.5 text-xs text-[#1b1b23]"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -369,85 +368,89 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
 
             {/* Separator / Delimiter Settings */}
             <div className="space-y-2">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#767680] flex items-center gap-1.5">
-                <Settings2 className="h-3.5 w-3.5 text-[#4648d4]" />
-                <span>3. Format Delimiter Spreadsheet</span>
+              <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                <Settings2 className="h-3.5 w-3.5 text-slate-500" />
+                <span>3. Pemisah kolom file</span>
               </label>
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => setDelimiter(';')}
-                  className={`p-2 rounded-xl text-xs font-bold border transition-all text-center ${
+                  className={`p-2 rounded-lg text-xs font-medium border transition-colors text-center cursor-pointer ${
                     delimiter === ';'
-                      ? 'bg-[#4648d4] text-white border-[#4648d4] shadow-xs'
-                      : 'bg-white text-[#46464f] border-[#d2d1dc] hover:bg-[#f3f2fa]'
+                      ? 'bg-indigo-700 text-white border-indigo-700'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
-                  Excel Indonesia (;)
-                  <span className="block text-[9px] font-normal opacity-80 mt-0.5">Rekomendasi Excel</span>
+                  Titik koma (;)
+                  <span className="block text-[10px] font-normal opacity-80 mt-0.5">Excel Windows</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setDelimiter(',')}
-                  className={`p-2 rounded-xl text-xs font-bold border transition-all text-center ${
+                  className={`p-2 rounded-lg text-xs font-medium border transition-colors text-center cursor-pointer ${
                     delimiter === ','
-                      ? 'bg-[#4648d4] text-white border-[#4648d4] shadow-xs'
-                      : 'bg-white text-[#46464f] border-[#d2d1dc] hover:bg-[#f3f2fa]'
+                      ? 'bg-indigo-700 text-white border-indigo-700'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
-                  Standard CSV (,)
-                  <span className="block text-[9px] font-normal opacity-80 mt-0.5">Google Sheets</span>
+                  Koma (,)
+                  <span className="block text-[10px] font-normal opacity-80 mt-0.5">Google Sheets</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setDelimiter('\t')}
-                  className={`p-2 rounded-xl text-xs font-bold border transition-all text-center ${
+                  className={`p-2 rounded-lg text-xs font-medium border transition-colors text-center cursor-pointer ${
                     delimiter === '\t'
-                      ? 'bg-[#4648d4] text-white border-[#4648d4] shadow-xs'
-                      : 'bg-white text-[#46464f] border-[#d2d1dc] hover:bg-[#f3f2fa]'
+                      ? 'bg-indigo-700 text-white border-indigo-700'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
-                  Tab Separated (\t)
-                  <span className="block text-[9px] font-normal opacity-80 mt-0.5">Copy / Paste</span>
+                  Tab (\t)
+                  <span className="block text-[10px] font-normal opacity-80 mt-0.5">Salin tempel</span>
                 </button>
               </div>
-              <p className="text-[10px] text-[#767680] leading-tight">
-                💡 <strong>Tips Rapi:</strong> Format Titik Koma (;) dengan UTF-8 BOM otomatis membuka kolom tabel rapi di Microsoft Excel Windows tanpa berantakan ke Kolom A.
+              <p className="text-[11px] text-slate-500 leading-snug">
+                Pilih titik koma (;) agar kolom langsung terpisah rapi saat dibuka di Microsoft Excel.
               </p>
             </div>
           </div>
 
           {/* Step 4: Live Table Preview */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#767680] flex items-center gap-1.5">
-                <TableIcon className="h-3.5 w-3.5 text-[#4648d4]" />
-                <span>Pratinjau Tabel Laporan (Tampilan Rapi)</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                <TableIcon className="h-3.5 w-3.5 text-slate-500" />
+                <span>Pratinjau isi laporan</span>
               </label>
-              <div className="flex items-center gap-2">
+              <div className="inline-flex items-center bg-slate-100 border border-slate-200 rounded-lg p-1 gap-0.5">
                 <button
                   type="button"
                   onClick={() => setPreviewTab('table')}
-                  className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-                    previewTab === 'table' ? 'bg-[#ebeaff] text-[#4648d4]' : 'text-[#767680] hover:text-[#1b1b23]'
+                  className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    previewTab === 'table'
+                      ? 'bg-white text-slate-900 border border-slate-200'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  Tampilan Grid Tabel
+                  Tabel
                 </button>
                 <button
                   type="button"
                   onClick={() => setPreviewTab('raw')}
-                  className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-                    previewTab === 'raw' ? 'bg-[#ebeaff] text-[#4648d4]' : 'text-[#767680] hover:text-[#1b1b23]'
+                  className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    previewTab === 'raw'
+                      ? 'bg-white text-slate-900 border border-slate-200'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  Teks Mentah CSV
+                  Teks CSV
                 </button>
               </div>
             </div>
 
             {previewTab === 'table' ? (
-              <div className="border border-[#e2e1ec] rounded-2xl overflow-hidden bg-white shadow-xs">
+              <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
                 <div className="max-h-64 overflow-x-auto overflow-y-auto scrollbar-thin">
                   <table className="w-full text-left text-xs border-collapse font-sans">
                     <tbody>
@@ -458,20 +461,20 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
                         return (
                           <tr
                             key={rIdx}
-                            className={`border-b border-[#f3f2fa] ${
+                            className={`border-b border-slate-100 ${
                               isHeader
-                                ? 'bg-[#fcf8ff] font-bold text-[#1b1b23] uppercase text-[10px]'
+                                ? 'bg-slate-50 font-semibold text-slate-900 uppercase text-[10px]'
                                 : isTotal
-                                ? 'bg-amber-50/50 font-black text-[#1b1b23]'
-                                : 'hover:bg-[#fcf8ff]/60 text-[#46464f]'
+                                ? 'bg-amber-50/70 font-semibold text-slate-900'
+                                : 'hover:bg-slate-50/70 text-slate-600'
                             }`}
                           >
                             {row.map((cell, cIdx) => (
                               <td
                                 key={cIdx}
-                                className={`px-3 py-2 whitespace-nowrap border-r border-[#f3f2fa] last:border-r-0 ${
+                                className={`px-3 py-2 whitespace-nowrap border-r border-slate-100 last:border-r-0 ${
                                   !isNaN(Number(cell)) && cell !== '' && cell.length < 15
-                                    ? 'text-right font-mono text-[11px]'
+                                    ? 'text-right font-mono tabular-nums text-[11px]'
                                     : ''
                                 }`}
                               >
@@ -485,13 +488,13 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
                   </table>
                 </div>
                 {parsedPreviewRows.length > 15 && (
-                  <div className="bg-[#fcf8ff] px-4 py-2 border-t border-[#e2e1ec] text-[11px] text-[#767680] text-center font-medium">
-                    Menampilkan 15 baris pertama dari total {parsedPreviewRows.length} baris data. Semua baris akan disertakan saat diunduh.
+                  <div className="bg-slate-50 px-4 py-2 border-t border-slate-200 text-[11px] text-slate-500 text-center">
+                    Menampilkan 15 dari {parsedPreviewRows.length} baris. Seluruh baris tetap ikut saat diunduh.
                   </div>
                 )}
               </div>
             ) : (
-              <div className="border border-[#e2e1ec] rounded-2xl bg-zinc-950 p-3.5 max-h-60 overflow-auto font-mono text-[11px] text-zinc-300">
+              <div className="border border-slate-200 rounded-xl bg-slate-900 p-3.5 max-h-60 overflow-auto font-mono text-[11px] text-slate-200">
                 <pre>{generated.csvContent.replace(/^\uFEFF/, '').slice(0, 2000)}</pre>
               </div>
             )}
@@ -499,34 +502,29 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
         </div>
 
         {/* Modal Footer Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-4 border-t border-[#e2e1ec] bg-[#fcf8ff]">
-          <div className="text-xs text-[#767680] flex items-center gap-1.5">
-            <Sparkles className="h-4 w-4 text-[#4648d4]" />
-            <span>
-              File: <strong className="text-[#1b1b23]">{generated.filename}</strong>
-            </span>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50">
+          <div className="text-xs text-slate-500 truncate max-w-full">
+            Nama file: <strong className="text-slate-900 font-mono font-medium">{generated.filename}</strong>
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            {/* Copy button */}
             <button
               type="button"
               onClick={handleCopyClipboard}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-xl border border-[#d2d1dc] bg-white px-4 py-2.5 text-xs font-bold text-[#46464f] hover:bg-[#f3f2fa] hover:text-[#1b1b23] transition-all cursor-pointer shadow-xs"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {isCopied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
-              <span>{isCopied ? 'Tersalin!' : 'Salin Tabel (Excel Paste)'}</span>
+              <span>{isCopied ? 'Tersalin' : 'Salin tabel'}</span>
             </button>
 
-            {/* Download CSV button */}
             <button
               id="btn-confirm-download-csv"
               type="button"
               onClick={handleDownload}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl bg-[#4648d4] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#3435ad] active:scale-95 transition-all cursor-pointer"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-lg bg-indigo-700 px-5 py-2 text-xs sm:text-sm font-medium text-white hover:bg-indigo-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Download className="h-4 w-4" />
-              <span>Unduh File CSV Rapi</span>
+              <span>Unduh CSV</span>
             </button>
           </div>
         </div>

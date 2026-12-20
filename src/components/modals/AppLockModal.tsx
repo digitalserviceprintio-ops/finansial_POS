@@ -8,14 +8,10 @@ import {
   AlertCircle,
   LogOut,
   KeyRound,
-  Store,
   CheckCircle2,
   Clock,
-  ShieldAlert,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { DelPOSLogo } from '../brand/DelPOSLogo';
-import { APP_CONFIG } from '../../utils/appConfig';
 import { soundManager } from '../../utils/soundAlert';
 
 export const AppLockModal: React.FC = () => {
@@ -33,12 +29,10 @@ export const AppLockModal: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
-  const [shake, setShake] = useState(false);
   const [useKeypad, setUseKeypad] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Auto focus input when locked
   useEffect(() => {
     if (isAppLocked) {
       setPasswordInput('');
@@ -57,9 +51,7 @@ export const AppLockModal: React.FC = () => {
   const handleUnlock = (pwdToTest?: string) => {
     const password = pwdToTest !== undefined ? pwdToTest : passwordInput;
     if (!password.trim()) {
-      setErrorMsg('Masukkan password akun login kasir atau admin yang terdaftar');
-      setShake(true);
-      setTimeout(() => setShake(false), 500);
+      setErrorMsg('Masukkan kata sandi akun Anda.');
       return;
     }
 
@@ -67,16 +59,14 @@ export const AppLockModal: React.FC = () => {
     if (result.success) {
       setIsSuccess(true);
       soundManager.playSuccessChime();
-      showToast(result.message || 'Kunci POS berhasil dibuka!', 'success');
+      showToast(result.message || 'Layar berhasil dibuka.', 'success');
       setTimeout(() => {
         setPasswordInput('');
         setErrorMsg('');
         setIsSuccess(false);
       }, 350);
     } else {
-      setErrorMsg(result.message || 'Password salah. Masukkan password akun terdaftar.');
-      setShake(true);
-      setTimeout(() => setShake(false), 500);
+      setErrorMsg(result.message || 'Kata sandi salah. Silakan coba lagi.');
       inputRef.current?.focus();
     }
   };
@@ -88,98 +78,74 @@ export const AppLockModal: React.FC = () => {
     } else if (val === 'BACK') {
       setPasswordInput((prev) => prev.slice(0, -1));
       setErrorMsg('');
-    } else {
-      if (passwordInput.length < 32) {
-        const next = passwordInput + val;
-        setPasswordInput(next);
-        setErrorMsg('');
-      }
+    } else if (passwordInput.length < 32) {
+      setPasswordInput(passwordInput + val);
+      setErrorMsg('');
     }
   };
 
   return (
     <div
       id="app-lock-screen-modal"
-      className="fixed inset-0 z-9999 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-slate-950/85 backdrop-blur-xl animate-in fade-in duration-300"
+      className="fixed inset-0 z-9999 flex items-center justify-center p-4 bg-slate-900/80"
     >
-      <div
-        className={`w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden relative transition-transform ${
-          shake ? 'animate-bounce text-red-500' : ''
-        }`}
-      >
-        {/* Top Gradient Banner */}
-        <div className="bg-linear-to-br from-indigo-600 via-blue-600 to-indigo-800 p-6 sm:p-7 text-white text-center relative overflow-hidden">
-          {/* Subtle background circles */}
-          <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
-          <div className="absolute -left-8 -bottom-8 w-32 h-32 rounded-full bg-indigo-400/20 blur-xl pointer-events-none" />
-
-          {/* Brand Logo & Lock Status Badge */}
-          <div className="flex items-center justify-between mb-4 relative z-10">
-            <div className="bg-white/15 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 flex items-center gap-1.5 text-xs font-bold text-white">
-              <Clock className="w-3.5 h-3.5 text-amber-300" />
-              <span>Inaktivitas {lockDurationMinutes} Menit</span>
-            </div>
-
-            <div className="bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 rounded-full text-[11px] font-black text-emerald-200 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Sesi Aman
-            </div>
+      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white overflow-hidden">
+        {/* Header */}
+        <div className="border-b border-slate-200 bg-slate-50 p-5 text-center space-y-2">
+          <div className="flex items-center justify-center gap-2 text-[11px] font-medium text-slate-600 tabular-nums">
+            <Clock className="h-3.5 w-3.5 text-slate-500" />
+            <span>Terkunci otomatis setelah {lockDurationMinutes} menit</span>
           </div>
 
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-lg mb-3">
-              {isSuccess ? (
-                <Unlock className="w-8 h-8 text-emerald-300 animate-bounce" />
-              ) : (
-                <Lock className="w-8 h-8 text-amber-300" />
-              )}
-            </div>
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-indigo-700">
+            {isSuccess ? (
+              <Unlock className="h-5 w-5 text-emerald-600" />
+            ) : (
+              <Lock className="h-5 w-5" />
+            )}
+          </div>
 
-            <h2 className="text-xl font-black tracking-tight text-white">
-              Sistem Terkunci Otomatis
+          <div>
+            <h2 className="text-lg font-bold tracking-tight text-slate-900">
+              Layar terkunci
             </h2>
-            <p className="text-xs text-blue-100 mt-1 max-w-xs mx-auto leading-relaxed">
-              Layar aplikasi terkunci untuk keamanan. Kasir atau admin harus memasukkan Password Akun login yang sudah terdaftar untuk melanjutkan transaksi POS.
+            <p className="text-xs text-slate-600 mt-1 max-w-xs mx-auto leading-relaxed">
+              Masukkan kata sandi akun Anda untuk melanjutkan penggunaan kasir.
             </p>
           </div>
         </div>
 
-        {/* User Card */}
-        <div className="px-6 pt-5 pb-1">
-          <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+        {/* User Info */}
+        <div className="px-5 pt-4">
+          <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
             <img
               src={
                 currentUser.avatarUrl ||
                 'https://lh3.googleusercontent.com/aida-public/AB6AXuBJ_UeVtMqix0sJCZHs2TtKM5-d72Pea84EAktZj50a8963OhMvLReqs1NHQ5_GHU31yQIOvnrJgSfVJ_GeiKlPatJEFijCOybVvFFiMGK5NOxgk9QrAVW_iXOt0iW_JoPaZYQPCnyP7yXiRGmSsKfKm7wGSICkKlm5wlq8E4GuzgUAsgAUa1swPQ-m8CDYgnJ9jjXFUt_9CTSEQH_yEVGaOFNO6eA39ylX7lz2CTC7oAh5YPsc0Mc'
               }
               alt={currentUser.fullName}
-              className="w-12 h-12 rounded-xl object-cover ring-2 ring-indigo-500/20 shadow-xs shrink-0"
+              className="h-10 w-10 rounded-full border border-slate-200 object-cover shrink-0"
               referrerPolicy="no-referrer"
             />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <p className="text-sm font-black text-slate-900 truncate">
+              <div className="flex items-center gap-1.5">
+                <p className="text-xs font-bold text-slate-900 truncate">
                   {currentUser.fullName}
                 </p>
-                <span
-                  className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
-                    currentUser.role === 'owner'
-                      ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                      : 'bg-indigo-100 text-indigo-800 border border-indigo-200'
-                  }`}
-                >
+                <span className="text-slate-300">·</span>
+                <span className="text-[11px] font-medium text-indigo-700 shrink-0">
                   {currentUser.role === 'owner' ? 'Pemilik' : 'Kasir'}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 truncate mt-0.5">
-                {storeProfile.name || 'Toko UMKM'} • {currentUser.email || currentUser.phone}
+              <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                {storeProfile.name || 'Toko'} · {currentUser.email || currentUser.phone}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Form Area */}
-        <div className="p-6 space-y-4">
+        {/* Form */}
+        <div className="p-5 space-y-4">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -189,16 +155,16 @@ export const AppLockModal: React.FC = () => {
           >
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <KeyRound className="w-3.5 h-3.5 text-indigo-600" />
-                  <span>Password Akun Login Terdaftar</span>
+                <label className="flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                  <KeyRound className="h-3.5 w-3.5 text-slate-500" />
+                  <span>Kata sandi</span>
                 </label>
                 <button
                   type="button"
                   onClick={() => setUseKeypad(!useKeypad)}
-                  className="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                  className="text-[11px] font-semibold text-indigo-700 hover:underline cursor-pointer"
                 >
-                  {useKeypad ? '⌨️ Gunakan Keyboard' : '🔢 Buka Numpad'}
+                  {useKeypad ? 'Pakai keyboard' : 'Pakai numpad'}
                 </button>
               </div>
 
@@ -211,97 +177,88 @@ export const AppLockModal: React.FC = () => {
                     setPasswordInput(e.target.value);
                     setErrorMsg('');
                   }}
-                  placeholder="Masukkan password akun terdaftar..."
-                  className={`w-full px-4 py-3.5 rounded-2xl border text-sm font-semibold tracking-wider transition-all outline-hidden pr-11 ${
+                  placeholder="Masukkan kata sandi akun"
+                  className={`w-full rounded-lg border py-2.5 pl-3 pr-10 text-sm text-slate-900 focus:outline-none ${
                     errorMsg
-                      ? 'border-red-400 bg-red-50/50 text-red-900 focus:ring-2 focus:ring-red-200'
-                      : 'border-slate-200 bg-slate-50/50 text-slate-900 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100'
+                      ? 'border-red-400 bg-red-50'
+                      : 'border-slate-300 bg-white focus:border-indigo-700'
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
                 >
-                  {showPassword ? (
-                    <EyeOff className="w-4 h-4" />
-                  ) : (
-                    <Eye className="w-4 h-4" />
-                  )}
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
 
               {errorMsg && (
-                <p className="text-xs text-red-600 font-semibold flex items-center gap-1.5 mt-2 animate-in fade-in">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-700">
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                   <span>{errorMsg}</span>
                 </p>
               )}
             </div>
 
-            {/* Touch Keypad (Numpad for Tablets & Mobile POS) */}
             {useKeypad && (
-              <div className="grid grid-cols-3 gap-2 pt-1 pb-1 animate-in fade-in duration-200">
-                {['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'].map(
-                  (btn) => (
-                    <button
-                      key={btn}
-                      type="button"
-                      onClick={() => {
-                        if (btn === 'C') handleKeypadPress('CLEAR');
-                        else if (btn === '⌫') handleKeypadPress('BACK');
-                        else handleKeypadPress(btn);
-                      }}
-                      className={`h-11 rounded-xl text-sm font-black transition-all active:scale-95 cursor-pointer shadow-2xs ${
-                        btn === 'C'
-                          ? 'bg-red-50 text-red-700 hover:bg-red-100 border border-red-200'
-                          : btn === '⌫'
-                          ? 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
-                          : 'bg-slate-50 text-slate-900 hover:bg-slate-100 border border-slate-200'
-                      }`}
-                    >
-                      {btn}
-                    </button>
-                  )
-                )}
+              <div className="grid grid-cols-3 gap-2 pt-1">
+                {['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'Hapus'].map((btn) => (
+                  <button
+                    key={btn}
+                    type="button"
+                    onClick={() => {
+                      if (btn === 'C') handleKeypadPress('CLEAR');
+                      else if (btn === 'Hapus') handleKeypadPress('BACK');
+                      else handleKeypadPress(btn);
+                    }}
+                    className={`h-10 rounded-lg border text-xs font-semibold tabular-nums cursor-pointer ${
+                      btn === 'C'
+                        ? 'border-red-200 bg-red-50 text-red-700 hover:bg-red-100'
+                        : btn === 'Hapus'
+                        ? 'border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        : 'border-slate-200 bg-white text-slate-900 hover:bg-slate-50'
+                    }`}
+                  >
+                    {btn}
+                  </button>
+                ))}
               </div>
             )}
 
             <button
               type="submit"
               disabled={isSuccess}
-              className="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-98 text-white font-black text-sm transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-700 py-2.5 px-4 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-70 cursor-pointer"
             >
               {isSuccess ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300 animate-spin" />
-                  <span>Membuka Akses POS...</span>
+                  <CheckCircle2 className="h-4 w-4" />
+                  <span>Membuka...</span>
                 </>
               ) : (
                 <>
-                  <Unlock className="w-4 h-4" />
-                  <span>Buka Kunci Transaksi POS</span>
+                  <Unlock className="h-4 w-4" />
+                  <span>Buka kunci</span>
                 </>
               )}
             </button>
           </form>
 
-          {/* Security Verification Footer */}
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-xs text-slate-500 font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Otentikasi Kasir / Admin</span>
+          <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-3">
+            <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              <span>Verifikasi akun</span>
             </div>
 
             <button
               type="button"
-              onClick={() => {
-                logoutUser();
-              }}
-              className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 cursor-pointer transition-colors"
+              onClick={() => logoutUser()}
+              className="flex items-center gap-1 text-xs font-semibold text-red-700 hover:underline cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Ganti Akun / Logout</span>
+              <LogOut className="h-3.5 w-3.5" />
+              <span>Ganti akun</span>
             </button>
           </div>
         </div>

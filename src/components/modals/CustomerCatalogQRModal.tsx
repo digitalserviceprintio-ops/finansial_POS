@@ -5,12 +5,9 @@ import {
   Download,
   Printer,
   ExternalLink,
-  Store,
-  Sparkles,
   Check,
   Copy,
   UtensilsCrossed,
-  Share2,
   Smartphone,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -31,18 +28,19 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string>('');
   const [copiedLink, setCopiedLink] = useState(false);
 
-  // Compute live catalog URL
-  const baseUrl = typeof window !== 'undefined' ? window.location.origin + window.location.pathname : '';
-  const catalogUrl = includeTableParam && tableNumber.trim()
-    ? `${baseUrl}?mode=katalog&meja=${encodeURIComponent(tableNumber.trim())}#katalog`
-    : `${baseUrl}?mode=katalog#katalog`;
+  const baseUrl =
+    typeof window !== 'undefined' ? window.location.origin + window.location.pathname : '';
+  const catalogUrl =
+    includeTableParam && tableNumber.trim()
+      ? `${baseUrl}?mode=katalog&meja=${encodeURIComponent(tableNumber.trim())}#katalog`
+      : `${baseUrl}?mode=katalog#katalog`;
 
   useEffect(() => {
     if (isOpen) {
       generateQRCodeDataURL(catalogUrl, {
         width: 400,
         margin: 1,
-        color: { dark: '#1b1b23', light: '#ffffff' },
+        color: { dark: '#0f172a', light: '#ffffff' },
       }).then((url) => {
         if (url) setQrCodeDataUrl(url);
       });
@@ -54,7 +52,7 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
   const handleCopyLink = () => {
     navigator.clipboard.writeText(catalogUrl);
     setCopiedLink(true);
-    showToast('Tautan Katalog Digital berhasil disalin!', 'success');
+    showToast('Tautan katalog sudah disalin.', 'success');
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
@@ -66,13 +64,13 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('QR Code Katalog berhasil diunduh (PNG)', 'success');
+    showToast('Gambar QR katalog sudah diunduh.', 'success');
   };
 
   const handlePrintStandee = () => {
     const printWindow = window.open('', '_blank');
     if (!printWindow) {
-      showToast('Gagal membuka jendela cetak, izinkan popup browser.', 'warning');
+      showToast('Jendela cetak diblokir browser. Izinkan popup terlebih dahulu.', 'warning');
       return;
     }
 
@@ -86,58 +84,50 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
             body {
               font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
               text-align: center;
-              color: #1b1b23;
+              color: #0f172a;
               margin: 0;
-              padding: 20px;
+              padding: 24px;
               display: flex;
               flex-direction: column;
               align-items: center;
               justify-content: center;
               min-height: 90vh;
-              border: 3px dashed #4648d4;
-              border-radius: 24px;
+              border: 2px dashed #4338ca;
+              border-radius: 16px;
             }
-            .store-name { font-size: 26px; font-weight: 900; color: #4648d4; margin-bottom: 4px; text-transform: uppercase; }
-            .store-branch { font-size: 14px; font-weight: 700; color: #64748b; margin-bottom: 24px; }
-            .badge { background: #ebeaff; color: #4648d4; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 800; display: inline-block; margin-bottom: 16px; }
-            .qr-frame { background: #ffffff; padding: 16px; border: 2px solid #e2e8f0; border-radius: 20px; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+            .store-name { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 4px; text-transform: uppercase; }
+            .store-branch { font-size: 14px; font-weight: 600; color: #64748b; margin-bottom: 20px; }
+            .badge { background: #eef2ff; color: #4338ca; padding: 6px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 16px; }
+            .qr-frame { background: #ffffff; padding: 16px; border: 1px solid #cbd5e1; border-radius: 12px; display: inline-block; }
             .qr-img { width: 260px; height: 260px; display: block; }
-            .table-box { margin-top: 18px; font-size: 20px; font-weight: 900; background: #0f172a; color: #ffffff; padding: 8px 24px; border-radius: 12px; display: inline-block; }
-            .instructions { margin-top: 24px; max-width: 320px; font-size: 13px; color: #475569; line-height: 1.5; font-weight: 500; }
-            .steps { text-align: left; margin: 16px auto 0; padding-left: 20px; font-size: 12px; color: #334155; font-weight: 600; }
-            .footer { margin-top: 24px; font-size: 11px; color: #94a3b8; font-weight: 600; }
+            .table-box { margin-top: 18px; font-size: 18px; font-weight: 800; background: #0f172a; color: #ffffff; padding: 8px 24px; border-radius: 8px; display: inline-block; }
+            .instructions { margin-top: 22px; max-width: 320px; font-size: 13px; color: #475569; line-height: 1.5; }
+            .steps { text-align: left; margin: 12px auto 0; padding-left: 20px; font-size: 12px; color: #334155; }
+            .footer { margin-top: 24px; font-size: 11px; color: #64748b; }
           </style>
         </head>
         <body>
           <div class="store-name">${storeProfile.name}</div>
-          <div class="store-branch">${storeProfile.branch || 'Katalog Digital Pelanggan'}</div>
-          
-          <div class="badge">📲 SCAN UNTUK LIHAT MENU & PESAN</div>
-          
+          <div class="store-branch">${storeProfile.branch || 'Katalog Pelanggan'}</div>
+          <div class="badge">Pindai QR untuk melihat menu dan memesan</div>
           <div class="qr-frame">
             <img class="qr-img" src="${qrCodeDataUrl}" alt="QR Katalog" />
           </div>
-
           ${
             includeTableParam && tableNumber.trim()
-              ? `<div class="table-box">MEJA: ${tableNumber.toUpperCase()}</div>`
-              : `<div class="table-box">MENU & SELF-ORDER</div>`
+              ? `<div class="table-box">MEJA ${tableNumber.toUpperCase()}</div>`
+              : `<div class="table-box">MENU DAN PESAN</div>`
           }
-
           <div class="instructions">
-            <strong>Cara Pemesanan:</strong>
+            <strong>Cara memesan:</strong>
             <ol class="steps">
-              <li>Buka Kamera HP atau Scanner QR</li>
-              <li>Pilih menu favorit & tambahkan catatan</li>
-              <li>Klik Check Out untuk mendapatkan Nomor Antrian</li>
-              <li>Pesanan otomatis masuk ke dapur & kasir!</li>
+              <li>Buka kamera HP atau pemindai QR.</li>
+              <li>Pilih menu dan tambahkan catatan bila perlu.</li>
+              <li>Kirim pesanan untuk mendapatkan nomor antrian.</li>
+              <li>Pesanan langsung masuk ke layar kasir.</li>
             </ol>
           </div>
-
-          <div class="footer">
-            DelPOS • powered by microdata2r system • Sistem Antrian & Katalog Otomatis
-          </div>
-
+          <div class="footer">DelPOS · powered by microdata2r system</div>
           <script>
             window.onload = () => { window.print(); }
           </script>
@@ -150,67 +140,61 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
   const handleOpenSimulatedCatalog = () => {
     onClose();
     setCurrentTab('customer_catalog');
-    showToast('Membuka simulasi tampilan katalog untuk pelanggan.', 'info');
+    showToast('Membuka tampilan katalog pelanggan.', 'info');
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-200 overflow-y-auto">
-      <div className="w-full max-w-xl rounded-3xl border border-[#e2e1ec] bg-white p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4 overflow-y-auto">
+      <div className="w-full max-w-xl rounded-xl border border-slate-200 bg-white p-5 space-y-4 my-auto">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#f3f2fa]">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#ebeaff] text-[#4648d4] shadow-xs">
-              <QrCode className="h-5 w-5" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+              <QrCode className="h-4 w-4" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-extrabold text-[#1b1b23]">QR Code Katalog Pelanggan</h3>
-                <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full">
-                  Self-Order Ready
-                </span>
-              </div>
-              <p className="text-xs text-[#767680] font-medium">
-                Pelanggan scan barcode untuk melihat katalog dan memesan langsung
+              <h3 className="text-sm font-bold text-slate-900">QR katalog pelanggan</h3>
+              <p className="text-xs text-slate-500">
+                Pelanggan bisa scan QR ini untuk melihat menu dan pesan sendiri.
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="rounded-xl p-1.5 text-[#767680] hover:bg-[#f3f2fa] hover:text-[#1b1b23] cursor-pointer"
-            title="Tutup (Esc)"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+            aria-label="Tutup"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Setting Nomor Meja / Standee */}
-        <div className="bg-[#fcf8ff] p-3.5 rounded-2xl border border-[#e2e1ec] space-y-2.5">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-            <label className="text-xs font-extrabold text-[#1b1b23] flex items-center gap-1.5">
-              <UtensilsCrossed className="h-3.5 w-3.5 text-[#4648d4]" />
-              <span>Nomor Meja / Lokasi Standee (Opsional):</span>
+        {/* Table Setting */}
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
+              <UtensilsCrossed className="h-3.5 w-3.5 text-slate-500" />
+              <span>Nomor meja (opsional)</span>
             </label>
-            <div className="flex items-center gap-2">
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#767680] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={includeTableParam}
-                  onChange={(e) => setIncludeTableParam(e.target.checked)}
-                  className="rounded border-[#cac4d0] text-[#4648d4] focus:ring-[#4648d4] h-3.5 w-3.5"
-                />
-                <span>Sematkan Meja di QR</span>
-              </label>
-            </div>
+            <label className="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={includeTableParam}
+                onChange={(e) => setIncludeTableParam(e.target.checked)}
+                className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-700 focus:ring-indigo-700"
+              />
+              <span>Sertakan nomor meja di QR</span>
+            </label>
           </div>
 
           {includeTableParam && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <input
                 type="text"
                 value={tableNumber}
                 onChange={(e) => setTableNumber(e.target.value)}
-                placeholder="Contoh: 01, 02, VIP-1, Takeaway"
-                className="flex-1 rounded-xl border border-[#cac4d0] bg-white px-3 py-1.5 text-xs font-bold text-[#1b1b23] focus:border-[#4648d4] focus:outline-none focus:ring-1 focus:ring-[#4648d4]"
+                placeholder="Contoh: 01, VIP-1"
+                className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-indigo-700 focus:outline-none"
               />
               <div className="flex gap-1">
                 {['01', '02', '03', '04', 'VIP'].map((preset) => (
@@ -218,13 +202,13 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
                     key={preset}
                     type="button"
                     onClick={() => setTableNumber(preset)}
-                    className={`px-2 py-1 rounded-lg text-[10px] font-extrabold cursor-pointer transition-all ${
+                    className={`rounded-md border px-2 py-1 text-[11px] font-semibold cursor-pointer ${
                       tableNumber === preset
-                        ? 'bg-[#4648d4] text-white'
-                        : 'bg-white border border-[#e2e1ec] text-[#767680] hover:bg-[#f3f2fa]'
+                        ? 'border-indigo-700 bg-indigo-700 text-white'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
                     }`}
                   >
-                    Meja {preset}
+                    {preset}
                   </button>
                 ))}
               </div>
@@ -232,104 +216,89 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
           )}
         </div>
 
-        {/* QR Display Card */}
-        <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-3xl bg-gradient-to-br from-[#fcf8ff] to-[#f4f3ff] border border-[#d8d6fc]">
-          {/* QR Box */}
-          <div className="bg-white p-3 rounded-2xl border border-[#d8d6fc] shadow-md flex flex-col items-center shrink-0">
-            <div className="h-44 w-44 bg-white flex items-center justify-center relative">
+        {/* QR Display */}
+        <div className="flex flex-col sm:flex-row items-center gap-5 rounded-xl border border-slate-200 bg-white p-4">
+          <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-white p-3 shrink-0">
+            <div className="h-44 w-44 flex items-center justify-center">
               {qrCodeDataUrl ? (
                 <img
                   src={qrCodeDataUrl}
-                  alt="QR Code Katalog"
-                  className="h-full w-full object-contain rounded-lg"
+                  alt="QR katalog pelanggan"
+                  className="h-full w-full object-contain"
                 />
               ) : (
-                <div className="flex flex-col items-center justify-center text-slate-400 text-xs">
-                  Membuat QR Code...
-                </div>
+                <span className="text-xs text-slate-500">Menyiapkan QR...</span>
               )}
             </div>
-            <div className="mt-2 text-center">
-              <span className="inline-block bg-[#ebeaff] text-[#4648d4] text-[10px] font-black px-2.5 py-0.5 rounded-full">
-                {includeTableParam && tableNumber ? `MEJA ${tableNumber.toUpperCase()}` : 'SEMUA MENU'}
-              </span>
-            </div>
+            <span className="mt-2 text-[11px] font-semibold text-slate-700">
+              {includeTableParam && tableNumber ? `Meja ${tableNumber.toUpperCase()}` : 'Semua menu'}
+            </span>
           </div>
 
-          {/* Explanation & Live Features */}
-          <div className="flex-1 space-y-2.5 text-left">
-            <div className="space-y-1">
-              <h4 className="text-sm font-black text-[#1b1b23] flex items-center gap-1.5">
-                <Smartphone className="h-4 w-4 text-[#4648d4]" />
-                <span>Alur Pemesanan Mandiri Konsumen:</span>
+          <div className="flex-1 space-y-3 text-left w-full">
+            <div className="space-y-1.5">
+              <h4 className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+                <Smartphone className="h-3.5 w-3.5 text-slate-600" />
+                <span>Cara pelanggan memesan</span>
               </h4>
-              <ul className="text-xs text-[#52525c] space-y-1.5 font-medium">
-                <li className="flex items-start gap-1.5">
-                  <span className="h-4 w-4 rounded-full bg-[#4648d4] text-white flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">1</span>
-                  <span>Pelanggan scan barcode dengan kamera ponsel pintar (tanpa instal aplikasi).</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="h-4 w-4 rounded-full bg-[#4648d4] text-white flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">2</span>
-                  <span>Melihat menu makanan/minuman, foto, harga, & stok real-time.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="h-4 w-4 rounded-full bg-[#4648d4] text-white flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">3</span>
-                  <span>Check out pesanan & menerima <strong>Nomor Antrian Unik (e.g. ANT-001)</strong>.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="h-4 w-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">4</span>
-                  <span>Pesanan otomatis masuk ke <strong>Antrian Dashboard Kasir</strong> tanpa tumpang tindih!</span>
-                </li>
-              </ul>
+              <ol className="list-decimal list-inside space-y-1 text-xs text-slate-600 leading-relaxed">
+                <li>Pelanggan memindai QR dengan kamera HP.</li>
+                <li>Pilih menu, jumlah, dan catatan pesanan.</li>
+                <li>Kirim pesanan untuk mendapat nomor antrian.</li>
+                <li>Pesanan langsung muncul di menu antrian kasir.</li>
+              </ol>
             </div>
 
-            {/* Quick URL Copy */}
-            <div className="flex items-center gap-1.5 pt-1">
+            <div className="flex items-center gap-1.5">
               <input
                 type="text"
                 readOnly
                 value={catalogUrl}
-                className="flex-1 text-[10px] font-mono text-[#52525c] bg-white px-2.5 py-1.5 rounded-lg border border-[#cac4d0] truncate"
+                className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-mono text-slate-600 truncate"
               />
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#ebeaff] text-[#4648d4] hover:bg-[#d8d6fc] transition-all cursor-pointer shrink-0"
+                className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 shrink-0 cursor-pointer"
               >
-                {copiedLink ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedLink ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
                 <span>{copiedLink ? 'Disalin' : 'Salin'}</span>
               </button>
             </div>
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+        {/* Actions */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <button
             type="button"
             onClick={handleDownloadQR}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-white border border-[#cac4d0] hover:bg-[#f3f2fa] text-[#1b1b23] text-xs font-bold transition-all shadow-xs cursor-pointer"
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white py-2.5 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
           >
-            <Download className="h-4 w-4 text-[#4648d4]" />
-            <span>Unduh QR (PNG)</span>
+            <Download className="h-3.5 w-3.5 text-slate-600" />
+            <span>Unduh PNG</span>
           </button>
 
           <button
             type="button"
             onClick={handlePrintStandee}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#4648d4] hover:bg-[#383ab2] text-white text-xs font-extrabold transition-all shadow-sm cursor-pointer"
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 py-2.5 px-3 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
           >
-            <Printer className="h-4 w-4" />
-            <span>Cetak Standee Meja</span>
+            <Printer className="h-3.5 w-3.5" />
+            <span>Cetak standee</span>
           </button>
 
           <button
             type="button"
             onClick={handleOpenSimulatedCatalog}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-all shadow-sm cursor-pointer"
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 py-2.5 px-3 text-xs font-semibold text-white hover:bg-slate-800 cursor-pointer"
           >
-            <ExternalLink className="h-4 w-4" />
-            <span>Uji Buka Katalog</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span>Buka katalog</span>
           </button>
         </div>
       </div>

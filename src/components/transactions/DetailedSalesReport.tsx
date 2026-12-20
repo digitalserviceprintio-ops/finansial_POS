@@ -8,23 +8,14 @@ import {
   CreditCard,
   Banknote,
   Building,
-  QrCode,
   User,
   ShoppingBag,
   Clock,
   ArrowUpDown,
   Search,
-  CheckCircle2,
   Percent,
-  Sparkles,
-  ChevronRight,
-  RotateCcw,
-  BarChart3,
-  DollarSign,
-  PieChart,
   ArrowLeft,
   X,
-  Package,
 } from 'lucide-react';
 import { Transaction, Product, StoreProfile } from '../../types';
 import { PrintSalesReportModal } from '../modals/PrintSalesReportModal';
@@ -347,78 +338,78 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
     link.click();
     document.body.removeChild(link);
 
-    showToast('Laporan detail penjualan (CSV) berhasil diunduh!', 'success');
+    showToast('Laporan detail penjualan (CSV) berhasil diunduh.', 'success');
   };
 
   return (
-    <div id="detailed-sales-report-view" className="space-y-6 animate-in fade-in duration-200">
+    <div id="detailed-sales-report-view" className="space-y-5">
       {/* Top Banner Navigation & Actions */}
-      <div className="rounded-3xl border border-[#e2e1ec] bg-white p-4 sm:p-6 shadow-xs space-y-4">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3">
             <button
+              type="button"
               onClick={onBackToTransactions}
-              className="mt-0.5 sm:mt-0 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors"
-              title="Kembali ke Daftar Nota Transaksi"
+              className="mt-0.5 sm:mt-0 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+              title="Kembali ke daftar nota"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
             <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-lg sm:text-xl font-black text-[#1b1b23] tracking-tight">
-                  Laporan Detail Transaksi Penjualan
-                </h2>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-                  Periode: {periodLabel}
-                </span>
-              </div>
-              <p className="text-xs text-[#767680] mt-0.5">
-                Rangkuman performa omzet, keuntungan kotor, rincian per produk, kasir, dan metode pembayaran.
+              <h2 className="text-base sm:text-lg font-semibold text-slate-900">
+                Laporan Detail Penjualan
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Ringkasan omzet, laba kotor, penjualan per produk, kasir, dan metode bayar · {periodLabel}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 flex-wrap self-start md:self-auto">
             <button
+              type="button"
               onClick={() => setIsPrintModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Printer className="h-3.5 w-3.5 text-blue-600" />
-              <span>Cetak Laporan</span>
+              <Printer className="h-3.5 w-3.5 text-slate-500" />
+              <span>Cetak</span>
             </button>
 
             <button
+              type="button"
               onClick={handleExportDetailedReportCSV}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Download className="h-3.5 w-3.5 text-emerald-600" />
-              <span>Ekspor CSV Detail</span>
+              <Download className="h-3.5 w-3.5 text-slate-500" />
+              <span>Unduh CSV</span>
             </button>
 
             <button
+              type="button"
               onClick={onBackToTransactions}
-              className="flex items-center gap-1.5 rounded-xl bg-[#f3f2fa] px-3.5 py-2 text-xs font-bold text-[#4648d4] hover:bg-[#ebeaff] transition-all cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg bg-indigo-50 border border-indigo-200 px-3.5 py-2 text-xs font-medium text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Receipt className="h-3.5 w-3.5" />
-              <span>Daftar Nota</span>
+              <span>Daftar nota</span>
             </button>
           </div>
         </div>
 
         {/* Quick Period Selector & Date Range Filter */}
-        <div className="pt-2 border-t border-slate-100 space-y-2.5">
+        <div className="pt-3 border-t border-slate-100 space-y-2.5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
+            <div className="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-lg p-1 overflow-x-auto no-scrollbar">
               {[
-                { id: 'all', label: 'Semua Waktu' },
-                { id: 'today', label: 'Hari Ini' },
+                { id: 'all', label: 'Semua waktu' },
+                { id: 'today', label: 'Hari ini' },
                 { id: 'yesterday', label: 'Kemarin' },
-                { id: 'week', label: '7 Hari Terakhir' },
-                { id: 'this_month', label: 'Bulan Ini' },
-                { id: 'month', label: '30 Hari Terakhir' },
+                { id: 'week', label: '7 hari' },
+                { id: 'this_month', label: 'Bulan ini' },
+                { id: 'month', label: '30 hari' },
               ].map((p) => (
                 <button
                   key={p.id}
+                  type="button"
                   id={`report-period-${p.id}`}
                   onClick={() => {
                     if (onSelectPeriodPreset) {
@@ -427,10 +418,10 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                       setSelectedPeriod(p.id as any);
                     }
                   }}
-                  className={`whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                  className={`whitespace-nowrap shrink-0 rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     selectedPeriod === p.id
-                      ? 'bg-[#4648d4] text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      ? 'bg-white text-slate-900 border border-slate-200'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {p.label}
@@ -438,30 +429,26 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
               ))}
             </div>
 
-            <span className="text-xs text-[#767680] font-medium">
-              Menganalisis <strong>{financialStats.completedCount}</strong> transaksi selesai
+            <span className="text-xs text-slate-500 tabular-nums">
+              {financialStats.completedCount} transaksi selesai
             </span>
           </div>
 
           {/* Date Range Picker inside Detailed Report */}
           {onStartDateChange && onEndDateChange && (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#4648d4]" />
-                <span className="text-xs font-bold text-slate-800">
-                  Filter Rentang Tanggal Laporan:
-                </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="flex items-center gap-2 text-xs text-slate-700">
+                <Calendar className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+                <span className="font-medium">Rentang tanggal</span>
                 {periodLabel && (
-                  <span className="rounded-md bg-[#4648d4]/10 text-[#4648d4] px-2 py-0.5 text-[10px] font-extrabold">
-                    {periodLabel}
-                  </span>
+                  <span className="text-[11px] text-slate-500">· {periodLabel}</span>
                 )}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2 py-1 shadow-2xs">
-                  <label htmlFor="report-filter-start" className="text-[11px] font-bold text-[#767680]">
-                    Mulai:
+                <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2 py-1">
+                  <label htmlFor="report-filter-start" className="text-[11px] text-slate-500">
+                    Mulai
                   </label>
                   <input
                     id="report-filter-start"
@@ -469,15 +456,15 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                     value={startDate}
                     max={endDate || undefined}
                     onChange={(e) => onStartDateChange(e.target.value)}
-                    className="text-xs font-bold text-slate-800 bg-transparent focus:outline-hidden cursor-pointer"
+                    className="text-xs font-medium text-slate-900 bg-transparent focus:outline-none cursor-pointer"
                   />
                 </div>
 
-                <span className="text-slate-400 text-xs font-bold hidden sm:inline">-</span>
+                <span className="text-slate-400 text-xs hidden sm:inline">–</span>
 
-                <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2 py-1 shadow-2xs">
-                  <label htmlFor="report-filter-end" className="text-[11px] font-bold text-[#767680]">
-                    Akhir:
+                <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2 py-1">
+                  <label htmlFor="report-filter-end" className="text-[11px] text-slate-500">
+                    Akhir
                   </label>
                   <input
                     id="report-filter-end"
@@ -485,18 +472,19 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                     value={endDate}
                     min={startDate || undefined}
                     onChange={(e) => onEndDateChange(e.target.value)}
-                    className="text-xs font-bold text-slate-800 bg-transparent focus:outline-hidden cursor-pointer"
+                    className="text-xs font-medium text-slate-900 bg-transparent focus:outline-none cursor-pointer"
                   />
                 </div>
 
                 {(startDate || endDate) && onClearDateRange && (
                   <button
+                    type="button"
                     onClick={onClearDateRange}
-                    className="flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2 py-1 text-[11px] font-bold text-red-600 hover:bg-red-100 transition-colors cursor-pointer"
-                    title="Hapus Filter Rentang Tanggal"
+                    className="flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer"
+                    title="Hapus rentang tanggal"
                   >
                     <X className="h-3 w-3" />
-                    <span>Hapus Tanggal</span>
+                    <span>Reset</span>
                   </button>
                 )}
               </div>
@@ -508,98 +496,81 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
       {/* 1. Executive KPI Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Omzet Bersih */}
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-xs space-y-1.5">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#767680] uppercase tracking-wider">
-              Total Omzet Bersih
+            <span className="text-xs font-medium text-slate-500">
+              Omzet bersih
             </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-[#4648d4]">
-              <TrendingUp className="h-4 w-4" />
-            </div>
+            <TrendingUp className="h-4 w-4 text-indigo-700" />
           </div>
-          <p className="text-xl sm:text-2xl font-black text-[#1b1b23]">
+          <p className="text-lg sm:text-xl font-semibold text-slate-900 tabular-nums">
             {formatCurrency(financialStats.netSales)}
           </p>
-          <div className="flex items-center justify-between text-[10px] text-[#767680]">
-            <span>Kotor: {formatCurrency(financialStats.grossSales)}</span>
-            {financialStats.totalDiscounts > 0 && (
-              <span className="text-rose-600 font-bold">
-                Disc: -{formatCurrency(financialStats.totalDiscounts)}
-              </span>
-            )}
-          </div>
+          <p className="text-[11px] text-slate-500 tabular-nums">
+            Kotor {formatCurrency(financialStats.grossSales)}
+            {financialStats.totalDiscounts > 0 ? ` · Diskon -${formatCurrency(financialStats.totalDiscounts)}` : ''}
+          </p>
         </div>
 
         {/* Estimasi Laba Kotor */}
-        <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4 shadow-xs space-y-1.5">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">
-              Estimasi Laba Kotor
+            <span className="text-xs font-medium text-slate-500">
+              Estimasi laba kotor
             </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 font-bold text-xs">
-              <Percent className="h-4 w-4" />
-            </div>
+            <Percent className="h-4 w-4 text-emerald-700" />
           </div>
-          <p className="text-xl sm:text-2xl font-black text-emerald-950">
+          <p className="text-lg sm:text-xl font-semibold text-emerald-700 tabular-nums">
             {formatCurrency(Math.round(financialStats.estimatedProfit))}
           </p>
-          <p className="text-[10px] text-emerald-700 font-bold">
-            Margin: {financialStats.profitMargin.toFixed(1)}% dari Omzet
+          <p className="text-[11px] text-slate-500 tabular-nums">
+            Margin {financialStats.profitMargin.toFixed(1)}% dari omzet
           </p>
         </div>
 
         {/* Volume Penjualan & Qty */}
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-xs space-y-1.5">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#767680] uppercase tracking-wider">
-              Volume Barang Terjual
+            <span className="text-xs font-medium text-slate-500">
+              Barang terjual
             </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-              <ShoppingBag className="h-4 w-4" />
-            </div>
+            <ShoppingBag className="h-4 w-4 text-slate-500" />
           </div>
-          <p className="text-xl sm:text-2xl font-black text-[#1b1b23]">
+          <p className="text-lg sm:text-xl font-semibold text-slate-900 tabular-nums">
             {financialStats.totalQtySold}{' '}
-            <span className="text-xs font-normal text-[#767680]">Pcs / Unit</span>
+            <span className="text-xs font-normal text-slate-500">unit</span>
           </p>
-          <p className="text-[10px] text-[#767680]">
-            Dari {financialStats.items.length} jenis produk berbeda
+          <p className="text-[11px] text-slate-500 tabular-nums">
+            {financialStats.items.length} jenis produk
           </p>
         </div>
 
         {/* Rata-rata Nilai Belanja (AOV) */}
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-xs space-y-1.5">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#767680] uppercase tracking-wider">
-              Rata-rata Nota (AOV)
+            <span className="text-xs font-medium text-slate-500">
+              Rata-rata per nota
             </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-              <CreditCard className="h-4 w-4" />
-            </div>
+            <CreditCard className="h-4 w-4 text-slate-500" />
           </div>
-          <p className="text-xl sm:text-2xl font-black text-[#1b1b23]">
+          <p className="text-lg sm:text-xl font-semibold text-slate-900 tabular-nums">
             {formatCurrency(Math.round(financialStats.aov))}
           </p>
-          <p className="text-[10px] text-emerald-600 font-bold">
-            {financialStats.completedCount} transaksi sukses
+          <p className="text-[11px] text-slate-500 tabular-nums">
+            {financialStats.completedCount} nota selesai
           </p>
         </div>
       </div>
 
       {/* 2. Detailed Product Sales Breakdown Table */}
-      <div className="rounded-3xl border border-[#e2e1ec] bg-white p-4 sm:p-6 shadow-xs space-y-4">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="text-base font-extrabold text-[#1b1b23]">
-                Rincian Penjualan Berdasarkan Produk
-              </h3>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-extrabold text-slate-700">
-                {filteredProducts.length} Produk
-              </span>
-            </div>
-            <p className="text-xs text-[#767680] mt-0.5">
-              Analisis kuantitas terjual, total omzet, estimasi HPP modal, dan kontribusi laba tiap produk.
+            <h3 className="text-sm sm:text-base font-semibold text-slate-900">
+              Penjualan per Produk
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+              {filteredProducts.length} produk · jumlah terjual, omzet, estimasi HPP, dan laba kotor.
             </p>
           </div>
 
@@ -609,15 +580,16 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="text"
-                placeholder="Cari nama produk..."
+                placeholder="Cari produk..."
                 value={productSearchQuery}
                 onChange={(e) => setProductSearchQuery(e.target.value)}
-                className="w-48 sm:w-56 rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-7 text-xs text-slate-900 focus:bg-white focus:outline-hidden focus:border-[#4648d4]"
+                className="w-44 sm:w-56 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-7 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-700"
               />
               {productSearchQuery && (
                 <button
+                  type="button"
                   onClick={() => setProductSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -737,7 +709,7 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                           </span>
                           <div className="w-16 bg-slate-100 h-1.5 rounded-full overflow-hidden">
                             <div
-                              className="bg-[#4648d4] h-full rounded-full"
+                              className="bg-indigo-700 h-full rounded-full"
                               style={{ width: `${Math.min(100, contribution)}%` }}
                             />
                           </div>
@@ -755,63 +727,63 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
       {/* 3. Secondary Breakdowns: Payment Method & Cashier Performance */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Payment Methods Detail */}
-        <div className="rounded-3xl border border-[#e2e1ec] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                <CreditCard className="h-5 w-5" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                <CreditCard className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-[#1b1b23]">
-                  Rincian Metode Pembayaran
+                <h3 className="text-sm font-semibold text-slate-900">
+                  Metode Pembayaran
                 </h3>
-                <p className="text-[11px] text-[#767680]">Distribusi arus kas masuk berdasarkan jalur bayar</p>
+                <p className="text-[11px] text-slate-500">Sebaran transaksi berdasarkan cara bayar</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-slate-600">
-              {paymentBreakdown.length} Metode Aktif
+            <span className="text-xs text-slate-500 tabular-nums">
+              {paymentBreakdown.length} metode
             </span>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {paymentBreakdown.map(([method, data]) => {
               const share =
                 financialStats.netSales > 0 ? (data.total / financialStats.netSales) * 100 : 0;
 
               return (
-                <div key={method} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+                <div key={method} className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 font-bold text-slate-900 text-xs">
+                    <div className="flex items-center gap-2 font-medium text-slate-900 text-xs">
                       {method === 'Tunai' ? (
                         <Banknote className="h-4 w-4 text-emerald-600" />
                       ) : method === 'Transfer Bank' ? (
-                        <Building className="h-4 w-4 text-blue-600" />
+                        <Building className="h-4 w-4 text-indigo-700" />
                       ) : (
-                        <CreditCard className="h-4 w-4 text-purple-600" />
+                        <CreditCard className="h-4 w-4 text-slate-600" />
                       )}
                       <span>{method}</span>
                     </div>
-                    <span className="text-xs font-black text-slate-900">
+                    <span className="text-xs font-semibold text-slate-900 tabular-nums">
                       {formatCurrency(data.total)}
                     </span>
                   </div>
 
-                  <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
                         method === 'Tunai'
-                          ? 'bg-emerald-500'
+                          ? 'bg-emerald-600'
                           : method === 'Transfer Bank'
-                          ? 'bg-blue-500'
-                          : 'bg-purple-500'
+                          ? 'bg-indigo-700'
+                          : 'bg-slate-600'
                       }`}
                       style={{ width: `${Math.min(100, share)}%` }}
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-slate-500">
-                    <span>{data.count} Transaksi Nota</span>
-                    <span className="font-bold text-slate-700">{share.toFixed(1)}% dari Total Omzet</span>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+                    <span>{data.count} nota</span>
+                    <span className="font-medium text-slate-700">{share.toFixed(1)}% dari omzet</span>
                   </div>
                 </div>
               );
@@ -820,57 +792,55 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
         </div>
 
         {/* Cashier Performance Breakdown */}
-        <div className="rounded-3xl border border-[#e2e1ec] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
-                <User className="h-5 w-5" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                <User className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-[#1b1b23]">
-                  Rincian Kinerja Kasir Bertugas
+                <h3 className="text-sm font-semibold text-slate-900">
+                  Penjualan per Kasir
                 </h3>
-                <p className="text-[11px] text-[#767680]">Pencatatan nota dan omzet per petugas kasir</p>
+                <p className="text-[11px] text-slate-500">Jumlah nota dan omzet tiap kasir</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-slate-600">
-              {cashierBreakdown.length} Kasir
+            <span className="text-xs text-slate-500 tabular-nums">
+              {cashierBreakdown.length} kasir
             </span>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {cashierBreakdown.map(([cashier, data]) => {
               const avgCashier = data.count > 0 ? data.total / data.count : 0;
-              const cashierShare =
-                financialStats.netSales > 0 ? (data.total / financialStats.netSales) * 100 : 0;
 
               return (
-                <div key={cashier} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+                <div key={cashier} className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-[#4648d4] font-bold text-xs">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold text-xs">
                         {cashier.charAt(0)}
                       </div>
-                      <span className="font-bold text-slate-900 text-xs">{cashier}</span>
+                      <span className="font-medium text-slate-900 text-xs">{cashier}</span>
                     </div>
-                    <div className="text-right">
-                      <span className="font-black text-slate-900 text-xs block">
+                    <div className="text-right tabular-nums">
+                      <span className="font-semibold text-slate-900 text-xs block">
                         {formatCurrency(data.total)}
                       </span>
-                      <span className="text-[10px] text-slate-500">
-                        {data.count} Nota Selesai
+                      <span className="text-[11px] text-slate-500">
+                        {data.count} nota
                       </span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200/60 text-[11px] text-slate-600">
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 text-[11px] text-slate-600 tabular-nums">
                     <div>
-                      <span className="text-slate-400 block text-[10px]">Tunai Fisik:</span>
-                      <span className="font-semibold text-emerald-700">{formatCurrency(data.cash)}</span>
+                      <span className="text-slate-500 block">Tunai</span>
+                      <span className="font-medium text-emerald-700">{formatCurrency(data.cash)}</span>
                     </div>
                     <div className="text-right">
-                      <span className="text-slate-400 block text-[10px]">Rata-rata / Nota:</span>
-                      <span className="font-semibold text-slate-800">{formatCurrency(Math.round(avgCashier))}</span>
+                      <span className="text-slate-500 block">Rata-rata per nota</span>
+                      <span className="font-medium text-slate-800">{formatCurrency(Math.round(avgCashier))}</span>
                     </div>
                   </div>
                 </div>
@@ -881,18 +851,18 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
       </div>
 
       {/* 4. Peak Sales Hours / Waktu Transaksi Tersibuk */}
-      <div className="rounded-3xl border border-[#e2e1ec] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-              <Clock className="h-5 w-5" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+              <Clock className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-sm font-extrabold text-[#1b1b23]">
-                Pola Waktu Penjualan Tersibuk (Peak Hours)
+              <h3 className="text-sm font-semibold text-slate-900">
+                Jam Ramai Penjualan
               </h3>
-              <p className="text-[11px] text-[#767680]">
-                Informasi distribusi transaksi berdasarkan jam buka toko untuk optimalisasi shift kasir.
+              <p className="text-[11px] text-slate-500">
+                Sebaran transaksi berdasarkan waktu untuk membantu atur jadwal kasir.
               </p>
             </div>
           </div>
@@ -900,10 +870,10 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {hourlyPeakStats.map((slot, idx) => (
-            <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1 text-center">
-              <span className="text-[11px] font-bold text-slate-600 block">{slot.label}</span>
-              <p className="text-lg font-black text-slate-900">{slot.count} Nota</p>
-              <p className="text-[10px] text-slate-500 font-semibold">{formatCurrency(slot.total)}</p>
+            <div key={idx} className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1 text-center tabular-nums">
+              <span className="text-[11px] font-medium text-slate-600 block">{slot.label}</span>
+              <p className="text-base font-semibold text-slate-900">{slot.count} nota</p>
+              <p className="text-[11px] text-slate-500">{formatCurrency(slot.total)}</p>
             </div>
           ))}
         </div>

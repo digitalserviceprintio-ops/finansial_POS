@@ -121,7 +121,7 @@ export function createWhatsAppOtpMessage(
   businessName?: string
 ): string {
   const store = businessName ? ` (${businessName})` : '';
-  return `*DELPOS - KODE VERIFIKASI RESMI (OTP)*\n\nHalo *${recipientName}*${store},\n\nBerikut adalah 6-digit kode OTP Anda untuk mengaktifkan akun kasir DelPOS:\n\n👉 *${code}* 👈\n\n⏳ *Masa Berlaku:* 10 Menit\n🔒 *Penting:* Jangan berikan kode ini kepada siapapun termasuk pihak yang mengaku sebagai DelPOS.\n\nTerima kasih,\n_Tim DelPOS UMKM System_`;
+  return `*DELPOS - KODE VERIFIKASI (OTP)*\n\nHalo *${recipientName}*${store},\n\nGunakan 6 digit kode berikut untuk mengaktifkan akun DelPOS Anda:\n\n*${code}*\n\nBerlaku selama 10 menit.\nJangan bagikan kode ini kepada siapa pun.\n\nTerima kasih,\n_Tim DelPOS_`;
 }
 
 /**

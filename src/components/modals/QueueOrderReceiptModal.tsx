@@ -411,7 +411,7 @@ DelPOS • powered by microdata2r system`;
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 sm:p-4 overflow-y-auto">
         <div className="relative w-full max-w-4xl bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden my-auto flex flex-col md:flex-row max-h-[92vh]">
           
           {/* LEFT COLUMN: Thermal Paper Preview (Ritel Print Thermal Look) */}
@@ -448,7 +448,7 @@ DelPOS • powered by microdata2r system`;
 
             {/* REALISTIC THERMAL PAPER CONTAINER */}
             <div
-              className={`relative bg-[#fcfcfb] text-[#111111] shadow-2xl transition-all duration-300 ${
+              className={`relative bg-[#fcfcfb] text-[#111111] shadow-lg transition-all duration-300 ${
                 paperWidth === '58mm' ? 'w-[280px] sm:w-[310px]' : 'w-[320px] sm:w-[380px]'
               }`}
               style={{

@@ -89,7 +89,7 @@ const MainAppContent: React.FC = () => {
   // If Super Admin portal is triggered, show dedicated Super Admin Suite
   if (isSuperAdminOpen) {
     return (
-      <div className="min-h-screen bg-[#0f0f14] p-3 sm:p-6 md:p-8 text-[#e2e1ec]">
+      <div className="min-h-screen bg-slate-950 p-3 sm:p-6 md:p-8 text-slate-200">
         <div className="max-w-7xl mx-auto">
           <SuperAdminView
             onExitSuperAdmin={() => {
@@ -216,7 +216,7 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F7F9] text-[#0F172A] font-sans antialiased">
+    <div className="flex min-h-screen flex-col bg-[#F6F7F9] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
       {/* Top Header */}
       <TopHeader />
 

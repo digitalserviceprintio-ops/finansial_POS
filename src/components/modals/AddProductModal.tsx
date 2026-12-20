@@ -2,14 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   Package,
-  Tag,
-  DollarSign,
-  Layers,
   Image as ImageIcon,
-  Plus,
   Upload,
   FolderOpen,
-  Trash2,
   CheckCircle2,
   Sparkles,
   Camera,
@@ -114,7 +109,6 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
         image: editingProduct.image,
         isAvailable: editingProduct.isAvailable,
       });
-      // Check if image is base64
       if (editingProduct.image.startsWith('data:image')) {
         setIsUploadedFromGallery(true);
         setImageTab('gallery');
@@ -140,7 +134,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
 
   const handleGenerateAISku = async () => {
     if (!formData.name.trim()) {
-      showToast('Ketik nama produk terlebih dahulu untuk membuat SKU dengan AI', 'warning');
+      showToast('Isi nama produk dulu untuk membuat kode SKU otomatis.', 'warning');
       return;
     }
 
@@ -161,7 +155,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
       });
 
       if (!res.ok) {
-        throw new Error('Gagal menghubungi layanan generator SKU');
+        throw new Error('Gagal menghubungi layanan pembuat SKU');
       }
 
       const data = await res.json();
@@ -170,27 +164,21 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
         setSkuReason(data.reason || null);
         setSkuAlternatives(data.alternatives || []);
         setSkuSource(data.source || 'ai');
-        showToast(
-          data.source === 'ai'
-            ? `SKU cerdas AI "${data.sku}" berhasil diterapkan!`
-            : `SKU unik "${data.sku}" berhasil diterapkan!`,
-          'success'
-        );
+        showToast(`Kode SKU "${data.sku}" sudah dipakai.`, 'success');
       } else {
-        showToast(data.error || 'Gagal menghasilkan kode SKU AI', 'error');
+        showToast(data.error || 'Gagal membuat kode SKU.', 'error');
       }
-    } catch (err: any) {
+    } catch (err) {
       console.error('SKU generation error:', err);
-      showToast('Terjadi kendala saat menghasilkan SKU AI. Silakan coba lagi.', 'error');
+      showToast('Gagal membuat kode SKU otomatis. Silakan coba lagi.', 'error');
     } finally {
       setIsGeneratingSku(false);
     }
   };
 
-  // Image Processing & Compression from File / Gallery
   const processImageFile = (file: File) => {
     if (!file.type.startsWith('image/')) {
-      showToast('Harap pilih file format gambar (JPG, PNG, WebP, GIF)', 'warning');
+      showToast('Pilih file gambar (JPG, PNG, WebP, atau GIF).', 'warning');
       return;
     }
 
@@ -199,7 +187,6 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
       const rawDataUrl = e.target?.result as string;
       const img = new Image();
       img.onload = () => {
-        // Downscale to max 800x800 for optimal local storage and fast rendering
         const maxDim = 800;
         let width = img.width;
         let height = img.height;
@@ -222,15 +209,15 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
           setFormData((prev) => ({ ...prev, image: compressedDataUrl }));
           setIsUploadedFromGallery(true);
-          showToast('Foto produk berhasil dipilih dari galeri!', 'success');
+          showToast('Foto produk sudah dipilih.', 'success');
         } else {
           setFormData((prev) => ({ ...prev, image: rawDataUrl }));
           setIsUploadedFromGallery(true);
-          showToast('Foto produk berhasil dipilih!', 'success');
+          showToast('Foto produk sudah dipilih.', 'success');
         }
       };
       img.onerror = () => {
-        showToast('Gagal memproses file gambar', 'warning');
+        showToast('File gambar tidak bisa diproses.', 'warning');
       };
       img.src = rawDataUrl;
     };
@@ -266,7 +253,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
     if (!customImageUrl.trim()) return;
     setFormData((prev) => ({ ...prev, image: customImageUrl.trim() }));
     setIsUploadedFromGallery(false);
-    showToast('Link gambar diterapkan!', 'success');
+    showToast('Tautan gambar diterapkan.', 'success');
   };
 
   if (!isOpen) return null;
@@ -274,57 +261,59 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim()) {
-      showToast('Nama produk tidak boleh kosong', 'warning');
+      showToast('Nama produk wajib diisi.', 'warning');
       return;
     }
 
     if (editingProduct) {
       updateProduct(editingProduct.id, formData);
-      showToast(`Produk "${formData.name}" berhasil diperbarui`, 'success');
+      showToast(`Produk "${formData.name}" sudah diperbarui.`, 'success');
     } else {
       addProduct(formData);
-      showToast(`Produk "${formData.name}" berhasil ditambahkan`, 'success');
+      showToast(`Produk "${formData.name}" sudah ditambahkan.`, 'success');
     }
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="w-full max-w-xl rounded-3xl border border-[#e2e1ec] bg-white p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
-        {/* Modal Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#f3f2fa]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4">
+      <div className="w-full max-w-xl rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+        {/* Header */}
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="p-2.5 rounded-2xl bg-[#ebeaff] text-[#4648d4]">
-              <Package className="h-5 w-5" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+              <Package className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#1b1b23]">
-                {editingProduct ? 'Edit Data Produk' : 'Tambah Produk Baru'}
+              <h3 className="text-sm font-bold text-slate-900">
+                {editingProduct ? 'Ubah produk' : 'Tambah produk'}
               </h3>
-              <p className="text-xs text-[#767680]">Katalog POS & Manajemen Stok</p>
+              <p className="text-xs text-slate-500">Data katalog dan stok kasir</p>
             </div>
           </div>
           <button
             id="close-add-product-modal"
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-[#767680] hover:bg-[#f3f2fa] transition-colors"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+            aria-label="Tutup"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           {/* Product Name */}
           <div>
-            <label className="block font-bold text-[#1b1b23] mb-1">Nama Produk</label>
+            <label className="block font-medium text-slate-700 mb-1">Nama produk</label>
             <input
               id="input-product-name"
               type="text"
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Contoh: Nasi Goreng Spesial Telur, Es Kopi Susu..."
-              className="w-full rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-2.5 text-xs text-[#1b1b23] focus:border-[#4648d4] focus:bg-white focus:outline-none"
+              placeholder="Contoh: Nasi Goreng Spesial, Es Kopi Susu"
+              className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
             />
           </div>
 
@@ -332,26 +321,26 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block font-bold text-[#1b1b23] text-xs">
-                  Kode SKU / Barcode
+                <label className="block font-medium text-slate-700 text-xs">
+                  Kode SKU / barcode
                 </label>
                 <button
                   type="button"
                   id="btn-generate-ai-sku"
                   onClick={handleGenerateAISku}
                   disabled={isGeneratingSku || !formData.name.trim()}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4648d4] hover:text-[#3435ad] disabled:opacity-40 disabled:cursor-not-allowed transition-all py-0.5 px-2 rounded-lg hover:bg-[#ebeaff] active:scale-95"
-                  title="Buat kode SKU unik secara otomatis menggunakan AI"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:text-indigo-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  title="Buat kode SKU otomatis"
                 >
                   {isGeneratingSku ? (
                     <>
-                      <Loader2 className="h-3 w-3 animate-spin text-[#4648d4]" />
-                      <span>Membuat SKU...</span>
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                      <span>Membuat...</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="h-3 w-3 text-[#4648d4]" />
-                      <span>Buat SKU AI</span>
+                      <Sparkles className="h-3 w-3" />
+                      <span>Buat otomatis</span>
                     </>
                   )}
                 </button>
@@ -368,26 +357,21 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     setSkuReason(null);
                   }}
                   placeholder="Contoh: MKN-NSG-01"
-                  className="w-full rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-2.5 font-mono text-xs uppercase text-[#1b1b23] focus:border-[#4648d4] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 font-mono text-xs uppercase text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
                 />
                 {skuSource && (
-                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#ebeaff] text-[#4648d4] flex items-center gap-1 pointer-events-none">
-                    <Sparkles className="h-2.5 w-2.5" />
-                    {skuSource === 'ai' ? 'Gemini AI' : 'Auto SKU'}
+                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-indigo-700 pointer-events-none">
+                    Otomatis
                   </span>
                 )}
               </div>
 
-              {/* AI Explanation & Alternative Suggestions */}
               {skuReason && (
-                <div className="mt-1.5 p-2 rounded-xl bg-[#ebeaff]/70 border border-[#d2d1dc] text-[11px] space-y-1.5 animate-in fade-in duration-200">
-                  <div className="flex items-start gap-1.5 text-[#3033a8]">
-                    <Sparkles className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#4648d4]" />
-                    <span className="leading-snug">{skuReason}</span>
-                  </div>
+                <div className="mt-1.5 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-[11px] space-y-1.5">
+                  <p className="text-slate-700 leading-snug">{skuReason}</p>
                   {skuAlternatives.length > 0 && (
-                    <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-[#e2e1ec]">
-                      <span className="text-[10px] text-[#767680] font-medium">Opsi lain:</span>
+                    <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-slate-200">
+                      <span className="text-[10px] text-slate-500">Pilihan lain:</span>
                       {skuAlternatives.map((alt, i) => (
                         <button
                           key={i}
@@ -395,9 +379,9 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                           id={`btn-sku-alt-${i}`}
                           onClick={() => {
                             setFormData((prev) => ({ ...prev, sku: alt }));
-                            showToast(`SKU diubah ke "${alt}"`, 'info');
+                            showToast(`Kode SKU diubah ke "${alt}".`, 'info');
                           }}
-                          className="px-1.5 py-0.5 text-[10px] font-mono font-bold bg-white text-[#4648d4] border border-[#d2d1dc] rounded-md hover:bg-[#4648d4] hover:text-white transition-colors"
+                          className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-mono font-semibold text-indigo-700 hover:bg-indigo-50 cursor-pointer"
                         >
                           {alt}
                         </button>
@@ -409,12 +393,12 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
             </div>
 
             <div>
-              <label className="block font-bold text-[#1b1b23] mb-1 text-xs">Kategori</label>
+              <label className="block font-medium text-slate-700 mb-1 text-xs">Kategori</label>
               <select
                 id="select-product-category"
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-2.5 text-xs font-medium text-[#1b1b23] focus:border-[#4648d4] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.name}>
@@ -422,8 +406,8 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   </option>
                 ))}
               </select>
-              <p className="text-[10px] text-[#767680] mt-1">
-                Kategori akan digunakan AI untuk membuat prefix kode SKU.
+              <p className="text-[11px] text-slate-500 mt-1">
+                Dipakai sebagai awalan kode SKU otomatis.
               </p>
             </div>
           </div>
@@ -431,7 +415,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
           {/* Pricing & Stock */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
-              <label className="block font-bold text-[#1b1b23] mb-1 text-[11px]">Harga Beli (HPP)</label>
+              <label className="block font-medium text-slate-700 mb-1 text-[11px]">Harga modal</label>
               <input
                 id="input-product-purchase-price"
                 type="number"
@@ -440,11 +424,11 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 required
                 value={formData.purchasePrice}
                 onChange={(e) => setFormData({ ...formData, purchasePrice: parseFloat(e.target.value) || 0 })}
-                className="w-full rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-2.5 text-xs text-[#1b1b23] focus:border-[#4648d4] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 tabular-nums focus:border-indigo-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="block font-bold text-[#1b1b23] mb-1 text-[11px]">Harga Jual POS</label>
+              <label className="block font-medium text-slate-700 mb-1 text-[11px]">Harga jual</label>
               <input
                 id="input-product-selling-price"
                 type="number"
@@ -453,11 +437,11 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 required
                 value={formData.sellingPrice}
                 onChange={(e) => setFormData({ ...formData, sellingPrice: parseFloat(e.target.value) || 0 })}
-                className="w-full rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-2.5 text-xs font-bold text-[#4648d4] focus:border-[#4648d4] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs font-semibold text-indigo-700 tabular-nums focus:border-indigo-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="block font-bold text-[#1b1b23] mb-1 text-[11px]">Stok Saat Ini</label>
+              <label className="block font-medium text-slate-700 mb-1 text-[11px]">Stok awal</label>
               <input
                 id="input-product-stock"
                 type="number"
@@ -465,13 +449,15 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 required
                 value={formData.stock}
                 onChange={(e) => setFormData({ ...formData, stock: parseInt(e.target.value) || 0 })}
-                className="w-full rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-2.5 text-xs text-[#1b1b23] focus:border-[#4648d4] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 tabular-nums focus:border-indigo-700 focus:outline-none"
               />
             </div>
             <div>
-              <label className="block font-bold text-amber-800 mb-1 text-[11px] flex items-center gap-1" title="Sistem akan memberi peringatan jika stok mencapai atau di bawah batas ini">
-                <span>Batas Min. Stok</span>
-                <span className="text-[10px] text-amber-600 font-normal">(Alert)</span>
+              <label
+                className="block font-medium text-slate-700 mb-1 text-[11px]"
+                title="Pengingat muncul jika stok mencapai batas ini"
+              >
+                Batas stok menipis
               </label>
               <input
                 id="input-product-min-stock-alert"
@@ -481,63 +467,60 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 placeholder="5"
                 value={formData.minStockAlert}
                 onChange={(e) => setFormData({ ...formData, minStockAlert: parseInt(e.target.value) || 1 })}
-                className="w-full rounded-xl border border-amber-300 bg-amber-50/50 p-2.5 text-xs font-bold text-amber-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 tabular-nums focus:border-indigo-700 focus:outline-none"
               />
             </div>
           </div>
 
-          {/* PRODUCT IMAGE PICKER WITH GALLERY SUPPORT */}
-          <div className="space-y-2.5 rounded-2xl border border-[#e2e1ec] bg-[#fcf8ff] p-3.5">
-            <div className="flex items-center justify-between">
-              <label className="flex items-center gap-1.5 font-bold text-[#1b1b23]">
-                <ImageIcon className="h-4 w-4 text-[#4648d4]" />
-                <span>Gambar Produk</span>
+          {/* Image Picker */}
+          <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="flex items-center gap-1.5 font-semibold text-slate-800">
+                <ImageIcon className="h-4 w-4 text-slate-600" />
+                <span>Foto produk</span>
               </label>
 
-              {/* Source Tabs */}
-              <div className="flex items-center rounded-xl bg-white p-0.5 border border-[#e2e1ec] text-[11px]">
+              <div className="flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px]">
                 <button
                   type="button"
                   id="tab-image-gallery"
                   onClick={() => setImageTab('gallery')}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold transition-all ${
+                  className={`flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold whitespace-nowrap cursor-pointer ${
                     imageTab === 'gallery'
-                      ? 'bg-[#4648d4] text-white shadow-xs'
-                      : 'text-[#767680] hover:text-[#1b1b23]'
+                      ? 'bg-white text-indigo-700 border border-slate-200'
+                      : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 >
                   <FolderOpen className="h-3 w-3" />
-                  <span>Dari Galeri / File</span>
+                  <span>Galeri</span>
                 </button>
                 <button
                   type="button"
                   id="tab-image-presets"
                   onClick={() => setImageTab('presets')}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold transition-all ${
+                  className={`rounded-md px-2.5 py-1 font-semibold whitespace-nowrap cursor-pointer ${
                     imageTab === 'presets'
-                      ? 'bg-[#4648d4] text-white shadow-xs'
-                      : 'text-[#767680] hover:text-[#1b1b23]'
+                      ? 'bg-white text-indigo-700 border border-slate-200'
+                      : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 >
-                  <Sparkles className="h-3 w-3" />
-                  <span>Preset</span>
+                  Contoh
                 </button>
                 <button
                   type="button"
                   id="tab-image-url"
                   onClick={() => setImageTab('url')}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold transition-all ${
+                  className={`rounded-md px-2.5 py-1 font-semibold whitespace-nowrap cursor-pointer ${
                     imageTab === 'url'
-                      ? 'bg-[#4648d4] text-white shadow-xs'
-                      : 'text-[#767680] hover:text-[#1b1b23]'
+                      ? 'bg-white text-indigo-700 border border-slate-200'
+                      : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 >
-                  <span>Link URL</span>
+                  Tautan
                 </button>
               </div>
             </div>
 
-            {/* Hidden native file input */}
             <input
               ref={fileInputRef}
               id="product-gallery-file-input"
@@ -547,77 +530,71 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
               onChange={handleFileChange}
             />
 
-            {/* Current Selected Image Preview Bar */}
-            <div className="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-[#e2e1ec]">
+            <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-2.5">
               <img
                 src={formData.image}
-                alt="Pratinjau Produk"
-                className="h-14 w-14 rounded-xl object-cover border border-[#e2e1ec] shrink-0 bg-neutral-100"
+                alt="Pratinjau produk"
+                className="h-14 w-14 rounded-lg border border-slate-200 object-cover shrink-0 bg-slate-100"
                 referrerPolicy="no-referrer"
               />
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold text-[#1b1b23] truncate">
-                  {formData.name || 'Pratinjau Gambar Produk'}
+                <p className="text-xs font-semibold text-slate-900 truncate">
+                  {formData.name || 'Pratinjau foto'}
                 </p>
-                <p className="text-[10px] text-[#767680] mt-0.5 truncate">
-                  {isUploadedFromGallery ? '✓ Gambar dari Galeri Perangkat' : 'Gambar Aktif'}
+                <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                  {isUploadedFromGallery ? 'Foto dari perangkat' : 'Gambar terpilih'}
                 </p>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#4648d4] hover:underline"
+                  className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:underline cursor-pointer"
                 >
                   <Camera className="h-3 w-3" />
-                  <span>Ganti dari Galeri</span>
+                  <span>Ganti foto</span>
                 </button>
               </div>
             </div>
 
-            {/* Tab 1: Gallery / File Upload Area */}
             {imageTab === 'gallery' && (
               <div
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed cursor-pointer transition-all ${
+                className={`flex flex-col items-center justify-center rounded-lg border border-dashed p-5 cursor-pointer transition-colors ${
                   isDragging
-                    ? 'border-[#4648d4] bg-[#ebeaff]/60 scale-[1.01]'
-                    : 'border-[#4648d4]/40 bg-white hover:border-[#4648d4] hover:bg-[#ebeaff]/30'
+                    ? 'border-indigo-700 bg-indigo-50'
+                    : 'border-slate-300 bg-white hover:border-indigo-400'
                 }`}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#ebeaff] text-[#4648d4] mb-2">
-                  <Upload className="h-5 w-5 animate-bounce duration-1000" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 mb-2">
+                  <Upload className="h-4 w-4" />
                 </div>
-                <p className="text-xs font-bold text-[#1b1b23]">
-                  Klik untuk Memilih Foto dari Galeri
+                <p className="text-xs font-semibold text-slate-900">
+                  Pilih foto dari perangkat
                 </p>
-                <p className="text-[11px] text-[#767680] mt-0.5 text-center">
-                  atau tarik dan lepas file gambar ke sini (JPG, PNG, WebP)
+                <p className="text-[11px] text-slate-500 mt-0.5 text-center">
+                  Atau tarik file gambar ke sini (JPG, PNG, WebP)
                 </p>
-                <div className="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-[#4648d4] px-3 py-1.5 text-[11px] font-bold text-white shadow-xs">
-                  <FolderOpen className="h-3.5 w-3.5" />
-                  <span>Buka Galeri Foto</span>
-                </div>
               </div>
             )}
 
-            {/* Tab 2: Presets Collection */}
             {imageTab === 'presets' && (
               <div className="space-y-2">
-                <p className="text-[11px] text-[#767680]">Pilih salah satu gambar katalog siap pakai:</p>
+                <p className="text-[11px] text-slate-500">Pilih gambar contoh:</p>
                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                   {presetImages.map((img, idx) => (
-                    <div
+                    <button
                       key={idx}
+                      type="button"
                       onClick={() => {
                         setFormData({ ...formData, image: img.url });
                         setIsUploadedFromGallery(false);
                       }}
-                      className={`relative aspect-square rounded-xl overflow-hidden border-2 cursor-pointer transition-all ${
+                      className={`relative aspect-square rounded-lg overflow-hidden border-2 cursor-pointer ${
                         formData.image === img.url
-                          ? 'border-[#4648d4] ring-2 ring-[#4648d4]/30 scale-105'
-                          : 'border-[#e2e1ec] opacity-75 hover:opacity-100'
+                          ? 'border-indigo-700'
+                          : 'border-slate-200 opacity-80 hover:opacity-100'
                       }`}
                       title={img.name}
                     >
@@ -628,54 +605,51 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                         referrerPolicy="no-referrer"
                       />
                       {formData.image === img.url && (
-                        <div className="absolute inset-0 bg-[#4648d4]/30 flex items-center justify-center">
-                          <CheckCircle2 className="h-4 w-4 text-white drop-shadow-md" />
+                        <div className="absolute inset-0 bg-indigo-700/30 flex items-center justify-center">
+                          <CheckCircle2 className="h-4 w-4 text-white" />
                         </div>
                       )}
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* Tab 3: Custom URL */}
             {imageTab === 'url' && (
-              <div className="space-y-2">
-                <div className="flex gap-2">
-                  <input
-                    type="url"
-                    placeholder="https://example.com/foto-produk.jpg"
-                    value={customImageUrl}
-                    onChange={(e) => setCustomImageUrl(e.target.value)}
-                    className="flex-1 rounded-xl border border-[#d2d1dc] bg-white p-2 text-xs text-[#1b1b23] focus:border-[#4648d4] focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleApplyCustomUrl}
-                    className="rounded-xl bg-[#4648d4] px-3 py-2 text-xs font-bold text-white hover:bg-[#3435ad]"
-                  >
-                    Terapkan
-                  </button>
-                </div>
+              <div className="flex gap-2">
+                <input
+                  type="url"
+                  placeholder="https://contoh.com/foto-produk.jpg"
+                  value={customImageUrl}
+                  onChange={(e) => setCustomImageUrl(e.target.value)}
+                  className="flex-1 rounded-lg border border-slate-300 bg-white p-2 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleApplyCustomUrl}
+                  className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+                >
+                  Pakai
+                </button>
               </div>
             )}
           </div>
 
-          {/* Modal Footer Buttons */}
-          <div className="pt-3 border-t border-[#f3f2fa] flex justify-end gap-2">
+          {/* Footer */}
+          <div className="pt-3 border-t border-slate-200 flex justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-[#e2e1ec] px-4 py-2.5 text-xs font-bold text-[#46464f] hover:bg-[#f3f2fa] transition-colors"
+              className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               Batal
             </button>
             <button
               id="submit-product-btn"
               type="submit"
-              className="rounded-xl bg-[#4648d4] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#3435ad] shadow-xs active:scale-98 transition-all"
+              className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
             >
-              {editingProduct ? 'Simpan Perubahan' : 'Tambah Produk'}
+              {editingProduct ? 'Simpan perubahan' : 'Tambah produk'}
             </button>
           </div>
         </form>
@@ -683,4 +657,3 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
     </div>
   );
 };
-

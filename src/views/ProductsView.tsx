@@ -303,10 +303,12 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                 Simpan
                               </button>
                               <button
+                                type="button"
                                 onClick={() => setQuickRestockId(null)}
-                                className="text-[11px] text-slate-400 px-1 hover:text-slate-700 cursor-pointer"
+                                aria-label="Batal tambah stok"
+                                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer rounded"
                               >
-                                ✕
+                                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
                               </button>
                             </div>
                             <div className="flex items-center gap-1 text-[11px] font-mono">

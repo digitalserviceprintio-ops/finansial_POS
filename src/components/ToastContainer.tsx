@@ -10,7 +10,7 @@ export const ToastContainer: React.FC = () => {
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4">
       {toasts.map((toast) => {
-        let bg = 'bg-white border-[#e2e1ec] text-[#1b1b23]';
+        let bg = 'bg-white border-slate-200 text-slate-900';
         let Icon = CheckCircle2;
         let iconColor = 'text-emerald-600';
 
@@ -19,27 +19,29 @@ export const ToastContainer: React.FC = () => {
           Icon = AlertTriangle;
           iconColor = 'text-amber-600';
         } else if (toast.type === 'error') {
-          bg = 'bg-red-50 border-red-200 text-red-950';
+          bg = 'bg-rose-50 border-rose-200 text-rose-950';
           Icon = AlertCircle;
-          iconColor = 'text-red-600';
+          iconColor = 'text-rose-600';
         } else if (toast.type === 'info') {
-          bg = 'bg-[#ebeaff] border-[#4648d4]/30 text-[#1b1b23]';
+          bg = 'bg-indigo-50 border-indigo-200 text-slate-900';
           Icon = Info;
-          iconColor = 'text-[#4648d4]';
+          iconColor = 'text-indigo-700';
         }
 
         return (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 p-3.5 rounded-2xl border shadow-lg transition-all animate-in slide-in-from-bottom-2 ${bg}`}
+            className={`pointer-events-auto flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl border shadow-sm transition-colors ${bg}`}
           >
-            <div className="flex items-center gap-2.5">
-              <Icon className={`h-5 w-5 shrink-0 ${iconColor}`} />
-              <p className="text-xs font-semibold leading-tight">{toast.message}</p>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Icon className={`h-4 w-4 shrink-0 ${iconColor}`} />
+              <p className="text-xs font-medium leading-snug">{toast.message}</p>
             </div>
             <button
+              type="button"
               onClick={() => dismissToast(toast.id)}
-              className="rounded-lg p-1 text-[#767680] hover:text-[#1b1b23] hover:bg-black/5"
+              aria-label="Tutup pesan"
+              className="rounded-lg p-1 text-slate-500 hover:text-slate-900 hover:bg-slate-900/5 transition-colors cursor-pointer shrink-0"
             >
               <X className="h-3.5 w-3.5" />
             </button>

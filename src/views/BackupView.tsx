@@ -6,19 +6,11 @@ import {
   CheckCircle2,
   AlertTriangle,
   FileJson,
-  Calendar,
-  Clock,
   ShieldCheck,
-  RotateCcw,
   Copy,
   Check,
-  Layers,
   Package,
   ShoppingCart,
-  Receipt,
-  Users,
-  Eye,
-  Trash2,
   HelpCircle,
   Cloud,
 } from 'lucide-react';
@@ -50,16 +42,19 @@ export const BackupView: React.FC = () => {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Financial calculations
   const totalRevenue = transactions.reduce((sum, t) => sum + (t.total || 0), 0);
   const totalExpenseAmount = expenses.reduce((sum, e) => sum + (e.amount || 0), 0);
 
-  // Handle Export Full Backup
   const handleDownloadFullBackup = () => {
     const backupObj = exportBackupJson();
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupObj, null, 2));
+    const dataStr =
+      'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupObj, null, 2));
     const now = new Date();
-    const timestampStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+    const timestampStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(
+      now.getDate()
+    ).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(
+      now.getMinutes()
+    ).padStart(2, '0')}`;
     const filename = `DelPOS_Backup_${storeProfile.name.replace(/\s+/g, '_')}_${timestampStr}.json`;
 
     const downloadAnchor = document.createElement('a');
@@ -69,10 +64,9 @@ export const BackupView: React.FC = () => {
     downloadAnchor.click();
     downloadAnchor.remove();
 
-    showToast(`✅ File cadangan "${filename}" berhasil diunduh!`, 'success');
+    showToast(`File cadangan "${filename}" berhasil diunduh.`, 'success');
   };
 
-  // Handle Export Transactions Only
   const handleDownloadTransactionsOnly = () => {
     const backupObj = {
       app: 'DelPOS',
@@ -82,9 +76,9 @@ export const BackupView: React.FC = () => {
       store: storeProfile,
       summary: {
         totalTransactions: transactions.length,
-        totalRevenue: totalRevenue,
+        totalRevenue,
         totalExpenses: expenses.length,
-        totalExpenseAmount: totalExpenseAmount,
+        totalExpenseAmount,
       },
       data: {
         transactions,
@@ -92,7 +86,8 @@ export const BackupView: React.FC = () => {
       },
     };
 
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupObj, null, 2));
+    const dataStr =
+      'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupObj, null, 2));
     const now = new Date();
     const filename = `DelPOS_Transaksi_${now.toISOString().slice(0, 10)}.json`;
 
@@ -103,10 +98,9 @@ export const BackupView: React.FC = () => {
     downloadAnchor.click();
     downloadAnchor.remove();
 
-    showToast('✅ Cadangan data transaksi berhasil diunduh!', 'success');
+    showToast('Cadangan transaksi dan pengeluaran berhasil diunduh.', 'success');
   };
 
-  // Handle Export Products Only
   const handleDownloadProductsOnly = () => {
     const backupObj = {
       app: 'DelPOS',
@@ -124,9 +118,10 @@ export const BackupView: React.FC = () => {
       },
     };
 
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupObj, null, 2));
+    const dataStr =
+      'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupObj, null, 2));
     const now = new Date();
-    const filename = `DelPOS_MasterProduk_${now.toISOString().slice(0, 10)}.json`;
+    const filename = `DelPOS_DaftarProduk_${now.toISOString().slice(0, 10)}.json`;
 
     const downloadAnchor = document.createElement('a');
     downloadAnchor.setAttribute('href', dataStr);
@@ -135,19 +130,17 @@ export const BackupView: React.FC = () => {
     downloadAnchor.click();
     downloadAnchor.remove();
 
-    showToast('✅ Cadangan master produk & katalog berhasil diunduh!', 'success');
+    showToast('Cadangan daftar produk dan kategori berhasil diunduh.', 'success');
   };
 
-  // Handle Copy JSON string
   const handleCopyJson = () => {
     const backupObj = exportBackupJson();
     navigator.clipboard.writeText(JSON.stringify(backupObj, null, 2));
     setCopied(true);
-    showToast('JSON cadangan disalin ke clipboard!', 'success');
+    showToast('Isi cadangan disalin ke papan klip.', 'success');
     setTimeout(() => setCopied(false), 2500);
   };
 
-  // Handle File Selection
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -165,13 +158,15 @@ export const BackupView: React.FC = () => {
         const text = event.target?.result as string;
         const parsed = JSON.parse(text);
 
-        // Basic validation
-        if (!parsed || typeof parsed !== 'object' || (!parsed.data && !parsed.products && !parsed.transactions)) {
-          setParseError('Format file tidak valid. Pastikan file adalah format JSON cadangan DelPOS.');
+        if (
+          !parsed ||
+          typeof parsed !== 'object' ||
+          (!parsed.data && !parsed.products && !parsed.transactions)
+        ) {
+          setParseError('Format file belum sesuai. Pastikan memilih file cadangan JSON dari DelPOS.');
           return;
         }
 
-        // Normalize if old format or partial format
         const normalizedData: BackupData = {
           app: parsed.app || 'DelPOS',
           version: parsed.version || '1.2.0',
@@ -184,8 +179,11 @@ export const BackupView: React.FC = () => {
             totalTransactions: parsed.data?.transactions?.length || parsed.transactions?.length || 0,
             totalExpenses: parsed.data?.expenses?.length || parsed.expenses?.length || 0,
             totalCustomers: parsed.data?.customers?.length || parsed.customers?.length || 0,
-            totalRevenue: parsed.data?.transactions?.reduce((sum: number, t: any) => sum + (t.total || 0), 0) || 0,
-            totalExpenseAmount: parsed.data?.expenses?.reduce((sum: number, e: any) => sum + (e.amount || 0), 0) || 0,
+            totalRevenue:
+              parsed.data?.transactions?.reduce((sum: number, t: any) => sum + (t.total || 0), 0) ||
+              0,
+            totalExpenseAmount:
+              parsed.data?.expenses?.reduce((sum: number, e: any) => sum + (e.amount || 0), 0) || 0,
           },
           data: {
             products: parsed.data?.products || parsed.products || [],
@@ -199,13 +197,12 @@ export const BackupView: React.FC = () => {
         setParsedBackup(normalizedData);
         setIsConfirmModalOpen(true);
       } catch (err: any) {
-        setParseError('Gagal membaca file JSON: ' + (err.message || 'File rusak atau bukan JSON valid.'));
+        setParseError('File JSON gagal dibaca. ' + (err.message || 'Pastikan file tidak rusak.'));
       }
     };
     reader.readAsText(file);
   };
 
-  // Drag & drop handlers
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
   };
@@ -218,7 +215,6 @@ export const BackupView: React.FC = () => {
     }
   };
 
-  // Execute Restore
   const handleExecuteRestore = () => {
     if (!parsedBackup) return;
 
@@ -232,408 +228,356 @@ export const BackupView: React.FC = () => {
   };
 
   return (
-    <div id="backup-view" className="space-y-6 max-w-5xl mx-auto pb-20 lg:pb-0 animate-in fade-in duration-150">
-      {/* Top Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-white p-5 rounded-2xl border border-[#e2e1ec] shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ebeaff] text-[#4648d4] shadow-2xs">
-            <HardDrive className="h-5 w-5" />
-          </div>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#1b1b23] tracking-tight">
-              Cadangan & Pemulihan Data (Backup JSON)
-            </h1>
-            <p className="text-xs text-[#767680] mt-0.5">
-              Simpan salinan cadangan transaksi, produk, dan laporan keuangan ke file JSON offline secara aman
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handleDownloadFullBackup}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#4648d4] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#3435ad] shadow-xs transition-all active:scale-98"
-          >
-            <Download className="h-4 w-4" />
-            <span>Unduh Cadangan Lengkap</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Summary Statistics of Stored Data */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#767680]">Total Transaksi</span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-              <ShoppingCart className="h-3.5 w-3.5" />
-            </div>
-          </div>
-          <p className="mt-2 text-xl font-extrabold text-[#1b1b23]">{transactions.length} Data</p>
-          <p className="text-[11px] text-emerald-700 font-semibold mt-0.5">{formatCurrency(totalRevenue)}</p>
-        </div>
-
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#767680]">Katalog & Menu</span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-50 text-purple-700">
-              <Package className="h-3.5 w-3.5" />
-            </div>
-          </div>
-          <p className="mt-2 text-xl font-extrabold text-[#1b1b23]">{products.length} Produk</p>
-          <p className="text-[11px] text-[#767680] mt-0.5">{categories.length} Kategori aktif</p>
-        </div>
-
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#767680]">Pengeluaran / Beban</span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
-              <Receipt className="h-3.5 w-3.5" />
-            </div>
-          </div>
-          <p className="mt-2 text-xl font-extrabold text-[#1b1b23]">{expenses.length} Catatan</p>
-          <p className="text-[11px] text-amber-800 font-semibold mt-0.5">{formatCurrency(totalExpenseAmount)}</p>
-        </div>
-
-        <div className="rounded-2xl border border-[#e2e1ec] bg-white p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#767680]">Status Penyimpanan</span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#ebeaff] text-[#4648d4]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-            </div>
-          </div>
-          <p className="mt-2 text-sm font-extrabold text-emerald-700 flex items-center gap-1">
-            <CheckCircle2 className="h-4 w-4" />
-            <span>Tersinkron Lokal</span>
+    <div id="backup-view" className="space-y-5 max-w-5xl mx-auto pb-20 lg:pb-0">
+      {/* Page Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            Cadangkan & Pulihkan Data
+          </h1>
+          <p className="text-xs text-slate-500 mt-1">
+            Simpan salinan data transaksi, produk, dan pengeluaran supaya tetap aman saat ganti perangkat.
           </p>
-          <p className="text-[11px] text-[#767680] mt-0.5">Format JSON Terstandar</p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleDownloadFullBackup}
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+        >
+          <Download className="h-3.5 w-3.5" />
+          <span>Unduh Cadangan</span>
+        </button>
+      </div>
+
+      {/* Stored Data Summary */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-medium text-slate-500">Transaksi</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+            {transactions.length}
+          </p>
+          <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+            {formatCurrency(totalRevenue)}
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-medium text-slate-500">Produk</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+            {products.length}
+          </p>
+          <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+            {categories.length} kategori · {customers.length} pelanggan
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-medium text-slate-500">Pengeluaran</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+            {expenses.length}
+          </p>
+          <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+            {formatCurrency(totalExpenseAmount)}
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-medium text-slate-500">Penyimpanan</p>
+          <p className="mt-1.5 text-sm font-semibold text-emerald-700 flex items-center gap-1.5">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <span>Tersimpan di perangkat</span>
+          </p>
+          <p className="text-[11px] text-slate-500 mt-0.5">Format file JSON</p>
         </div>
       </div>
 
-      {/* Subtab Navigation Pills */}
-      <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[#f0effb] border border-[#e2e1ec] max-w-lg">
+      {/* Segmented Control */}
+      <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200">
         <button
           id="tab-auto-backup"
           type="button"
           onClick={() => setActiveSubTab('auto')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
+          className={`inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeSubTab === 'auto'
-              ? 'bg-white text-[#4648d4] shadow-xs'
-              : 'text-[#767680] hover:text-[#1b1b23]'
+              ? 'bg-white text-slate-900 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <Cloud className="h-4 w-4" />
-          <span>Jadwal Otomatis & Cloud</span>
-          <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[#ebeaff] text-[#4648d4]">
-            Auto
-          </span>
+          <Cloud className="h-3.5 w-3.5" />
+          <span>Jadwal otomatis</span>
         </button>
 
         <button
           id="tab-manual-backup"
           type="button"
           onClick={() => setActiveSubTab('manual')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
+          className={`inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeSubTab === 'manual'
-              ? 'bg-white text-[#4648d4] shadow-xs'
-              : 'text-[#767680] hover:text-[#1b1b23]'
+              ? 'bg-white text-slate-900 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <HardDrive className="h-4 w-4" />
-          <span>Ekspor & Pulihkan JSON</span>
+          <HardDrive className="h-3.5 w-3.5" />
+          <span>Unduh & pulihkan file</span>
         </button>
       </div>
 
-      {/* SUBTAB 1: JADWAL OTOMATIS & GOOGLE DRIVE */}
-      {activeSubTab === 'auto' && (
-        <div className="animate-in fade-in duration-150">
-          <ScheduledBackupCard />
-        </div>
-      )}
+      {/* Subtab 1 */}
+      {activeSubTab === 'auto' && <ScheduledBackupCard />}
 
-      {/* SUBTAB 2: EKSPOR & PEMULIHAN MANUAL (JSON) */}
+      {/* Subtab 2 */}
       {activeSubTab === 'manual' && (
-        <div className="space-y-6 animate-in fade-in duration-150">
-          {/* Main Grid: Backup Export & Restore Import */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* ========================================================= */}
-        {/* CARD 1: EKSPOR & UNDUH CADANGAN */}
-        {/* ========================================================= */}
-        <div className="bg-white rounded-3xl border border-[#e2e1ec] p-6 shadow-xs flex flex-col justify-between space-y-5">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2.5 pb-3 border-b border-[#f3f2fa]">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                <Download className="h-4 w-4" />
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* Export */}
+            <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
+                <div className="pb-3 border-b border-slate-100">
+                  <h2 className="text-sm font-semibold text-slate-900">Simpan file cadangan</h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Pilih bagian data yang ingin diunduh ke komputer atau HP.
+                  </p>
+                </div>
+
+                <div className="divide-y divide-slate-100">
+                  <button
+                    id="btn-backup-full"
+                    type="button"
+                    onClick={handleDownloadFullBackup}
+                    className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700 shrink-0">
+                        <FileJson className="h-4.5 w-4.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-slate-900">Semua data (.JSON)</p>
+                        <p className="text-[11px] text-slate-500 tabular-nums">
+                          {transactions.length} transaksi · {products.length} produk · {expenses.length} pengeluaran
+                        </p>
+                      </div>
+                    </div>
+                    <Download className="h-4 w-4 text-slate-400 shrink-0" />
+                  </button>
+
+                  <button
+                    id="btn-backup-transactions"
+                    type="button"
+                    onClick={handleDownloadTransactionsOnly}
+                    className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                        <ShoppingCart className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-slate-900">Transaksi & pengeluaran saja</p>
+                        <p className="text-[11px] text-slate-500">Untuk arsip penjualan dan laporan bulanan</p>
+                      </div>
+                    </div>
+                    <Download className="h-4 w-4 text-slate-400 shrink-0" />
+                  </button>
+
+                  <button
+                    id="btn-backup-products"
+                    type="button"
+                    onClick={handleDownloadProductsOnly}
+                    className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                        <Package className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-slate-900">Daftar produk & kategori</p>
+                        <p className="text-[11px] text-slate-500">Untuk menyimpan SKU, harga, dan stok</p>
+                      </div>
+                    </div>
+                    <Download className="h-4 w-4 text-slate-400 shrink-0" />
+                  </button>
+                </div>
               </div>
-              <div>
-                <h3 className="text-sm font-extrabold text-[#1b1b23]">Ekspor File Cadangan JSON</h3>
-                <p className="text-[11px] text-[#767680]">Simpan data keuangan ke memori laptop/HP Anda</p>
+
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <span className="text-[11px] text-slate-500">Butuh teks mentahnya?</span>
+                <button
+                  type="button"
+                  onClick={handleCopyJson}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 hover:underline cursor-pointer"
+                >
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  <span>{copied ? 'Sudah disalin' : 'Salin JSON'}</span>
+                </button>
               </div>
             </div>
 
-            <p className="text-xs text-[#46464f] leading-relaxed">
-              Unduh salinan cadangan lengkap yang mencakup seluruh riwayat transaksi penjualan, arus kas pengeluaran, daftar produk, kategori, data pelanggan, dan profil toko.
-            </p>
+            {/* Restore */}
+            <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
+                <div className="pb-3 border-b border-slate-100">
+                  <h2 className="text-sm font-semibold text-slate-900">Pulihkan dari file</h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Unggah file cadangan JSON untuk mengganti atau menggabungkan data.
+                  </p>
+                </div>
 
-            <div className="space-y-2.5">
-              {/* Option 1: Full Backup */}
-              <button
-                id="btn-backup-full"
-                onClick={handleDownloadFullBackup}
-                className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-[#d8d6fc] bg-[#ebeaff]/40 hover:bg-[#ebeaff] transition-all text-left group"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4648d4] text-white">
-                    <FileJson className="h-5 w-5" />
+                <div
+                  onDragOver={handleDragOver}
+                  onDrop={handleDrop}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="border border-dashed border-slate-300 hover:border-indigo-500 hover:bg-slate-50 rounded-xl p-8 text-center cursor-pointer transition-colors space-y-2"
+                >
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+                    <Upload className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[#1b1b23] group-hover:text-[#4648d4]">
-                      Cadangan Lengkap Keseluruhan (.JSON)
-                    </h4>
-                    <p className="text-[10px] text-[#767680]">
-                      {transactions.length} Trx • {products.length} Produk • {expenses.length} Pengeluaran
+                    <p className="text-xs font-semibold text-slate-900">
+                      Pilih file <span className="text-indigo-700">.JSON</span> atau seret ke kotak ini
+                    </p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      Isi file akan diperiksa dulu sebelum diterapkan.
                     </p>
                   </div>
                 </div>
-                <Download className="h-4 w-4 text-[#4648d4]" />
-              </button>
 
-              {/* Option 2: Transactions Only */}
-              <button
-                id="btn-backup-transactions"
-                onClick={handleDownloadTransactionsOnly}
-                className="w-full flex items-center justify-between p-3 rounded-2xl border border-[#e2e1ec] bg-[#fcf8ff] hover:bg-[#f3f2fa] transition-all text-left group"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800">
-                    <ShoppingCart className="h-4 w-4" />
+                {parseError && (
+                  <div className="flex items-start gap-2 rounded-lg bg-red-50 border border-red-200 p-3 text-xs text-red-700">
+                    <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+                    <span>{parseError}</span>
                   </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-[#1b1b23]">
-                      Cadangan Transaksi & Keuangan Saja
-                    </h4>
-                    <p className="text-[10px] text-[#767680]">Khusus pembukuan kas & laporan penjualan</p>
-                  </div>
-                </div>
-                <Download className="h-4 w-4 text-[#767680] group-hover:text-[#1b1b23]" />
-              </button>
+                )}
+              </div>
 
-              {/* Option 3: Products Only */}
-              <button
-                id="btn-backup-products"
-                onClick={handleDownloadProductsOnly}
-                className="w-full flex items-center justify-between p-3 rounded-2xl border border-[#e2e1ec] bg-[#fcf8ff] hover:bg-[#f3f2fa] transition-all text-left group"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-100 text-purple-800">
-                    <Package className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-[#1b1b23]">
-                      Cadangan Master Produk & Kategori Saja
-                    </h4>
-                    <p className="text-[10px] text-[#767680]">Khusus data SKU, harga, dan level stok</p>
-                  </div>
-                </div>
-                <Download className="h-4 w-4 text-[#767680] group-hover:text-[#1b1b23]" />
-              </button>
+              <div className="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-slate-500">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <span>Anda akan diminta konfirmasi sebelum data diubah.</span>
+              </div>
             </div>
           </div>
 
-          {/* Copy JSON payload */}
-          <div className="pt-3 border-t border-[#f3f2fa] flex items-center justify-between">
-            <span className="text-[11px] text-[#767680]">Perlu teks raw JSON?</span>
-            <button
-              onClick={handleCopyJson}
-              className="flex items-center gap-1.5 text-xs font-bold text-[#4648d4] hover:underline"
-            >
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-              <span>{copied ? 'Tersalin' : 'Salin JSON ke Clipboard'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* ========================================================= */}
-        {/* CARD 2: IMPOR & PULIHKAN DARI FILE JSON */}
-        {/* ========================================================= */}
-        <div className="bg-white rounded-3xl border border-[#e2e1ec] p-6 shadow-xs flex flex-col justify-between space-y-5">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2.5 pb-3 border-b border-[#f3f2fa]">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-50 text-purple-700">
-                <Upload className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="text-sm font-extrabold text-[#1b1b23]">Pulihkan Data (Restore JSON)</h3>
-                <p className="text-[11px] text-[#767680]">Unggah file cadangan yang telah disimpan sebelumnya</p>
-              </div>
-            </div>
-
-            <p className="text-xs text-[#46464f] leading-relaxed">
-              Pulihkan data kasir dan pembukuan Anda dari file JSON cadangan. Anda dapat memilih untuk menimpa semua data atau menggabungkannya dengan data yang ada saat ini.
-            </p>
-
-            {/* Drag and Drop Zone */}
-            <div
-              onDragOver={handleDragOver}
-              onDrop={handleDrop}
-              onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-[#d2d1dc] hover:border-[#4648d4] hover:bg-[#fcf8ff] rounded-2xl p-6 text-center cursor-pointer transition-all space-y-2 group"
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".json,application/json"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ebeaff] text-[#4648d4] group-hover:scale-105 transition-transform">
-                <Upload className="h-6 w-6" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-[#1b1b23]">
-                  Klik untuk pilih file <span className="text-[#4648d4]">.JSON</span> atau drag & drop ke sini
-                </p>
-                <p className="text-[10px] text-[#767680] mt-0.5">
-                  Mendukung file cadangan resmi DelPOS & microdata2r
-                </p>
-              </div>
-            </div>
-
-            {/* Error Message if parsing failed */}
-            {parseError && (
-              <div className="flex items-center gap-2 rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700">
-                <AlertTriangle className="h-4 w-4 shrink-0" />
-                <span>{parseError}</span>
-              </div>
-            )}
-          </div>
-
-          <div className="pt-3 border-t border-[#f3f2fa] flex items-center justify-between text-[11px] text-[#767680]">
-            <span className="flex items-center gap-1">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-              <span>Pemeriksaan integritas skema data otomatis</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Safety & Guidelines Info Banner */}
-      <div className="bg-[#fcf8ff] p-5 rounded-3xl border border-[#d8d6fc] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ebeaff] text-[#4648d4] shrink-0">
-            <HelpCircle className="h-5 w-5" />
-          </div>
-          <div>
-            <h4 className="text-xs font-bold text-[#1b1b23]">Tips Manajemen Salinan Cadangan</h4>
-            <p className="text-[11px] text-[#767680]">
-              Disarankan melakukan cadangan data secara berkala (misal setiap akhir minggu atau tutup buku bulanan) dan menyimpan file cadangan di Google Drive atau flashdisk pribadi.
+          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex items-start gap-3">
+            <HelpCircle className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Sebaiknya simpan cadangan setiap akhir minggu atau setelah tutup buku bulanan, lalu
+              taruh salinannya di Google Drive atau penyimpanan eksternal supaya mudah dicari bila perlu.
             </p>
           </div>
         </div>
-      </div>
-      </div>
       )}
 
-      {/* ========================================================= */}
-      {/* RESTORE CONFIRMATION MODAL */}
-      {/* ========================================================= */}
+      {/* Restore Confirmation Modal */}
       {isConfirmModalOpen && parsedBackup && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl border border-[#e2e1ec] space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
+          <div className="w-full max-w-lg rounded-xl bg-white p-6 border border-slate-200 space-y-5">
             <div className="flex items-start gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ebeaff] text-[#4648d4] shrink-0">
-                <FileJson className="h-6 w-6" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700 shrink-0">
+                <FileJson className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-[#1b1b23]">
-                  Konfirmasi Pemulihan Data Cadangan
-                </h3>
-                <p className="text-xs text-[#767680]">
-                  Rincian data yang terbaca dari file cadangan yang dipilih:
+                <h3 className="text-base font-bold text-slate-900">Konfirmasi pemulihan data</h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Cek ringkasan isi file {selectedFile ? `"${selectedFile.name}"` : ''} sebelum melanjutkan.
                 </p>
               </div>
             </div>
 
-            {/* Backup Content Preview Box */}
-            <div className="rounded-2xl border border-[#e2e1ec] bg-[#fcf8ff] p-4 space-y-2.5 text-xs">
-              <div className="flex items-center justify-between border-b border-[#e2e1ec] pb-2">
-                <span className="text-[#767680]">Nama Toko Cadangan:</span>
-                <strong className="text-[#1b1b23]">{parsedBackup.store?.name || storeProfile.name}</strong>
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-3 text-xs">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span className="text-slate-500">Nama toko</span>
+                <strong className="font-semibold text-slate-900">
+                  {parsedBackup.store?.name || storeProfile.name}
+                </strong>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#767680]">Waktu Dibuat:</span>
-                <span className="font-mono text-[#1b1b23]">
+                <span className="text-slate-500">Dibuat pada</span>
+                <span className="font-mono text-slate-700 tabular-nums">
                   {new Date(parsedBackup.exportedAt || Date.now()).toLocaleString('id-ID')}
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#e2e1ec]">
-                <div className="bg-white p-2.5 rounded-xl border border-[#e2e1ec]">
-                  <span className="text-[10px] text-[#767680] block">Transaksi</span>
-                  <strong className="text-sm text-[#1b1b23]">
-                    {parsedBackup.data?.transactions?.length || 0} Trx
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200">
+                <div>
+                  <span className="text-[11px] text-slate-500 block">Transaksi</span>
+                  <strong className="text-sm font-semibold text-slate-900 tabular-nums">
+                    {parsedBackup.data?.transactions?.length || 0}
                   </strong>
                 </div>
-                <div className="bg-white p-2.5 rounded-xl border border-[#e2e1ec]">
-                  <span className="text-[10px] text-[#767680] block">Produk / Menu</span>
-                  <strong className="text-sm text-[#1b1b23]">
-                    {parsedBackup.data?.products?.length || 0} Item
+                <div>
+                  <span className="text-[11px] text-slate-500 block">Produk</span>
+                  <strong className="text-sm font-semibold text-slate-900 tabular-nums">
+                    {parsedBackup.data?.products?.length || 0}
                   </strong>
                 </div>
-                <div className="bg-white p-2.5 rounded-xl border border-[#e2e1ec]">
-                  <span className="text-[10px] text-[#767680] block">Kategori</span>
-                  <strong className="text-sm text-[#1b1b23]">
-                    {parsedBackup.data?.categories?.length || 0} Kategori
+                <div>
+                  <span className="text-[11px] text-slate-500 block">Kategori</span>
+                  <strong className="text-sm font-semibold text-slate-900 tabular-nums">
+                    {parsedBackup.data?.categories?.length || 0}
                   </strong>
                 </div>
-                <div className="bg-white p-2.5 rounded-xl border border-[#e2e1ec]">
-                  <span className="text-[10px] text-[#767680] block">Pengeluaran</span>
-                  <strong className="text-sm text-[#1b1b23]">
-                    {parsedBackup.data?.expenses?.length || 0} Catatan
+                <div>
+                  <span className="text-[11px] text-slate-500 block">Pengeluaran</span>
+                  <strong className="text-sm font-semibold text-slate-900 tabular-nums">
+                    {parsedBackup.data?.expenses?.length || 0}
                   </strong>
                 </div>
               </div>
             </div>
 
-            {/* Restore Mode Options */}
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-[#1b1b23]">Pilih Metode Pemulihan:</label>
+              <label className="block text-xs font-semibold text-slate-900">Cara memulihkan</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div
+                <button
+                  type="button"
                   onClick={() => setRestoreMode('replace')}
-                  className={`p-3 rounded-2xl border cursor-pointer transition-all ${
+                  className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                     restoreMode === 'replace'
-                      ? 'border-[#4648d4] bg-[#ebeaff] shadow-2xs'
-                      : 'border-[#e2e1ec] bg-white hover:bg-[#fcf8ff]'
+                      ? 'border-indigo-600 bg-indigo-50/60'
+                      : 'border-slate-200 bg-white hover:bg-slate-50'
                   }`}
                 >
-                  <strong className="text-xs font-bold text-[#1b1b23] block">Timpa Data Lama</strong>
-                  <span className="text-[10px] text-[#767680] mt-0.5 block">
-                    Gantikan seluruh data saat ini dengan data cadangan ini secara bersih.
+                  <strong className="text-xs font-semibold text-slate-900 block">
+                    Ganti semua data
+                  </strong>
+                  <span className="text-[11px] text-slate-500 mt-0.5 block">
+                    Data saat ini akan diganti dengan isi file cadangan.
                   </span>
-                </div>
+                </button>
 
-                <div
+                <button
+                  type="button"
                   onClick={() => setRestoreMode('merge')}
-                  className={`p-3 rounded-2xl border cursor-pointer transition-all ${
+                  className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                     restoreMode === 'merge'
-                      ? 'border-[#4648d4] bg-[#ebeaff] shadow-2xs'
-                      : 'border-[#e2e1ec] bg-white hover:bg-[#fcf8ff]'
+                      ? 'border-indigo-600 bg-indigo-50/60'
+                      : 'border-slate-200 bg-white hover:bg-slate-50'
                   }`}
                 >
-                  <strong className="text-xs font-bold text-[#1b1b23] block">Gabungkan Data (Merge)</strong>
-                  <span className="text-[10px] text-[#767680] mt-0.5 block">
-                    Tambahkan item baru tanpa menghapus data yang ada sekarang.
+                  <strong className="text-xs font-semibold text-slate-900 block">
+                    Gabungkan data
+                  </strong>
+                  <span className="text-[11px] text-slate-500 mt-0.5 block">
+                    Tambahkan data baru tanpa menghapus yang sudah ada.
                   </span>
-                </div>
+                </button>
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex items-center justify-end gap-2.5 pt-2">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
               <button
                 type="button"
                 onClick={() => setIsConfirmModalOpen(false)}
-                className="px-4 py-2.5 text-xs font-bold text-[#767680] hover:text-[#1b1b23] transition-colors"
+                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
               >
                 Batal
               </button>
@@ -641,10 +585,10 @@ export const BackupView: React.FC = () => {
                 id="btn-confirm-restore"
                 type="button"
                 onClick={handleExecuteRestore}
-                className="flex items-center gap-2 rounded-xl bg-[#4648d4] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#3435ad] transition-all"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors cursor-pointer"
               >
-                <CheckCircle2 className="h-4 w-4" />
-                <span>Mulai Pulihkan Sekarang</span>
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                <span>Pulihkan Data</span>
               </button>
             </div>
           </div>

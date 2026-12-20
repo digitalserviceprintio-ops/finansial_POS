@@ -100,7 +100,7 @@ export const POSView: React.FC = () => {
       recognition.onstart = () => {
         setIsListening(true);
         setVoiceTranscript('');
-        showToast('🎙️ Mendengarkan suara... Ucapkan nama produk', 'info');
+        showToast('Mendengarkan suara. Sebutkan nama produk.', 'info');
       };
 
       recognition.onresult = (event: any) => {
@@ -346,10 +346,11 @@ export const POSView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setPosSearchQuery('')}
-                    className="p-1 text-xs text-slate-400 hover:text-slate-700 cursor-pointer rounded hover:bg-slate-200/60"
+                    className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer rounded hover:bg-slate-200/60"
                     title="Hapus pencarian"
+                    aria-label="Hapus pencarian"
                   >
-                    ✕
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
                   </button>
                 )}
                 <button

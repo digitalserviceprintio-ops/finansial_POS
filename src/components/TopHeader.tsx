@@ -90,14 +90,14 @@ export const TopHeader: React.FC = () => {
     <>
       <header
         id="top-header"
-        className="sticky top-0 z-30 flex h-16 w-full items-center justify-between gap-4 border-b border-slate-200 bg-white px-3 sm:px-4 md:px-6"
+        className="sticky top-0 z-30 flex h-16 w-full items-center justify-between gap-4 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl px-3 sm:px-4 md:px-6 dark:border-slate-800/80 dark:bg-slate-900/80 transition-colors duration-200"
       >
         {/* Left section: Toggle & Brand */}
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <button
             id="toggle-sidebar-btn"
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors focus:outline-none cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white transition-colors focus:outline-none cursor-pointer"
             title="Buka / Tutup Menu"
           >
             <Menu className="h-5 w-5" />
@@ -105,15 +105,15 @@ export const TopHeader: React.FC = () => {
 
           <div className="flex items-center gap-2.5 min-w-0">
             <DelPOSLogo variant="compact" size="md" showPoweredBy={false} />
-            <div className="hidden lg:block h-5 w-px bg-slate-200 shrink-0" />
+            <div className="hidden lg:block h-5 w-px bg-slate-200 dark:bg-slate-700 shrink-0" />
             <div className="hidden sm:flex items-center gap-2 text-xs min-w-0">
-              <span className="font-semibold text-slate-900 truncate max-w-[140px] md:max-w-[200px]">
+              <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[140px] md:max-w-[200px]">
                 {storeProfile.name}
               </span>
               {storeProfile.branch && (
                 <>
-                  <span aria-hidden="true" className="text-slate-300">/</span>
-                  <span className="text-slate-500 truncate max-w-[140px]">
+                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">/</span>
+                  <span className="text-slate-500 dark:text-slate-400 truncate max-w-[140px]">
                     {storeProfile.branch}
                   </span>
                 </>
@@ -128,9 +128,9 @@ export const TopHeader: React.FC = () => {
           <DigitalClockAndCalendar />
 
           {/* Active Cashier Metadata (Desktop, unboxed) */}
-          <div className="hidden xl:flex items-center gap-1.5 pl-2 border-l border-slate-200 text-xs text-slate-500 whitespace-nowrap shrink-0">
+          <div className="hidden xl:flex items-center gap-1.5 pl-2 border-l border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
             <span>Kasir</span>
-            <span className="font-semibold text-slate-900">{cashierName}</span>
+            <span className="font-semibold text-slate-900 dark:text-slate-100">{cashierName}</span>
           </div>
 
           {/* In-App Notifications Center Popover */}
@@ -141,7 +141,7 @@ export const TopHeader: React.FC = () => {
                     setShowNotifications(!showNotifications);
                     setShowProfileMenu(false);
                   }}
-                  className="relative flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors focus:outline-none cursor-pointer"
+                  className="relative flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white transition-colors focus:outline-none cursor-pointer"
                   title="Notifikasi Stok & Sistem"
                 >
                   <Bell className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
@@ -369,13 +369,13 @@ export const TopHeader: React.FC = () => {
                     setShowProfileMenu(!showProfileMenu);
                     setShowNotifications(false);
                   }}
-                  className="flex items-center gap-2 rounded-lg p-1.5 hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="flex items-center gap-2 rounded-lg p-1.5 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <div className="hidden md:flex flex-col text-right">
-                    <span className="text-xs font-semibold text-slate-900 leading-none max-w-[120px] lg:max-w-[150px] truncate">
+                    <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-none max-w-[120px] lg:max-w-[150px] truncate">
                       {currentUser?.fullName || storeProfile.owner}
                     </span>
-                    <span className="text-[11px] text-slate-500 leading-none mt-1">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 leading-none mt-1">
                       {currentUser?.role === 'cashier' ? 'Kasir' : 'Pemilik'}
                     </span>
                   </div>

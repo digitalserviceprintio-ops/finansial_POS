@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="light">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -69,8 +69,20 @@
         }, true);
       })();
     </script>
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('delpos_theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#F6F7F9] text-[#0F172A] antialiased selection:bg-[#3730A3] selection:text-white">
+  <body class="bg-[#F6F7F9] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-[#3730A3] selection:text-white transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

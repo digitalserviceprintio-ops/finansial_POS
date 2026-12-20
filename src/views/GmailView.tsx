@@ -6,19 +6,16 @@ import {
   Search,
   CheckCircle2,
   AlertCircle,
-  Clock,
-  User,
   FileText,
   Trash2,
   Inbox,
   LogOut,
   ExternalLink,
   Receipt,
-  Sparkles,
   Info,
   ShieldCheck,
   ChevronRight,
-  Filter,
+  X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
@@ -35,7 +32,6 @@ import {
   GmailProfileStats,
   GmailMessageSummary,
 } from '../utils/gmailService';
-import { Transaction } from '../types';
 
 export const GmailView: React.FC = () => {
   const { transactions, storeProfile, formatCurrency, showToast } = useApp();
@@ -63,14 +59,14 @@ export const GmailView: React.FC = () => {
   const [selectedTransactionId, setSelectedTransactionId] = useState<string>('');
   const [isSending, setIsSending] = useState<boolean>(false);
 
-  // Mandatory Confirmation Dialog for sending email (Workspace skill requirement)
+  // Mandatory Confirmation Dialog for sending/trashing/disconnecting
   const [confirmModal, setConfirmModal] = useState<{
     isOpen: boolean;
     title: string;
     description: string;
     actionType: 'send' | 'trash' | 'disconnect';
     targetId?: string;
-    payload?: any;
+    payload?: unknown;
   }>({
     isOpen: false,
     title: '',
@@ -78,7 +74,6 @@ export const GmailView: React.FC = () => {
     actionType: 'send',
   });
 
-  // Subscribe to Gmail auth state changes
   useEffect(() => {
     const unsubscribe = subscribeToGmailAuth((user, connected) => {
       setCurrentUser(user);
@@ -110,7 +105,6 @@ export const GmailView: React.FC = () => {
   const loadMessages = async (folder = activeFolder, query = searchQuery) => {
     setIsLoadingMessages(true);
     try {
-      let q = query;
       let labelIds: string[] | undefined = undefined;
       if (folder === 'INBOX') {
         labelIds = ['INBOX'];
@@ -119,13 +113,13 @@ export const GmailView: React.FC = () => {
       }
 
       const res = await listGmailMessages({
-        query: q || undefined,
+        query: query || undefined,
         labelIds,
         maxResults: 12,
       });
       setMessages(res.messages);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Gagal memuat pesan';
+      const msg = err instanceof Error ? err.message : 'Gagal memuat pesan.';
       showToast(msg, 'error');
     } finally {
       setIsLoadingMessages(false);
@@ -137,13 +131,16 @@ export const GmailView: React.FC = () => {
     try {
       const res = await connectGmail();
       if (res.success && res.user) {
-        showToast(`Berhasil terhubung ke akun Gmail: ${res.user.email}`, 'success');
+        showToast(`Terhubung ke Gmail: ${res.user.email}`, 'success');
       } else if (!res.cancelled) {
         showToast(res.error || 'Gagal menghubungkan ke Gmail.', 'warning');
       }
     } catch (err: unknown) {
       console.warn('Google auth handling notice:', err);
-      showToast('Otorisasi Google terhenti. Silakan coba lagi atau buka aplikasi di Tab Baru jika browser membatasi iframe.', 'warning');
+      showToast(
+        'Proses masuk Google terhenti. Coba lagi atau buka aplikasi di tab baru jika jendela popup diblokir.',
+        'warning'
+      );
     } finally {
       setIsConnecting(false);
     }
@@ -152,8 +149,8 @@ export const GmailView: React.FC = () => {
   const handleOpenDisconnectConfirm = () => {
     setConfirmModal({
       isOpen: true,
-      title: 'Putuskan Hubungan Akun Gmail?',
-      description: `Sesi token akses akun ${currentUser?.email || ''} akan dihapus dari memori aplikasi DelPOS. Anda dapat menghubungkannya kembali kapan saja.`,
+      title: 'Putuskan akun Gmail?',
+      description: `Akses ke ${currentUser?.email || 'akun ini'} akan dihapus dari sesi aplikasi. Anda bisa menghubungkannya kembali kapan saja.`,
       actionType: 'disconnect',
     });
   };
@@ -161,15 +158,14 @@ export const GmailView: React.FC = () => {
   const handleExecuteDisconnect = async () => {
     await disconnectGmail();
     setConfirmModal((prev) => ({ ...prev, isOpen: false }));
-    showToast('Koneksi akun Gmail telah diputuskan.', 'info');
+    showToast('Koneksi Gmail sudah diputuskan.', 'info');
   };
 
-  // Transaction selection helper for receipt compose
   const handleSelectTransactionForReceipt = (txId: string) => {
     setSelectedTransactionId(txId);
     const tx = transactions.find((t) => t.id === txId);
     if (tx) {
-      setComposeSubject(`[Struk Resmi] Pembelian di ${storeProfile.name || 'DelPOS'} - ${tx.orderNumber || tx.id}`);
+      setComposeSubject(`Struk Pembelian ${storeProfile.name || 'DelPOS'} - ${tx.orderNumber || tx.id}`);
       if (tx.customer?.email) {
         setComposeTo(tx.customer.email);
       }
@@ -178,41 +174,51 @@ export const GmailView: React.FC = () => {
     }
   };
 
-  // Report generation helper
   const handleSelectDailyReport = () => {
     const todayStr = new Date().toISOString().split('T')[0];
-    const todayTxs = transactions.filter((t) => (t.date && t.date.startsWith(todayStr)) || new Date(t.timestamp).toISOString().startsWith(todayStr));
+    const todayTxs = transactions.filter(
+      (t) =>
+        (t.date && t.date.startsWith(todayStr)) ||
+        new Date(t.timestamp).toISOString().startsWith(todayStr)
+    );
     const totalSales = todayTxs.reduce((sum, t) => sum + (t.total || 0), 0);
-    const cashSales = todayTxs.filter((t) => t.paymentMethod === 'Tunai').reduce((sum, t) => sum + (t.total || 0), 0);
-    const transferSales = todayTxs.filter((t) => t.paymentMethod === 'Transfer Bank').reduce((sum, t) => sum + (t.total || 0), 0);
-    const debitSales = todayTxs.filter((t) => t.paymentMethod === 'Kartu Debit').reduce((sum, t) => sum + (t.total || 0), 0);
+    const cashSales = todayTxs
+      .filter((t) => t.paymentMethod === 'Tunai')
+      .reduce((sum, t) => sum + (t.total || 0), 0);
+    const transferSales = todayTxs
+      .filter((t) => t.paymentMethod === 'Transfer Bank')
+      .reduce((sum, t) => sum + (t.total || 0), 0);
+    const debitSales = todayTxs
+      .filter((t) => t.paymentMethod === 'Kartu Debit')
+      .reduce((sum, t) => sum + (t.total || 0), 0);
 
-    setComposeSubject(`[Laporan Penjualan Harian] ${storeProfile.name || 'DelPOS'} - ${new Date().toLocaleDateString('id-ID')}`);
+    setComposeSubject(
+      `Laporan Penjualan Harian ${storeProfile.name || 'DelPOS'} - ${new Date().toLocaleDateString('id-ID')}`
+    );
     setComposeTo(currentUser?.email || '');
 
     const reportHtml = `
       <div style="font-family: sans-serif; max-width: 500px; margin: 0 auto; padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
-        <h2 style="color: #1e3a8a; margin-top: 0;">Laporan Penjualan Harian</h2>
-        <p style="color: #64748b; font-size: 14px;">Toko: <strong>${storeProfile.name}</strong><br/>Tanggal: <strong>${new Date().toLocaleDateString('id-ID')}</strong></p>
+        <h2 style="color: #0f172a; margin-top: 0;">Laporan Penjualan Harian</h2>
+        <p style="color: #475569; font-size: 14px;">Toko: <strong>${storeProfile.name}</strong><br/>Tanggal: <strong>${new Date().toLocaleDateString('id-ID')}</strong></p>
         <hr style="border: 0; border-top: 1px solid #e2e8f0;" />
         <table style="width: 100%; font-size: 14px; margin: 16px 0;">
-          <tr><td>Total Transaksi</td><td style="text-align: right; font-weight: bold;">${todayTxs.length} Nota</td></tr>
-          <tr><td>Total Omzet</td><td style="text-align: right; font-weight: bold; color: #16a34a;">${formatCurrency(totalSales)}</td></tr>
-          <tr><td>Penjualan Tunai</td><td style="text-align: right;">${formatCurrency(cashSales)}</td></tr>
-          <tr><td>Penjualan Transfer</td><td style="text-align: right;">${formatCurrency(transferSales)}</td></tr>
-          <tr><td>Penjualan Kartu Debit</td><td style="text-align: right;">${formatCurrency(debitSales)}</td></tr>
+          <tr><td>Total Transaksi</td><td style="text-align: right; font-weight: bold;">${todayTxs.length} transaksi</td></tr>
+          <tr><td>Total Penjualan</td><td style="text-align: right; font-weight: bold; color: #047857;">${formatCurrency(totalSales)}</td></tr>
+          <tr><td>Tunai</td><td style="text-align: right;">${formatCurrency(cashSales)}</td></tr>
+          <tr><td>Transfer Bank</td><td style="text-align: right;">${formatCurrency(transferSales)}</td></tr>
+          <tr><td>Kartu Debit</td><td style="text-align: right;">${formatCurrency(debitSales)}</td></tr>
         </table>
-        <p style="font-size: 12px; color: #94a3b8; text-align: center;">Dibuat otomatis oleh DelPOS Kasir Pintar via Gmail API</p>
+        <p style="font-size: 12px; color: #64748b; text-align: center;">Dikirim dari aplikasi ${storeProfile.name || 'DelPOS'} melalui Gmail.</p>
       </div>
     `;
     setComposeBody(reportHtml);
   };
 
-  // Open confirmation modal before sending (MANDATORY per Workspace skill)
   const handleInitiateSend = (e: React.FormEvent) => {
     e.preventDefault();
     if (!composeTo.trim()) {
-      showToast('Alamat email penerima wajib diisi.', 'warning');
+      showToast('Email penerima wajib diisi.', 'warning');
       return;
     }
     if (!composeSubject.trim()) {
@@ -222,13 +228,12 @@ export const GmailView: React.FC = () => {
 
     setConfirmModal({
       isOpen: true,
-      title: 'Konfirmasi Pengiriman Email Gmail',
-      description: `Apakah Anda yakin ingin mengirim email ini ke "${composeTo}" dengan subjek "${composeSubject}" menggunakan akun Gmail resmi Anda (${currentUser?.email})?`,
+      title: 'Kirim email ini?',
+      description: `Email dengan subjek "${composeSubject}" akan dikirim ke ${composeTo} menggunakan akun ${currentUser?.email || 'Gmail Anda'}.`,
       actionType: 'send',
     });
   };
 
-  // Execute actual send after user explicitly confirms in dialog
   const handleExecuteSend = async () => {
     setIsSending(true);
     setConfirmModal((prev) => ({ ...prev, isOpen: false }));
@@ -247,40 +252,38 @@ export const GmailView: React.FC = () => {
       });
 
       if (res.success) {
-        showToast(`Email berhasil dikirim ke ${composeTo}!`, 'success');
+        showToast(`Email terkirim ke ${composeTo}.`, 'success');
         setIsComposeOpen(false);
         setComposeTo('');
         setComposeSubject('');
         setComposeBody('');
-        // Refresh sent folder
         loadMessages('SENT');
         setActiveFolder('SENT');
       } else {
-        showToast(res.error || 'Gagal mengirim email via Gmail.', 'error');
+        showToast(res.error || 'Gagal mengirim email lewat Gmail.', 'error');
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Terjadi kesalahan saat mengirim email.';
+      const msg = err instanceof Error ? err.message : 'Terjadi kendala saat mengirim email.';
       showToast(msg, 'error');
     } finally {
       setIsSending(false);
     }
   };
 
-  // Save Draft
   const handleSaveDraft = async () => {
     if (!composeTo.trim() && !composeSubject.trim()) {
-      showToast('Isi penerima atau subjek terlebih dahulu untuk menyimpan draf.', 'warning');
+      showToast('Isi penerima atau subjek dulu untuk menyimpan draf.', 'warning');
       return;
     }
     try {
       const res = await createGmailDraft({
         to: composeTo.trim(),
         subject: composeSubject.trim(),
-        htmlBody: composeBody || '<p>(Draf Kosong)</p>',
+        htmlBody: composeBody || '<p>(Draf kosong)</p>',
         fromName: storeProfile.name,
       });
       if (res.success) {
-        showToast('Draf email berhasil disimpan di Gmail Anda.', 'success');
+        showToast('Draf tersimpan di Gmail.', 'success');
         setIsComposeOpen(false);
       } else {
         showToast(res.error || 'Gagal menyimpan draf.', 'error');
@@ -291,12 +294,11 @@ export const GmailView: React.FC = () => {
     }
   };
 
-  // Open confirmation modal before trashing email (MANDATORY per Workspace skill)
   const handleInitiateTrash = (msgId: string, subject?: string) => {
     setConfirmModal({
       isOpen: true,
-      title: 'Pindahkan Pesan ke Sampah?',
-      description: `Apakah Anda yakin ingin memindahkan email "${subject || 'Tanpa Subjek'}" ke folder Sampah (Trash) di akun Gmail Anda? Tindakan ini dapat dibatalkan melalui Gmail.`,
+      title: 'Pindahkan ke sampah?',
+      description: `Email "${subject || 'Tanpa subjek'}" akan dipindahkan ke folder Sampah di Gmail Anda.`,
       actionType: 'trash',
       targetId: msgId,
     });
@@ -307,46 +309,41 @@ export const GmailView: React.FC = () => {
     try {
       const ok = await trashGmailMessage(msgId);
       if (ok) {
-        showToast('Pesan berhasil dipindahkan ke Sampah Gmail.', 'info');
+        showToast('Email dipindahkan ke sampah.', 'info');
         setMessages((prev) => prev.filter((m) => m.id !== msgId));
         if (selectedMessage?.id === msgId) {
           setSelectedMessage(null);
         }
       } else {
-        showToast('Gagal memindahkan pesan ke Sampah.', 'error');
+        showToast('Gagal memindahkan email ke sampah.', 'error');
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Gagal memproses penghapusan pesan.';
+      const msg = err instanceof Error ? err.message : 'Gagal menghapus pesan.';
       showToast(msg, 'error');
     }
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-[#e2e1ec] shadow-xs">
-        <div className="flex items-center gap-3.5">
-          <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center text-white shadow-md shadow-red-500/20">
-            <Mail className="h-6 w-6" />
+    <div className="space-y-5 max-w-5xl mx-auto pb-12">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+            <Mail className="h-5 w-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg font-black text-[#1b1b23]">Integrasi Google Gmail</h1>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
-                Official Google Workspace
-              </span>
-            </div>
-            <p className="text-xs text-[#767680] mt-0.5">
-              Kirim struk digital nota penjualan, laporan keuangan harian, dan pantau pesan langsung dari akun Gmail Anda.
+            <h1 className="text-lg font-bold tracking-tight text-slate-900">Gmail</h1>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Kirim struk belanja, laporan harian, dan cek pesan langsung dari akun Gmail Anda.
             </p>
           </div>
         </div>
 
-        {/* Auth Action */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {isConnected && currentUser ? (
-            <div className="flex items-center gap-2">
+            <>
               <button
+                type="button"
                 onClick={() => {
                   setComposeType('custom');
                   setComposeSubject('');
@@ -354,30 +351,31 @@ export const GmailView: React.FC = () => {
                   setComposeBody('');
                   setIsComposeOpen(true);
                 }}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0055EE] text-white text-xs font-bold hover:bg-[#003B99] transition-colors shadow-2xs cursor-pointer"
+                className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 whitespace-nowrap cursor-pointer"
               >
                 <Send className="h-3.5 w-3.5" />
-                <span>Kirim Email</span>
+                <span>Tulis email</span>
               </button>
 
               <button
+                type="button"
                 onClick={handleOpenDisconnectConfirm}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 text-red-600 bg-red-50/50 hover:bg-red-50 text-xs font-semibold transition-colors cursor-pointer"
-                title="Putuskan Akun"
+                className="flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50 whitespace-nowrap cursor-pointer"
+                title="Putuskan akun"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Putuskan</span>
               </button>
-            </div>
+            </>
           ) : (
             <div className="flex items-center gap-2">
-              {/* Official Google Sign-In Button format as required by workspace-integration skill */}
               <button
+                type="button"
                 onClick={handleConnect}
                 disabled={isConnecting}
-                className="flex items-center justify-center gap-3 px-4 py-2.5 bg-white border border-[#dadce0] rounded-xl hover:bg-[#f8f9fa] transition-all shadow-xs text-xs font-bold text-[#3c4043] cursor-pointer disabled:opacity-50"
+                className="flex items-center justify-center gap-2.5 rounded-lg border border-[#dadce0] bg-white px-4 py-2 text-xs font-semibold text-[#3c4043] hover:bg-[#f8f9fa] disabled:opacity-50 whitespace-nowrap cursor-pointer"
               >
-                <svg className="w-4 h-4 shrink-0" viewBox="0 0 48 48">
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 48 48">
                   <path
                     fill="#EA4335"
                     d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
@@ -395,7 +393,7 @@ export const GmailView: React.FC = () => {
                     d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
                   />
                 </svg>
-                <span>{isConnecting ? 'Menghubungkan...' : 'Masuk dengan Google (Gmail)'}</span>
+                <span>{isConnecting ? 'Menghubungkan...' : 'Masuk dengan Google'}</span>
               </button>
 
               {typeof window !== 'undefined' && window.self !== window.top && (
@@ -403,11 +401,11 @@ export const GmailView: React.FC = () => {
                   href={window.location.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl hover:bg-gray-100 transition-colors text-xs font-semibold text-gray-700"
-                  title="Buka aplikasi di tab baru jika peramban membatasi pop-up otentikasi di dalam frame pratinjau"
+                  className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap"
+                  title="Buka aplikasi di tab baru jika jendela masuk Google dibatasi"
                 >
-                  <ExternalLink className="h-3.5 w-3.5 text-gray-500" />
-                  <span className="hidden md:inline">Buka Tab Baru</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
+                  <span className="hidden md:inline">Tab baru</span>
                 </a>
               )}
             </div>
@@ -415,183 +413,189 @@ export const GmailView: React.FC = () => {
         </div>
       </div>
 
-      {/* Account Info Bar (When Connected) */}
+      {/* Connected Account Strip */}
       {isConnected && currentUser && (
-        <div className="bg-gradient-to-r from-emerald-50 via-teal-50 to-white p-4 rounded-2xl border border-emerald-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4">
+          <div className="flex items-center gap-3 min-w-0">
             {currentUser.photoURL ? (
               <img
                 src={currentUser.photoURL}
-                alt={currentUser.displayName || 'Google User'}
-                className="h-11 w-11 rounded-full border-2 border-emerald-300 shadow-xs object-cover"
+                alt={currentUser.displayName || 'Akun Google'}
+                className="h-10 w-10 rounded-full border border-slate-200 object-cover shrink-0"
                 referrerPolicy="no-referrer"
               />
             ) : (
-              <div className="h-11 w-11 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-700 text-sm font-bold text-white">
                 {(currentUser.displayName || currentUser.email || 'G').charAt(0).toUpperCase()}
               </div>
             )}
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-emerald-950">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-semibold text-slate-900">
                   {currentUser.displayName || 'Akun Google'}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full border border-emerald-300">
-                  <CheckCircle2 className="h-3 w-3" />
-                  Terhubung & Siap Kirim
+                <span className="text-slate-300">·</span>
+                <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>Terhubung</span>
                 </span>
               </div>
-              <p className="text-xs text-emerald-800 font-mono mt-0.5">{currentUser.email}</p>
+              <p className="text-xs text-slate-600 font-mono truncate mt-0.5">
+                {currentUser.email}
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
-            {profileStats && (
-              <div className="flex items-center gap-4 bg-white/80 px-3 py-1.5 rounded-xl border border-emerald-200">
+          <div className="flex items-center gap-4 text-xs shrink-0">
+            {profileStats && !isLoadingProfile && (
+              <div className="flex items-center gap-4 border-r border-slate-200 pr-4">
                 <div>
-                  <span className="text-[#767680] text-[10px] block">Total Pesan</span>
-                  <span className="font-bold text-[#1b1b23]">{profileStats.messagesTotal.toLocaleString('id-ID')}</span>
+                  <span className="block text-[11px] text-slate-500">Total pesan</span>
+                  <span className="font-semibold text-slate-900 tabular-nums">
+                    {profileStats.messagesTotal.toLocaleString('id-ID')}
+                  </span>
                 </div>
-                <div className="w-[1px] h-6 bg-emerald-200" />
                 <div>
-                  <span className="text-[#767680] text-[10px] block">Thread Aktif</span>
-                  <span className="font-bold text-[#1b1b23]">{profileStats.threadsTotal.toLocaleString('id-ID')}</span>
+                  <span className="block text-[11px] text-slate-500">Percakapan</span>
+                  <span className="font-semibold text-slate-900 tabular-nums">
+                    {profileStats.threadsTotal.toLocaleString('id-ID')}
+                  </span>
                 </div>
               </div>
             )}
 
             <button
+              type="button"
               onClick={() => {
                 loadProfile();
                 loadMessages();
               }}
               disabled={isLoadingMessages}
-              className="flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:text-emerald-950 bg-white/80 px-2.5 py-1.5 rounded-xl border border-emerald-200 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap cursor-pointer"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoadingMessages ? 'animate-spin' : ''}`} />
-              <span className="hidden md:inline">Perbarui</span>
+              <span>Muat ulang</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* When Not Connected: Informative Showcase */}
+      {/* Not Connected Overview */}
       {!isConnected && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white p-5 rounded-2xl border border-[#e2e1ec] shadow-xs space-y-2.5">
-            <div className="h-9 w-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-              <Receipt className="h-5 w-5" />
+          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+              <Receipt className="h-4 w-4" />
             </div>
-            <h3 className="text-sm font-black text-[#1b1b23]">Struk Digital via Gmail</h3>
-            <p className="text-xs text-[#767680] leading-relaxed">
-              Kirim struk nota penjualan dalam format HTML profesional langsung dari alamat Gmail toko Anda ke email pelanggan.
+            <h3 className="text-sm font-bold text-slate-900">Struk lewat email</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Kirim struk belanja langsung dari alamat Gmail toko ke email pelanggan.
             </p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#e2e1ec] shadow-xs space-y-2.5">
-            <div className="h-9 w-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <Sparkles className="h-5 w-5" />
+          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+              <FileText className="h-4 w-4" />
             </div>
-            <h3 className="text-sm font-black text-[#1b1b23]">Laporan Harian Otomatis</h3>
-            <p className="text-xs text-[#767680] leading-relaxed">
-              Kirimkan rekapitulasi penjualan harian kasir, total omzet, dan metode pembayaran tunai/QRIS ke email pemilik usaha.
+            <h3 className="text-sm font-bold text-slate-900">Laporan harian</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Kirim ringkasan penjualan harian beserta rincian tunai, transfer bank, dan kartu debit ke email pemilik.
             </p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#e2e1ec] shadow-xs space-y-2.5">
-            <div className="h-9 w-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-              <ShieldCheck className="h-5 w-5" />
+          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+              <ShieldCheck className="h-4 w-4" />
             </div>
-            <h3 className="text-sm font-black text-[#1b1b23]">Keamanan Resmi Google</h3>
-            <p className="text-xs text-[#767680] leading-relaxed">
-              Token otorisasi aman disimpan hanya pada memori sesi aktif dan setiap aksi pengiriman selalu diverifikasi konfirmasi pengguna.
+            <h3 className="text-sm font-bold text-slate-900">Akses aman</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Token akses hanya aktif selama sesi berjalan, dan setiap pengiriman email selalu meminta konfirmasi dulu.
             </p>
           </div>
         </div>
       )}
 
-      {/* Quick Action Cards (Kirim Struk Cepat / Laporan Cepat) */}
+      {/* Quick Actions (Connected) */}
       {isConnected && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Card 1: Kirim Struk Transaksi */}
-          <div className="bg-white p-4.5 rounded-2xl border border-[#e2e1ec] shadow-xs flex flex-col justify-between">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-lg bg-blue-50 text-blue-600">
-                    <Receipt className="h-4 w-4" />
-                  </div>
-                  <h3 className="text-xs font-black text-[#1b1b23]">Kirim Struk Penjualan Terakhir</h3>
-                </div>
-                <span className="text-[10px] text-[#767680]">Dari Transaksi Kasir</span>
+              <div className="flex items-center justify-between mb-1.5">
+                <h3 className="text-sm font-bold text-slate-900">Kirim struk terakhir</h3>
+                <span className="text-[11px] text-slate-500">Riwayat kasir</span>
               </div>
-              <p className="text-xs text-[#767680] mb-3">
-                Pilih transaksi dari riwayat kasir untuk langsung diformat menjadi struk digital siap kirim.
+              <p className="text-xs text-slate-600 mb-3">
+                Pilih transaksi untuk langsung menyiapkan struk email.
               </p>
 
               {transactions.length > 0 ? (
-                <div className="space-y-1.5">
+                <div className="divide-y divide-slate-100 rounded-lg border border-slate-200">
                   {transactions.slice(0, 3).map((tx) => (
                     <div
                       key={tx.id}
-                      className="flex items-center justify-between p-2.5 rounded-xl border border-[#e2e1ec] bg-[#fcf8ff] hover:border-blue-300 transition-colors text-xs"
+                      className="flex items-center justify-between gap-3 p-3 text-xs hover:bg-slate-50"
                     >
-                      <div>
-                        <span className="font-bold text-[#1b1b23]">{tx.orderNumber || tx.id}</span>
-                        <span className="text-[#767680] ml-2 font-medium">
-                          {tx.customer?.name ? `(${tx.customer.name})` : ''}
-                        </span>
-                        <div className="text-[11px] text-[#767680]">
-                          {new Date(tx.timestamp).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} • {formatCurrency(tx.total)}
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="font-mono font-semibold text-slate-900">
+                            {tx.orderNumber || tx.id}
+                          </span>
+                          {tx.customer?.name && (
+                            <span className="text-slate-500 truncate">{tx.customer.name}</span>
+                          )}
+                        </div>
+                        <div className="text-[11px] text-slate-500 tabular-nums mt-0.5">
+                          {new Date(tx.timestamp).toLocaleTimeString('id-ID', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}{' '}
+                          · {formatCurrency(tx.total)}
                         </div>
                       </div>
                       <button
+                        type="button"
                         onClick={() => {
                           setComposeType('receipt');
                           handleSelectTransactionForReceipt(tx.id);
                           setIsComposeOpen(true);
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold hover:bg-blue-700 transition-colors cursor-pointer"
+                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50 whitespace-nowrap shrink-0 cursor-pointer"
                       >
-                        Kirim Struk
+                        Kirim struk
                       </button>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="p-3 text-center text-xs text-[#767680] bg-[#fcf8ff] rounded-xl border border-[#e2e1ec]">
-                  Belum ada transaksi di kasir hari ini.
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-center text-xs text-slate-500">
+                  Belum ada transaksi kasir hari ini.
                 </div>
               )}
             </div>
           </div>
 
-          {/* Card 2: Kirim Laporan Harian */}
-          <div className="bg-white p-4.5 rounded-2xl border border-[#e2e1ec] shadow-xs flex flex-col justify-between">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600">
-                    <FileText className="h-4 w-4" />
-                  </div>
-                  <h3 className="text-xs font-black text-[#1b1b23]">Kirim Laporan Kasir Hari Ini</h3>
-                </div>
-                <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">
+              <div className="flex items-center justify-between mb-1.5">
+                <h3 className="text-sm font-bold text-slate-900">Laporan harian</h3>
+                <span className="text-[11px] text-slate-500 tabular-nums">
                   {new Date().toLocaleDateString('id-ID')}
                 </span>
               </div>
-              <p className="text-xs text-[#767680] mb-3">
-                Kirimkan ringkasan total penjualan, rincian omzet per metode pembayaran, dan jumlah nota ke email pemilik.
+              <p className="text-xs text-slate-600 mb-3">
+                Kirim ringkasan jumlah transaksi dan total penjualan ke email pemilik.
               </p>
 
-              <div className="p-3 rounded-xl border border-emerald-100 bg-emerald-50/40 text-xs mb-3 space-y-1">
-                <div className="flex justify-between text-emerald-950 font-medium">
-                  <span>Total Transaksi:</span>
-                  <span className="font-bold">{transactions.length} Nota</span>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-2 mb-4">
+                <div className="flex justify-between">
+                  <span className="text-slate-600">Total transaksi</span>
+                  <span className="font-semibold text-slate-900 tabular-nums">
+                    {transactions.length} transaksi
+                  </span>
                 </div>
-                <div className="flex justify-between text-emerald-950 font-medium">
-                  <span>Total Omzet:</span>
-                  <span className="font-bold text-emerald-700">
+                <div className="flex justify-between">
+                  <span className="text-slate-600">Total penjualan</span>
+                  <span className="font-semibold text-emerald-700 tabular-nums">
                     {formatCurrency(transactions.reduce((s, t) => s + (t.total || 0), 0))}
                   </span>
                 </div>
@@ -599,61 +603,62 @@ export const GmailView: React.FC = () => {
             </div>
 
             <button
+              type="button"
               onClick={() => {
                 setComposeType('report');
                 handleSelectDailyReport();
                 setIsComposeOpen(true);
               }}
-              className="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 whitespace-nowrap cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
-              <span>Format & Kirim Rekapitulasi</span>
+              <span>Siapkan laporan</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Gmail Inbox / Message Browser (When Connected) */}
+      {/* Message Browser (Connected) */}
       {isConnected && (
-        <div className="bg-white rounded-2xl border border-[#e2e1ec] shadow-xs overflow-hidden">
-          <div className="p-4 border-b border-[#e2e1ec] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fcf8ff]">
+        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 p-4">
             <div className="flex items-center gap-2">
-              <Inbox className="h-4 w-4 text-[#0055EE]" />
-              <h2 className="text-xs font-black text-[#1b1b23]">Kotak Masuk & Pesan Terkirim Gmail</h2>
+              <Inbox className="h-4 w-4 text-slate-600" />
+              <h2 className="text-sm font-bold text-slate-900">Pesan Gmail</h2>
             </div>
 
-            {/* Folder Filters & Search */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex rounded-xl bg-[#ebeaff] p-0.5 border border-[#d2d1dc]">
+              <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-0.5">
                 <button
+                  type="button"
                   onClick={() => {
                     setActiveFolder('INBOX');
                     loadMessages('INBOX');
                   }}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`rounded-md px-3 py-1 text-xs font-semibold whitespace-nowrap cursor-pointer ${
                     activeFolder === 'INBOX'
-                      ? 'bg-white text-[#0055EE] shadow-2xs'
-                      : 'text-[#767680] hover:text-[#1b1b23]'
+                      ? 'bg-white text-indigo-700 border border-slate-200'
+                      : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 >
-                  Kotak Masuk
+                  Masuk
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     setActiveFolder('SENT');
                     loadMessages('SENT');
                   }}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`rounded-md px-3 py-1 text-xs font-semibold whitespace-nowrap cursor-pointer ${
                     activeFolder === 'SENT'
-                      ? 'bg-white text-[#0055EE] shadow-2xs'
-                      : 'text-[#767680] hover:text-[#1b1b23]'
+                      ? 'bg-white text-indigo-700 border border-slate-200'
+                      : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 >
                   Terkirim
                 </button>
               </div>
 
-              {/* Search */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -661,70 +666,87 @@ export const GmailView: React.FC = () => {
                 }}
                 className="relative"
               >
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#767680]" />
+                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
                 <input
                   type="text"
-                  placeholder="Cari email..."
+                  placeholder="Cari pesan..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-8 pr-3 py-1 text-xs rounded-xl border border-[#d2d1dc] bg-white text-[#1b1b23] focus:border-[#0055EE] focus:outline-none w-36 sm:w-48"
+                  className="w-40 sm:w-48 rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
                 />
               </form>
             </div>
           </div>
 
-          {/* Message List */}
-          <div className="divide-y divide-[#e2e1ec]">
+          <div className="divide-y divide-slate-100">
             {isLoadingMessages ? (
-              <div className="p-10 text-center text-xs text-[#767680] flex flex-col items-center justify-center gap-2">
-                <RefreshCw className="h-5 w-5 animate-spin text-[#0055EE]" />
-                <span>Mengambil pesan dari Google Gmail...</span>
+              <div className="p-10 flex flex-col items-center justify-center gap-2 text-xs text-slate-500">
+                <RefreshCw className="h-5 w-5 animate-spin text-indigo-700" />
+                <span>Memuat pesan...</span>
               </div>
             ) : messages.length === 0 ? (
-              <div className="p-10 text-center text-xs text-[#767680] flex flex-col items-center justify-center gap-1.5">
-                <Mail className="h-8 w-8 text-[#767680]/40" />
-                <p className="font-semibold">Tidak ada pesan ditemukan di folder ini.</p>
-                <p className="text-[11px]">Gunakan tombol "Kirim Email" untuk mengirim struk atau pesan pertama Anda.</p>
+              <div className="p-10 flex flex-col items-center justify-center gap-1.5 text-center text-xs text-slate-500">
+                <Mail className="h-7 w-7 text-slate-400" />
+                <p className="font-medium text-slate-700">Belum ada pesan di folder ini.</p>
+                <p className="text-[11px]">Klik tombol Tulis email untuk mengirim pesan baru.</p>
               </div>
             ) : (
               messages.map((msg) => (
                 <div
                   key={msg.id}
                   onClick={() => setSelectedMessage(msg)}
-                  className="p-3.5 sm:p-4 hover:bg-[#fcf8ff] transition-colors cursor-pointer flex items-start justify-between gap-3 group"
+                  className="flex items-start justify-between gap-3 p-4 hover:bg-slate-50 cursor-pointer group"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className="flex items-center gap-2 mb-0.5">
                       {msg.isUnread && (
-                        <span className="h-2 w-2 rounded-full bg-blue-600 shrink-0" title="Belum dibaca" />
+                        <span className="h-2 w-2 rounded-full bg-indigo-700 shrink-0" title="Belum dibaca" />
                       )}
-                      <span className={`text-xs truncate ${msg.isUnread ? 'font-black text-[#1b1b23]' : 'font-semibold text-[#46464f]'}`}>
-                        {activeFolder === 'SENT' ? `Ke: ${msg.to || '(Penerima)'}` : msg.from || '(Pengirim)'}
+                      <span
+                        className={`text-xs truncate ${
+                          msg.isUnread ? 'font-bold text-slate-900' : 'font-medium text-slate-700'
+                        }`}
+                      >
+                        {activeFolder === 'SENT'
+                          ? `Ke: ${msg.to || '(Tanpa penerima)'}`
+                          : msg.from || '(Tanpa pengirim)'}
                       </span>
-                      <span className="text-[10px] text-[#767680] shrink-0">
-                        {msg.date ? new Date(msg.date).toLocaleDateString('id-ID', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}
+                      <span className="text-[11px] text-slate-500 tabular-nums shrink-0">
+                        {msg.date
+                          ? new Date(msg.date).toLocaleDateString('id-ID', {
+                              month: 'short',
+                              day: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })
+                          : ''}
                       </span>
                     </div>
-                    <p className={`text-xs truncate ${msg.isUnread ? 'font-bold text-[#1b1b23]' : 'text-[#46464f]'}`}>
-                      {msg.subject || '(Tanpa Subjek)'}
+                    <p
+                      className={`text-xs truncate ${
+                        msg.isUnread ? 'font-semibold text-slate-900' : 'text-slate-800'
+                      }`}
+                    >
+                      {msg.subject || '(Tanpa subjek)'}
                     </p>
-                    <p className="text-[11px] text-[#767680] truncate mt-0.5">
+                    <p className="text-[11px] text-slate-500 truncate mt-0.5">
                       {msg.snippet || ''}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="flex items-center gap-1 shrink-0">
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleInitiateTrash(msg.id, msg.subject);
                       }}
-                      className="p-1.5 rounded-lg text-[#767680] hover:text-red-600 hover:bg-red-50 transition-colors"
-                      title="Hapus ke Sampah"
+                      className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-700 cursor-pointer"
+                      title="Pindahkan ke sampah"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
-                    <ChevronRight className="h-4 w-4 text-[#767680]" />
+                    <ChevronRight className="h-4 w-4 text-slate-400" />
                   </div>
                 </div>
               ))
@@ -735,52 +757,58 @@ export const GmailView: React.FC = () => {
 
       {/* Detail Message Modal */}
       {selectedMessage && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-2xl max-w-xl w-full border border-[#e2e1ec] shadow-xl overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="p-4 border-b border-[#e2e1ec] bg-[#fcf8ff] flex items-center justify-between">
-              <div className="min-w-0 pr-2">
-                <h3 className="text-xs font-black text-[#1b1b23] truncate">
-                  {selectedMessage.subject || '(Tanpa Subjek)'}
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4">
+          <div className="w-full max-w-xl rounded-xl border border-slate-200 bg-white overflow-hidden">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 p-4">
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-slate-900 truncate">
+                  {selectedMessage.subject || '(Tanpa subjek)'}
                 </h3>
-                <p className="text-[11px] text-[#767680] truncate mt-0.5">
+                <p className="text-[11px] text-slate-600 truncate mt-0.5">
                   Dari: {selectedMessage.from}
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setSelectedMessage(null)}
-                className="text-xs font-bold text-[#767680] hover:text-[#1b1b23] px-2 py-1 rounded-lg hover:bg-[#ebeaff] transition-colors"
+                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200 hover:text-slate-900 cursor-pointer"
+                aria-label="Tutup"
               >
-                ✕ Tutup
+                <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="p-5 space-y-3 max-h-[65vh] overflow-y-auto">
-              <div className="text-[11px] text-[#767680] space-y-0.5 border-b border-[#e2e1ec] pb-2">
-                <div><strong>Kepada:</strong> {selectedMessage.to || '-'}</div>
-                <div><strong>Tanggal:</strong> {selectedMessage.date || '-'}</div>
+              <div className="text-[11px] text-slate-600 space-y-1 border-b border-slate-200 pb-3">
+                <div>
+                  <strong className="text-slate-800">Kepada:</strong> {selectedMessage.to || '-'}
+                </div>
+                <div>
+                  <strong className="text-slate-800">Tanggal:</strong> {selectedMessage.date || '-'}
+                </div>
               </div>
 
-              <div className="text-xs text-[#1b1b23] leading-relaxed whitespace-pre-wrap bg-[#fcf8ff] p-3.5 rounded-xl border border-[#e2e1ec]">
-                {selectedMessage.snippet || '(Tidak ada cuplikan konten)'}
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-800 leading-relaxed whitespace-pre-wrap">
+                {selectedMessage.snippet || '(Tidak ada cuplikan isi pesan)'}
               </div>
             </div>
 
-            <div className="p-3.5 border-t border-[#e2e1ec] bg-[#fcf8ff] flex justify-between items-center">
+            <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 p-3.5">
               <button
-                onClick={() => {
-                  handleInitiateTrash(selectedMessage.id, selectedMessage.subject);
-                }}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-lg transition-colors font-semibold"
+                type="button"
+                onClick={() => handleInitiateTrash(selectedMessage.id, selectedMessage.subject)}
+                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" />
-                <span>Pindahkan ke Sampah</span>
+                <span>Pindahkan ke sampah</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setSelectedMessage(null)}
-                className="px-4 py-1.5 bg-[#0055EE] text-white text-xs font-bold rounded-xl hover:bg-[#003B99] transition-colors"
+                className="rounded-lg bg-indigo-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
               >
-                Selesai
+                Tutup
               </button>
             </div>
           </div>
@@ -789,48 +817,44 @@ export const GmailView: React.FC = () => {
 
       {/* Compose Email Modal */}
       {isComposeOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full border border-[#e2e1ec] shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="p-4 border-b border-[#e2e1ec] bg-[#fcf8ff] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-red-50 text-red-600">
-                  <Mail className="h-4 w-4" />
-                </div>
-                <div>
-                  <h3 className="text-xs font-black text-[#1b1b23]">Tulis Email Baru (Gmail)</h3>
-                  <p className="text-[10px] text-[#767680]">
-                    Kirim dari: {currentUser?.email || 'Akun Gmail Anda'}
-                  </p>
-                </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4">
+          <div className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-xl border border-slate-200 bg-white overflow-hidden">
+            <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 p-4">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900">Tulis email baru</h3>
+                <p className="text-[11px] text-slate-500">
+                  Dari: {currentUser?.email || 'Akun Gmail Anda'}
+                </p>
               </div>
               <button
+                type="button"
                 onClick={() => setIsComposeOpen(false)}
-                className="text-xs font-bold text-[#767680] hover:text-[#1b1b23] px-2 py-1 rounded-lg hover:bg-[#ebeaff] transition-colors"
+                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200 hover:text-slate-900 cursor-pointer"
+                aria-label="Tutup"
               >
-                ✕
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            <form onSubmit={handleInitiateSend} className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
-              {/* Template Selector */}
+            <form onSubmit={handleInitiateSend} className="flex-1 overflow-y-auto p-5 space-y-4">
               <div>
-                <label className="block text-[11px] font-bold text-[#767680] mb-1">
-                  Pilih Template / Tipe Pesan
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Jenis pesan
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1">
                   <button
                     type="button"
                     onClick={() => {
                       setComposeType('custom');
                       setComposeBody('');
                     }}
-                    className={`py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                    className={`rounded-md py-1.5 text-xs font-semibold cursor-pointer ${
                       composeType === 'custom'
-                        ? 'border-[#0055EE] bg-blue-50 text-[#0055EE]'
-                        : 'border-[#d2d1dc] bg-[#fcf8ff] text-[#767680]'
+                        ? 'bg-white text-indigo-700 border border-slate-200'
+                        : 'text-slate-600 hover:text-slate-900 border border-transparent'
                     }`}
                   >
-                    Pesan Bebas
+                    Pesan biasa
                   </button>
                   <button
                     type="button"
@@ -840,13 +864,13 @@ export const GmailView: React.FC = () => {
                         handleSelectTransactionForReceipt(transactions[0].id);
                       }
                     }}
-                    className={`py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                    className={`rounded-md py-1.5 text-xs font-semibold cursor-pointer ${
                       composeType === 'receipt'
-                        ? 'border-[#0055EE] bg-blue-50 text-[#0055EE]'
-                        : 'border-[#d2d1dc] bg-[#fcf8ff] text-[#767680]'
+                        ? 'bg-white text-indigo-700 border border-slate-200'
+                        : 'text-slate-600 hover:text-slate-900 border border-transparent'
                     }`}
                   >
-                    Struk Penjualan
+                    Struk belanja
                   </button>
                   <button
                     type="button"
@@ -854,42 +878,41 @@ export const GmailView: React.FC = () => {
                       setComposeType('report');
                       handleSelectDailyReport();
                     }}
-                    className={`py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                    className={`rounded-md py-1.5 text-xs font-semibold cursor-pointer ${
                       composeType === 'report'
-                        ? 'border-[#0055EE] bg-blue-50 text-[#0055EE]'
-                        : 'border-[#d2d1dc] bg-[#fcf8ff] text-[#767680]'
+                        ? 'bg-white text-indigo-700 border border-slate-200'
+                        : 'text-slate-600 hover:text-slate-900 border border-transparent'
                     }`}
                   >
-                    Laporan Harian
+                    Laporan harian
                   </button>
                 </div>
               </div>
 
-              {/* Transaction Picker for Receipt */}
               {composeType === 'receipt' && (
                 <div>
-                  <label className="block text-xs font-bold text-[#1b1b23] mb-1">
-                    Pilih Nota Transaksi Penjualan
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                    Pilih transaksi
                   </label>
                   <select
                     value={selectedTransactionId}
                     onChange={(e) => handleSelectTransactionForReceipt(e.target.value)}
-                    className="w-full text-xs rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-2.5 text-[#1b1b23] focus:border-[#0055EE] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
                   >
-                    <option value="">-- Pilih Transaksi --</option>
+                    <option value="">Pilih transaksi</option>
                     {transactions.map((t) => (
                       <option key={t.id} value={t.id}>
-                        {t.orderNumber || t.id} • {t.date || new Date(t.timestamp).toLocaleDateString('id-ID')} • {formatCurrency(t.total)} {t.customer?.name ? `(${t.customer.name})` : ''}
+                        {t.orderNumber || t.id} · {t.date || new Date(t.timestamp).toLocaleDateString('id-ID')} · {formatCurrency(t.total)}
+                        {t.customer?.name ? ` (${t.customer.name})` : ''}
                       </option>
                     ))}
                   </select>
                 </div>
               )}
 
-              {/* Recipient */}
               <div>
-                <label className="block text-xs font-bold text-[#1b1b23] mb-1">
-                  Email Penerima <span className="text-red-500">*</span>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  Email penerima <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="email"
@@ -897,84 +920,78 @@ export const GmailView: React.FC = () => {
                   placeholder="pelanggan@email.com"
                   value={composeTo}
                   onChange={(e) => setComposeTo(e.target.value)}
-                  className="w-full text-xs rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-2.5 text-[#1b1b23] focus:border-[#0055EE] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
                 />
               </div>
 
-              {/* Subject */}
               <div>
-                <label className="block text-xs font-bold text-[#1b1b23] mb-1">
-                  Subjek Email <span className="text-red-500">*</span>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  Subjek <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="Subjek email..."
+                  placeholder="Subjek email"
                   value={composeSubject}
                   onChange={(e) => setComposeSubject(e.target.value)}
-                  className="w-full text-xs rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-2.5 text-[#1b1b23] focus:border-[#0055EE] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
                 />
               </div>
 
-              {/* Body */}
               <div>
-                <label className="block text-xs font-bold text-[#1b1b23] mb-1">
-                  Isi Pesan {composeType !== 'custom' ? '(HTML Template Siap Kirim)' : ''}
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  Isi pesan {composeType !== 'custom' ? '(pratinjau)' : ''}
                 </label>
                 {composeType === 'custom' ? (
                   <textarea
                     rows={6}
                     required
-                    placeholder="Ketik pesan Anda di sini..."
+                    placeholder="Tulis pesan Anda di sini..."
                     value={composeBody}
                     onChange={(e) => setComposeBody(e.target.value)}
-                    className="w-full text-xs rounded-xl border border-[#d2d1dc] bg-[#fcf8ff] p-3 text-[#1b1b23] focus:border-[#0055EE] focus:outline-none font-sans resize-y"
+                    className="w-full resize-y rounded-lg border border-slate-300 bg-white p-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
                   />
                 ) : (
-                  <div className="border border-[#d2d1dc] rounded-xl p-3 bg-[#fcf8ff] max-h-56 overflow-y-auto">
-                    <div className="text-[11px] text-[#767680] mb-2 flex items-center gap-1 font-semibold">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                      <span>Template HTML sudah diformat dengan desain DelPOS</span>
-                    </div>
+                  <div className="max-h-56 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <div
-                      className="bg-white p-2 rounded-lg border border-slate-200 text-xs text-slate-700"
+                      className="rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-700"
                       dangerouslySetInnerHTML={{ __html: composeBody }}
                     />
                   </div>
                 )}
               </div>
 
-              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] flex items-start gap-2">
-                <Info className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+              <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900">
+                <Info className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" />
                 <span>
-                  Sesuai kebijakan privasi Google Workspace, Anda akan dimintai konfirmasi persetujuan sebelum email resmi terkirim ke kotak surat penerima.
+                  Sebelum dikirim, Anda akan diminta mengonfirmasi tujuan dan subjek email terlebih dahulu.
                 </span>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-[#e2e1ec]">
+              <div className="flex items-center justify-between border-t border-slate-200 pt-3">
                 <button
                   type="button"
                   onClick={handleSaveDraft}
-                  className="px-3 py-2 text-xs font-bold text-[#767680] hover:text-[#1b1b23] rounded-xl hover:bg-[#ebeaff] transition-colors cursor-pointer"
+                  className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
                 >
-                  Simpan Draf
+                  Simpan draf
                 </button>
 
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setIsComposeOpen(false)}
-                    className="px-4 py-2 text-xs font-bold text-[#767680] hover:text-[#1b1b23] rounded-xl transition-colors cursor-pointer"
+                    className="rounded-lg px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
                     disabled={isSending}
-                    className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0055EE] text-white text-xs font-bold hover:bg-[#003B99] transition-colors shadow-2xs cursor-pointer disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 cursor-pointer"
                   >
                     <Send className="h-3.5 w-3.5" />
-                    <span>Lanjutkan & Kirim</span>
+                    <span>Lanjut kirim</span>
                   </button>
                 </div>
               </div>
@@ -983,39 +1000,41 @@ export const GmailView: React.FC = () => {
         </div>
       )}
 
-      {/* MANDATORY USER CONFIRMATION MODAL FOR DESTRUCTIVE & MUTATING WORKSPACE OPERATIONS */}
+      {/* Mandatory Confirmation Modal */}
       {confirmModal.isOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full border border-[#e2e1ec] shadow-2xl p-5 animate-in fade-in zoom-in-95 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 space-y-4">
             <div className="flex items-start gap-3">
               <div
-                className={`p-2.5 rounded-xl ${
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                   confirmModal.actionType === 'send'
-                    ? 'bg-blue-50 text-blue-600'
+                    ? 'bg-indigo-50 text-indigo-700'
                     : confirmModal.actionType === 'trash'
-                    ? 'bg-red-50 text-red-600'
-                    : 'bg-amber-50 text-amber-600'
+                    ? 'bg-red-50 text-red-700'
+                    : 'bg-amber-50 text-amber-700'
                 }`}
               >
                 {confirmModal.actionType === 'send' ? (
-                  <Send className="h-6 w-6" />
+                  <Send className="h-4 w-4" />
                 ) : confirmModal.actionType === 'trash' ? (
-                  <Trash2 className="h-6 w-6" />
+                  <Trash2 className="h-4 w-4" />
                 ) : (
-                  <AlertCircle className="h-6 w-6" />
+                  <AlertCircle className="h-4 w-4" />
                 )}
               </div>
               <div>
-                <h3 className="text-sm font-black text-[#1b1b23]">{confirmModal.title}</h3>
-                <p className="text-xs text-[#767680] leading-relaxed mt-1">{confirmModal.description}</p>
+                <h3 className="text-sm font-bold text-slate-900">{confirmModal.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed mt-1">
+                  {confirmModal.description}
+                </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#e2e1ec]">
+            <div className="flex items-center justify-end gap-2 border-t border-slate-200 pt-3">
               <button
                 type="button"
                 onClick={() => setConfirmModal((prev) => ({ ...prev, isOpen: false }))}
-                className="px-4 py-2 text-xs font-bold text-[#767680] hover:text-[#1b1b23] rounded-xl hover:bg-[#ebeaff] transition-colors cursor-pointer"
+                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 Batal
               </button>
@@ -1030,19 +1049,19 @@ export const GmailView: React.FC = () => {
                     handleExecuteDisconnect();
                   }
                 }}
-                className={`px-4 py-2 rounded-xl text-xs font-bold text-white transition-colors shadow-2xs cursor-pointer ${
+                className={`rounded-lg px-4 py-2 text-xs font-semibold text-white cursor-pointer ${
                   confirmModal.actionType === 'send'
-                    ? 'bg-[#0055EE] hover:bg-[#003B99]'
+                    ? 'bg-indigo-700 hover:bg-indigo-800'
                     : confirmModal.actionType === 'trash'
                     ? 'bg-red-600 hover:bg-red-700'
                     : 'bg-amber-600 hover:bg-amber-700'
                 }`}
               >
                 {confirmModal.actionType === 'send'
-                  ? 'Ya, Kirim Sekarang'
+                  ? 'Ya, kirim'
                   : confirmModal.actionType === 'trash'
-                  ? 'Ya, Pindahkan ke Sampah'
-                  : 'Ya, Putuskan Sesi'}
+                  ? 'Ya, pindahkan'
+                  : 'Ya, putuskan'}
               </button>
             </div>
           </div>

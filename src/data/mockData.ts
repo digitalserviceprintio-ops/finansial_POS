@@ -17,7 +17,7 @@ export const initialCategories: CategoryItem[] = [
     slug: 'minuman',
     description: 'Kopi, teh, jus segar, dan aneka minuman dingin',
     iconName: 'Coffee',
-    color: '#4648d4',
+    color: '#4338ca',
     bannerImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB7Zu2NcYxPIXpKcVaD5y2xsc1SES82i0C3RCEexLjxcXmt0c7QiRB5IA0w-NAhZW8-iHMP2txwAHzKmyR8Phf6D43t0w5JrEY_RrR8yV7jpZYoarJwXdW_qyJQxSYws4HJw7ye4g-Gwztdxi__jKUrePjpKIKOWXNrVMByrhmdH-zBE9ZSy-z4FfELnP-LIlnYzRIiIGbvBirR5YveblMdCFGShuku2IjrZeA8cb-XDFPCY-ePT-0',
     displayOrder: 2,
   },

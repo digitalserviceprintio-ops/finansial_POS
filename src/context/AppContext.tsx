@@ -710,7 +710,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // If another device became active with a different deviceId
       if (session && session.isActive && session.deviceId && session.deviceId !== myDeviceId) {
         showToast(
-          `⚠️ Akun Anda telah login di perangkat lain (${session.deviceName || 'Perangkat Baru'}). Sesi di perangkat ini dinonaktifkan otomatis.`,
+          `Akun Anda sedang masuk di perangkat lain (${session.deviceName || 'perangkat baru'}). Sesi di perangkat ini dihentikan.`,
           'warning'
         );
         localStorage.setItem('finansialpro_logged_out', 'true');
@@ -919,11 +919,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
 
     if (emailResult.success) {
-      showToast(`📧 Kode verifikasi resmi telah dikirim ke email ${email}. Periksa kotak masuk Anda!`, 'success');
+      showToast(`Kode verifikasi telah dikirim ke ${email}. Cek kotak masuk Anda.`, 'success');
     } else if (emailResult.configured === false) {
-      showToast(`⚠️ Kredensial SMTP server belum dikonfigurasi. Kode verifikasi ditampilkan di layar.`, 'info');
+      showToast('Pengaturan SMTP server belum lengkap. Kode verifikasi ditampilkan di layar.', 'info');
     } else {
-      showToast(`⚠️ Pengiriman email ke ${email} gagal: ${emailResult.error || 'Periksa server SMTP'}`, 'warning');
+      showToast(`Pengiriman email ke ${email} gagal: ${emailResult.error || 'periksa pengaturan SMTP'}`, 'warning');
     }
 
     // Do NOT open simulation modal
@@ -969,11 +969,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
 
     if (emailResult.success) {
-      showToast(`📧 Kode OTP baru telah dikirimkan ke email ${email}.`, 'success');
+      showToast(`Kode verifikasi baru telah dikirim ke ${email}.`, 'success');
     } else if (emailResult.configured === false) {
-      showToast(`⚠️ Kredensial SMTP server belum aktif. Kode baru ditampilkan di layar.`, 'info');
+      showToast('Pengaturan SMTP server belum aktif. Kode baru ditampilkan di layar.', 'info');
     } else {
-      showToast(`⚠️ Pengiriman email ke ${email} gagal: ${emailResult.error || 'Periksa server SMTP'}`, 'warning');
+      showToast(`Pengiriman email ke ${email} gagal: ${emailResult.error || 'periksa pengaturan SMTP'}`, 'warning');
     }
 
     setIsEmailModalOpen(false);
@@ -1322,7 +1322,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
 
     showToast(
-      '🎉 Email berhasil diverifikasi! Selamat datang di DelPOS, semua fitur kasir POS kini dapat diakses.',
+      'Email berhasil diverifikasi. Seluruh fitur kasir kini siap digunakan.',
       'success'
     );
     setCurrentTab('dashboard');
@@ -1423,7 +1423,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
     } else {
       showToast(
-        `⚠️ Alamat email diperbarui, namun pengiriman email gagal: ${emailResult.error || 'Periksa server SMTP'}`,
+        `Email diperbarui, tetapi kode gagal dikirim: ${emailResult.error || 'periksa pengaturan SMTP'}`,
         'warning'
       );
     }
@@ -1589,7 +1589,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
     } else {
       showToast(
-        `⚠️ Pendaftaran berhasil, namun email gagal terkirim: ${emailResult.error || 'Periksa server SMTP'}. Anda dapat meminta kirim ulang kode.`,
+        `Pendaftaran selesai, tetapi email gagal dikirim: ${emailResult.error || 'periksa pengaturan SMTP'}. Anda bisa kirim ulang kode nanti.`,
         'warning'
       );
     }
@@ -1741,7 +1741,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return copy;
     });
 
-    showToast('🎉 Kata sandi berhasil diubah! Silakan masuk dengan kata sandi baru.', 'success');
+    showToast('Kata sandi berhasil diubah. Silakan masuk dengan sandi baru.', 'success');
     return { success: true, message: 'Kata sandi berhasil diubah!' };
   };
 
@@ -2126,7 +2126,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
       }
 
-      showToast('🎉 Pemulihan data cadangan berhasil!', 'success');
+      showToast('Data cadangan berhasil dipulihkan.', 'success');
       return { success: true, message: 'Pemulihan data berhasil' };
     } catch (err: any) {
       return { success: false, message: err.message || 'Gagal memulihkan cadangan data.' };
@@ -2823,7 +2823,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
 
     if (res.success) {
-      const msg = '🎉 Seluruh data produk, transaksi, & kas berhasil disinkronkan ke Google Spreadsheet!';
+      const msg = 'Data produk, transaksi, dan kas berhasil disinkronkan ke Google Spreadsheet.';
       showToast(msg, 'success');
       logSyncActivity(
         'FULL_SYNC',
@@ -2874,7 +2874,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         lastSyncStatus: 'success',
         lastSyncMessage: 'Koneksi terhubung optimal',
       }));
-      return { success: true, message: '✅ Koneksi Google Apps Script berhasil! Spreadsheet siap mencatat data.' };
+      return { success: true, message: 'Koneksi Google Apps Script berhasil. Spreadsheet siap menerima data.' };
     } else {
       logSyncActivity('TEST_PING', 'FAILED', 'Tes koneksi gagal', res.message);
       setGoogleSheetsConfig((prev) => ({
@@ -2966,7 +2966,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }));
 
       if (isSuccessful) {
-        showToast(`✅ ${summaryMsg}`, 'success');
+        showToast(summaryMsg, 'success');
         addCustomNotification({
           type: 'system',
           title: 'Cadangan Keuangan Otomatis Berhasil',

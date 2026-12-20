@@ -279,17 +279,17 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
           year: 'numeric',
         });
 
-    const msg = `*KONFIRMASI AKTIVASI SOFTWARE POS DELPOS* 🚀\n\n` +
+    const msg = `*KONFIRMASI AKTIVASI DELPOS*\n\n` +
       `Halo *${lic.clientName}* (${lic.businessName}),\n` +
-      `Terima kasih telah mempercayakan operasional kasir bisnis Anda kepada DelPOS (powered by microdata2r).\n\n` +
-      `Berikut adalah Kunci Serial Lisensi Resmi Anda:\n` +
-      `🔑 *KUNCI SERIAL:* \`${lic.licenseKey}\`\n` +
-      `📦 *Paket:* ${lic.tier} Edition\n` +
-      `⏳ *Masa Berlaku:* ${expiryText}\n` +
-      `💰 *Total Investasi:* ${formatCurrency(lic.price)}\n\n` +
-      `*Cara Aktivasi di Aplikasi:* Buka Menu Pengaturan ➔ Lisensi Software ➔ Masukkan Kunci Serial di atas ➔ Klik Aktivasi.\n\n` +
-      `_Salam Sukses,_\n` +
-      `*DelPOS Developer Team*`;
+      `Terima kasih telah menggunakan DelPOS (powered by microdata2r).\n\n` +
+      `Berikut kode serial lisensi Anda:\n` +
+      `*Serial:* \`${lic.licenseKey}\`\n` +
+      `*Paket:* ${lic.tier}\n` +
+      `*Masa berlaku:* ${expiryText}\n` +
+      `*Harga:* ${formatCurrency(lic.price)}\n\n` +
+      `*Cara aktivasi:* Buka Pengaturan > Lisensi aplikasi > Masukkan kode serial > Klik Aktifkan.\n\n` +
+      `_Salam,_\n` +
+      `*Tim DelPOS*`;
 
     const phoneClean = (lic.clientPhone || '').replace(/[^0-9]/g, '');
     const waUrl = phoneClean
@@ -307,17 +307,17 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       : 'Hari Ini';
 
     const msg = isExpired
-      ? `*PEMBERITAHUAN MASA LISENSI DELPOS BERAKHIR* ⚠️\n\n` +
+      ? `*PEMBERITAHUAN MASA LISENSI DELPOS BERAKHIR*\n\n` +
         `Yth. *${lic.clientName}* (${lic.businessName}),\n` +
-        `Kami menginformasikan bahwa lisensi software kasir DelPOS (${lic.tier} Edition) untuk toko Anda telah *kadaluarsa pada ${expiryDateStr}*.\n\n` +
-        `Untuk memastikan transaksi kasir tetap berjalan tanpa kendala, silakan hubungi kami untuk perpanjangan lisensi.\n` +
-        `🔑 Serial Terdaftar: \`${lic.licenseKey}\`\n\n` +
-        `Terima kasih atas kerja samanya.`
-      : `*PENGINGAT JATUH TEMPO LISENSI DELPOS* ⏳\n\n` +
+        `Lisensi DelPOS (${lic.tier}) untuk toko Anda telah *berakhir pada ${expiryDateStr}*.\n\n` +
+        `Silakan hubungi kami untuk perpanjangan agar transaksi kasir tetap berjalan lancar.\n` +
+        `Serial: \`${lic.licenseKey}\`\n\n` +
+        `Terima kasih.`
+      : `*PENGINGAT MASA LISENSI DELPOS*\n\n` +
         `Yth. *${lic.clientName}* (${lic.businessName}),\n` +
-        `Lisensi software kasir DelPOS (${lic.tier} Edition) untuk toko Anda akan *jatuh tempo dalam ${daysLeft} hari* (pada ${expiryDateStr}).\n\n` +
-        `Dapatkan promo perpanjangan hemat sekarang agar operasional toko tetap lancar.\n` +
-        `🔑 Serial: \`${lic.licenseKey}\`\n\n` +
+        `Lisensi DelPOS (${lic.tier}) untuk toko Anda akan *berakhir dalam ${daysLeft} hari* (${expiryDateStr}).\n\n` +
+        `Silakan hubungi kami jika ingin memperpanjang lebih awal.\n` +
+        `Serial: \`${lic.licenseKey}\`\n\n` +
         `Terima kasih.`;
 
     const phoneCleanVal = (lic.clientPhone || '').replace(/[^0-9]/g, '');
@@ -366,7 +366,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
 
     setRecentlyGenerated(newLic);
     refreshAllLicenses();
-    showToast(`🎉 Lisensi ${genTier} berhasil diterbitkan untuk ${genBusinessName}!`, 'success');
+    showToast(`Lisensi ${genTier} berhasil diterbitkan untuk ${genBusinessName}.`, 'success');
 
     // Reset fields except defaults
     setGenClientName('');
@@ -518,7 +518,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
     });
     setAuditLogs(AuditLogger.getLogs());
 
-    showToast('📦 Master Backup Massal Seluruh Tenant berhasil diunduh!', 'success');
+    showToast('Cadangan seluruh akun toko berhasil diunduh.', 'success');
   };
 
   // Trigger file restore for Mass Backup
@@ -552,7 +552,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
             },
           });
 
-          showToast('🎉 Pemulihan Data Massal Seluruh Tenant Berhasil!', 'success');
+          showToast('Data seluruh akun toko berhasil dipulihkan.', 'success');
         } else {
           setRestoreResultMsg({ type: 'error', text: result.message });
           showToast(result.message, 'error');
@@ -673,16 +673,16 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6 font-sans text-slate-900">
-        <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden p-6 sm:p-8 relative animate-in fade-in zoom-in-95 duration-200">
-          <div className="text-center mb-8">
-            <div className="h-16 w-16 mx-auto rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shadow-xs mb-4">
-              <ShieldCheck className="h-9 w-9" />
+        <div className="w-full max-w-md bg-white rounded-xl border border-slate-200 p-6 sm:p-8 relative">
+          <div className="text-center mb-6">
+            <div className="h-12 w-12 mx-auto rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700 mb-3">
+              <ShieldCheck className="h-6 w-6" />
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-              Super Admin Gateway
+            <h2 className="text-xl font-bold tracking-tight text-slate-900">
+              Panel Admin DelPOS
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              DelPOS POS Master Licensing & Fleet Control
+            <p className="text-xs text-slate-500 mt-1">
+              Kelola lisensi dan akun toko terdaftar
             </p>
           </div>
 
@@ -1084,18 +1084,19 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
             </div>
 
             {/* Master Universal Lifetime License Card */}
-            <div className="bg-gradient-to-r from-amber-500/10 via-indigo-500/10 to-emerald-500/10 p-4 sm:p-5 rounded-2xl border-2 border-amber-400/50 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="bg-amber-50/70 p-4 sm:p-5 rounded-xl border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-slate-950 font-black shadow-xs">
-                  <Sparkles className="h-5 w-5" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-200 text-amber-900">
+                  <Sparkles className="h-4 w-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-sm font-black text-slate-900 tracking-tight">
-                      KODE MASTER LISENSI SEUMUR HIDUP (UNIVERSAL LIFETIME)
+                    <h3 className="text-sm font-bold text-slate-900">
+                      Kode lisensi permanen (berlaku umum)
                     </h3>
-                    <span className="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded-full shadow-xs">
-                      1 Kode Untuk Semua Akun
+                    <span className="text-slate-300">·</span>
+                    <span className="text-xs font-medium text-amber-900">
+                      Bisa dipakai semua akun
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
@@ -1500,7 +1501,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               </div>
 
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-500">
-                🔒 Kunci lisensi diverifikasi dengan algoritma checksum SHA-256 internal sistem.
+                Kunci lisensi diverifikasi otomatis menggunakan checksum SHA-256.
               </div>
             </div>
           </div>
@@ -1984,17 +1985,17 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
           MODAL: EDIT HARGA STANDAR PAKET KATALOG
       ========================================================================= */}
       {editingTierModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-bold text-slate-900">
-                Ubah Harga Katalog: Paket {editingTierModal.tier}
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-md rounded-xl border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <h3 className="text-sm font-bold text-slate-900">
+                Ubah harga paket {editingTierModal.tier}
               </h3>
               <button
                 onClick={() => setEditingTierModal(null)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold"
+                className="text-slate-500 hover:text-slate-900 text-xs font-semibold px-2 py-1 rounded-lg hover:bg-slate-100"
               >
-                ✕
+                Tutup
               </button>
             </div>
 
@@ -2040,18 +2041,18 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
           MODAL: EDIT HARGA SATUAN LISENSI KLIEN
       ========================================================================= */}
       {priceEditLicense && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-md rounded-xl border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Perbarui Harga Lisensi Klien</h3>
+                <h3 className="text-sm font-bold text-slate-900">Ubah harga lisensi</h3>
                 <p className="text-xs text-slate-500">{priceEditLicense.businessName} ({priceEditLicense.clientName})</p>
               </div>
               <button
                 onClick={() => setPriceEditLicense(null)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold"
+                className="text-slate-500 hover:text-slate-900 text-xs font-semibold px-2 py-1 rounded-lg hover:bg-slate-100"
               >
-                ✕
+                Tutup
               </button>
             </div>
 
@@ -2110,18 +2111,18 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
           MODAL: DETAIL LISENSI LENGKAP
       ========================================================================= */}
       {selectedLicense && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-lg rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-lg rounded-xl border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Rincian Lengkap Lisensi</h3>
+                <h3 className="text-sm font-bold text-slate-900">Rincian lisensi</h3>
                 <p className="text-xs text-slate-500">{selectedLicense.businessName}</p>
               </div>
               <button
                 onClick={() => setSelectedLicense(null)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold"
+                className="text-slate-500 hover:text-slate-900 text-xs font-semibold px-2 py-1 rounded-lg hover:bg-slate-100"
               >
-                ✕
+                Tutup
               </button>
             </div>
 
@@ -2209,18 +2210,18 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
           MODAL: DETAIL AUDIT LOG ENTRY
       ========================================================================= */}
       {selectedAuditLog && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-lg rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-lg rounded-xl border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Detail Catatan Audit Log</h3>
+                <h3 className="text-sm font-bold text-slate-900">Rincian catatan aktivitas</h3>
                 <p className="text-xs text-slate-500 font-mono">{selectedAuditLog.id}</p>
               </div>
               <button
                 onClick={() => setSelectedAuditLog(null)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold"
+                className="text-slate-500 hover:text-slate-900 text-xs font-semibold px-2 py-1 rounded-lg hover:bg-slate-100"
               >
-                ✕
+                Tutup
               </button>
             </div>
 
@@ -2283,10 +2284,10 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
           MODAL: KONFIRMASI CLEAR AUDIT LOGS
       ========================================================================= */}
       {isConfirmClearAuditOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-sm rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 text-center animate-in zoom-in-95 duration-150">
-            <div className="h-12 w-12 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
-              <AlertTriangle className="h-6 w-6" />
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-sm rounded-xl border border-slate-200 p-5 space-y-4 text-center">
+            <div className="h-10 w-10 mx-auto rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200">
+              <AlertTriangle className="h-5 w-5" />
             </div>
             <h3 className="text-base font-bold text-slate-900">Bersihkan Seluruh Audit Log?</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
@@ -2314,15 +2315,15 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
           MODAL: RESULT GENERATE TEMPORARY CLIENT PIN
       ========================================================================= */}
       {resetPinModalUser && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-bold text-slate-900">PIN Pemulihan Klien Berhasil Dibuat</h3>
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-md rounded-xl border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <h3 className="text-sm font-bold text-slate-900">PIN pemulihan sudah dibuat</h3>
               <button
                 onClick={() => setResetPinModalUser(null)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold"
+                className="text-slate-500 hover:text-slate-900 text-xs font-semibold px-2 py-1 rounded-lg hover:bg-slate-100"
               >
-                ✕
+                Tutup
               </button>
             </div>
 

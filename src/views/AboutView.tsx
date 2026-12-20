@@ -1,224 +1,215 @@
 import React, { useState } from 'react';
 import {
-  Sparkles,
   ShieldCheck,
-  Zap,
   PackageCheck,
-  TrendingUp,
   FileSpreadsheet,
   HelpCircle,
   ChevronDown,
   ChevronUp,
-  CheckCircle2,
   Mail,
   Phone,
-  Store,
   PieChart,
   Monitor,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { DelPOSLogo } from '../components/brand/DelPOSLogo';
-import { DelPOSFeatureBadges } from '../components/brand/DelPOSFeatureBadges';
 import { APP_CONFIG } from '../utils/appConfig';
 
 export const AboutView: React.FC = () => {
-  const { setCurrentTab, storeProfile } = useApp();
+  const { setCurrentTab } = useApp();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const faqs = [
     {
-      q: `Bagaimana cara melakukan transaksi penjualan di ${APP_CONFIG.brand}?`,
-      a: 'Pada menu Penjualan (POS), pilih produk yang diinginkan atau scan barcode, lalu klik tombol bayar Tunai, QRIS Dinamis, atau Transfer Bank. Struk thermal otomatis dapat dicetak ke printer Bluetooth atau RawBT.',
+      q: `Bagaimana cara mencatat penjualan di ${APP_CONFIG.brand}?`,
+      a: 'Buka menu Kasir (POS), pilih produk atau scan barcode, lalu pilih metode pembayaran Tunai, Transfer Bank, atau Kartu Debit. Struk bisa langsung dicetak ke printer thermal Bluetooth atau RawBT.',
     },
     {
-      q: `Apakah ${APP_CONFIG.brand} mendukung antrian pesanan dengan Katalog Mandiri?`,
-      a: 'Ya! Pelanggan dapat scan QR katalog mandiri dari smartphone mereka, memilih menu makanan/minuman/produk, mengirim pesanan, dan kasir dapat mencetak struk antrian thermal berformat ritel modern.',
+      q: 'Apakah pelanggan bisa pesan sendiri lewat QR katalog?',
+      a: 'Ya. Pelanggan cukup memindai QR katalog dari HP mereka, memilih menu, lalu mengirim pesanan. Pesanan masuk otomatis ke halaman Antrian supaya kasir bisa langsung memproses dan mencetak struknya.',
     },
     {
-      q: 'Apakah laporan laba rugi sudah sesuai standar SAK EMKM?',
-      a: `Ya! Laporan Finansial ${APP_CONFIG.brand} dirancang otomatis menghitung Penjualan Bersih, Harga Pokok Penjualan (HPP), Laba Kotor, dan Beban Operasional untuk menghasilkan Laba Bersih akurat.`,
+      q: 'Bagaimana laporan laba rugi dihitung?',
+      a: 'Laporan keuangan menghitung penjualan bersih, modal barang (HPP), laba kotor, dan pengeluaran operasional secara otomatis dari transaksi dan catatan biaya yang Anda masukkan.',
     },
     {
-      q: 'Bagaimana cara menambahkan produk baru ke katalog kasir?',
-      a: 'Buka menu "Produk & Stok", lalu klik "Tambah Produk Baru". Masukkan nama produk, kategori, harga beli, harga jual, dan jumlah stok fisik awal.',
+      q: 'Bagaimana cara menambah produk baru?',
+      a: 'Masuk ke menu Produk, lalu tekan tombol Tambah Produk. Isi nama barang, kategori, harga modal, harga jual, dan jumlah stok awal.',
     },
     {
-      q: 'Apakah data transaksi dan kas tersimpan secara aman?',
-      a: 'Semua data transaksi, katalog produk, dan pembukuan arus kas tersimpan secara aman dan dapat diekspor kapan saja ke format CSV atau disinkronkan ke Google Spreadsheet.',
+      q: 'Apakah data usaha tersimpan dengan aman?',
+      a: 'Ya. Seluruh transaksi, daftar produk, dan catatan arus kas tersimpan di perangkat Anda dan dapat dicadangkan kapan saja ke file JSON, CSV, atau Google Spreadsheet.',
+    },
+  ];
+
+  const features = [
+    {
+      icon: Monitor,
+      title: 'Kasir harian yang cepat',
+      desc: 'Cari produk berdasarkan kategori atau scan barcode, hitung pajak otomatis, dan cetak struk thermal Bluetooth maupun RawBT.',
+    },
+    {
+      icon: PackageCheck,
+      title: 'Kontrol stok otomatis',
+      desc: 'Stok barang langsung berkurang setiap transaksi selesai, dilengkapi pengingat saat persediaan mulai menipis.',
+    },
+    {
+      icon: PieChart,
+      title: 'Ringkasan laba dan rugi',
+      desc: 'Lihat penjualan bersih, HPP, laba kotor, biaya operasional, dan margin usaha per bulan tanpa hitung manual.',
+    },
+    {
+      icon: FileSpreadsheet,
+      title: 'Arus kas dan ekspor laporan',
+      desc: 'Catat pemasukan dan pengeluaran harian, lalu ekspor laporan ke PDF, CSV, atau file cadangan JSON.',
     },
   ];
 
   return (
     <div id="about-view" className="space-y-6 max-w-5xl mx-auto pb-20 lg:pb-0">
-      {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#003B99] via-[#0055EE] to-[#0088FF] p-6 sm:p-10 text-white shadow-xl">
-        {/* Background glow orb */}
-        <div className="absolute -right-16 -top-16 w-80 h-80 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3.5 py-1 text-xs font-bold backdrop-blur-xs">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              <span>{APP_CONFIG.brand} - Versi {APP_CONFIG.version}</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              Solusi Kasir POS & Pembukuan Finansial Lengkap
-            </h1>
-            <p className="text-xs sm:text-sm text-cyan-50/90 leading-relaxed">
-              Didesain khusus untuk membantu pelaku usaha mikro, kecil, dan menengah di Indonesia
-              menjalankan operasional kasir harian yang cepat, antrian pesanan rapi, dan laporan laba rugi akurat.
+      {/* Intro Header */}
+      <section className="rounded-xl bg-white border border-slate-200 p-6 sm:p-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="md:col-span-8 space-y-3">
+            <p className="text-xs font-medium text-slate-500">
+              {APP_CONFIG.brand} · Versi {APP_CONFIG.version}
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
+              Kasir dan pembukuan harian untuk usaha kecil
+            </h1>
+            <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
+              Membantu Anda melayani pembeli lebih cepat, merapikan antrian pesanan, memantau stok,
+              dan membaca laporan keuangan usaha setiap bulan dari satu tempat.
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-2">
               <button
+                type="button"
                 onClick={() => setCurrentTab('pos')}
-                className="rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-[#0055EE] shadow-md hover:bg-slate-50 transition-all cursor-pointer"
+                className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                Mulai Transaksi Kasir
+                Buka Kasir
               </button>
               <button
+                type="button"
                 onClick={() => setCurrentTab('orders')}
-                className="rounded-xl border border-white/40 bg-white/10 px-5 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition-all cursor-pointer"
+                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Lihat Antrian Pesanan
               </button>
             </div>
           </div>
 
-          {/* 3D Brand Badge / Illustration */}
-          <div className="flex justify-center">
-            <div className="relative flex flex-col items-center justify-center p-6 sm:p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl">
-              <DelPOSLogo variant="splash" size="2xl" showPoweredBy={false} />
+          <div className="md:col-span-4 flex justify-start md:justify-end">
+            <div className="flex items-center justify-center p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <DelPOSLogo variant="default" size="lg" showPoweredBy={false} />
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* 4 Feature Badges Grid (Directly from User Image) */}
-      <div>
-        <h2 className="text-base font-bold text-[#1b1b23] mb-3">Keunggulan Utama {APP_CONFIG.brand}</h2>
-        <DelPOSFeatureBadges layout="grid" />
-      </div>
-
-      {/* Detailed Feature Breakdown */}
-      <div>
-        <h2 className="text-base font-bold text-[#1b1b23] mb-4">Fitur Lengkap Aplikasi</h2>
+      {/* Feature List */}
+      <section className="space-y-3">
+        <h2 className="text-sm font-semibold text-slate-900">Fitur utama</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-white border border-[#e2e1ec] shadow-xs space-y-2">
-            <div className="h-10 w-10 rounded-xl bg-blue-50 text-[#0066FF] flex items-center justify-center">
-              <Monitor className="h-5 w-5" />
-            </div>
-            <h3 className="text-sm font-bold text-[#1b1b23]">Point of Sale (POS) Kilat</h3>
-            <p className="text-xs text-[#767680] leading-relaxed">
-              Navigasi katalog cepat dengan kategori, barcode scanner, kalkulasi pajak otomatis, dan cetak struk thermal Bluetooth ESC/POS & RawBT.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-white border border-[#e2e1ec] shadow-xs space-y-2">
-            <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-              <PackageCheck className="h-5 w-5" />
-            </div>
-            <h3 className="text-sm font-bold text-[#1b1b23]">Manajemen Stok & Inventaris</h3>
-            <p className="text-xs text-[#767680] leading-relaxed">
-              Pelacakan stok fisik berkurang otomatis setelah transaksi, peringatan stok menipis, dan fitur restok instan satu-klik.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-white border border-[#e2e1ec] shadow-xs space-y-2">
-            <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
-              <PieChart className="h-5 w-5" />
-            </div>
-            <h3 className="text-sm font-bold text-[#1b1b23]">Laporan Laba & Rugi Lengkap</h3>
-            <p className="text-xs text-[#767680] leading-relaxed">
-              Kalkulasi otomatis HPP, laba kotor, beban operasional berkategori, hingga laba bersih usaha dan margin keuntungan sesuai SAK EMKM.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-white border border-[#e2e1ec] shadow-xs space-y-2">
-            <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
-              <FileSpreadsheet className="h-5 w-5" />
-            </div>
-            <h3 className="text-sm font-bold text-[#1b1b23]">Buku Kas & Ekspor Data</h3>
-            <p className="text-xs text-[#767680] leading-relaxed">
-              Pencatatan arus kas masuk/keluar, pelacakan beban harian, dan kemudahan ekspor riwayat serta laporan ke format CSV.
-            </p>
-          </div>
+          {features.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="p-5 rounded-xl bg-white border border-slate-200 space-y-2"
+              >
+                <div className="h-9 w-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+                  <Icon className="h-4.5 w-4.5" />
+                </div>
+                <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+              </div>
+            );
+          })}
         </div>
-      </div>
+      </section>
 
-      {/* Security & Cloud Assurance */}
-      <div className="flex items-center gap-4 p-5 rounded-2xl bg-blue-50 border border-blue-200 text-[#1b1b23]">
-        <div className="h-12 w-12 rounded-xl bg-[#0055EE] text-white flex items-center justify-center shrink-0">
-          <ShieldCheck className="h-6 w-6" />
+      {/* Security Notice */}
+      <section className="flex items-start gap-3.5 p-5 rounded-xl bg-slate-50 border border-slate-200">
+        <div className="h-9 w-9 rounded-lg bg-white border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+          <ShieldCheck className="h-4.5 w-4.5" />
         </div>
-        <div className="text-xs">
-          <h4 className="font-bold text-[#1b1b23] text-sm">Keamanan & Privasi Data Terjamin</h4>
-          <p className="text-[#46464f] mt-0.5 leading-relaxed">
-            Data transaksi, daftar harga, dan pembukuan Anda terenkripsi aman secara lokal dan cloud.
-            Didukung oleh teknologi sistem <strong>microdata2r</strong> yang terpercaya dan andal untuk operasional bisnis UMKM.
+        <div className="space-y-1">
+          <h3 className="text-sm font-semibold text-slate-900">Penyimpanan dan privasi data</h3>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Data transaksi, harga barang, dan pembukuan Anda dikelola oleh sistem{' '}
+            <strong className="font-semibold text-slate-900">microdata2r</strong> dan dapat dicadangkan
+            secara rutin agar riwayat usaha tetap aman saat berpindah perangkat.
           </p>
         </div>
-      </div>
+      </section>
 
       {/* FAQ Accordion */}
-      <div className="rounded-2xl border border-[#e2e1ec] bg-white p-6 shadow-xs space-y-4">
-        <div className="flex items-center gap-2 pb-2 border-b border-[#f3f2fa]">
-          <HelpCircle className="h-5 w-5 text-[#0055EE]" />
-          <h3 className="text-sm font-bold text-[#1b1b23]">Pertanyaan yang Sering Diajukan (FAQ)</h3>
+      <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+        <div className="flex items-center gap-2 px-5 py-4 border-b border-slate-200">
+          <HelpCircle className="h-4 w-4 text-slate-500" />
+          <h2 className="text-sm font-semibold text-slate-900">Pertanyaan umum</h2>
         </div>
 
-        <div className="divide-y divide-[#f3f2fa]">
+        <div className="divide-y divide-slate-100">
           {faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
-              <div key={idx} className="py-3">
+              <div key={idx} className="px-5 py-3.5">
                 <button
+                  type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between text-left text-xs font-bold text-[#1b1b23] hover:text-[#0055EE]"
+                  className="flex w-full items-center justify-between gap-4 text-left text-xs font-semibold text-slate-900 hover:text-indigo-700 transition-colors cursor-pointer"
                 >
                   <span>{faq.q}</span>
-                  {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  {isOpen ? (
+                    <ChevronUp className="h-4 w-4 text-slate-400 shrink-0" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4 text-slate-400 shrink-0" />
+                  )}
                 </button>
                 {isOpen && (
-                  <p className="mt-2 text-xs text-[#767680] leading-relaxed pl-2 border-l-2 border-[#0055EE]">
-                    {faq.a}
-                  </p>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed pr-6">{faq.a}</p>
                 )}
               </div>
             );
           })}
         </div>
-      </div>
+      </section>
 
       {/* Contact Support */}
-      <div id="about-support-card" className="p-5 rounded-2xl bg-white border border-[#e2e1ec] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <section
+        id="about-support-card"
+        className="p-5 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs"
+      >
         <div className="flex items-center gap-3">
           <DelPOSLogo variant="icon-only" size="md" />
           <div>
-            <p className="font-bold text-[#1b1b23]">Butuh Bantuan Lebih Lanjut?</p>
-            <p className="text-[#767680]">Hubungi tim dukungan resmi {APP_CONFIG.brand}</p>
+            <p className="font-semibold text-slate-900">Butuh bantuan?</p>
+            <p className="text-slate-500">Hubungi dukungan {APP_CONFIG.brand} bila ada kendala penggunaan</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <a
             id="link-support-email"
             href="mailto:digitalserviceprint.io@gmail.com"
-            className="flex items-center gap-1.5 rounded-xl border border-[#e2e1ec] bg-[#fcf8ff] px-3.5 py-2 font-semibold text-[#1b1b23] hover:border-[#0055EE] hover:bg-blue-50 transition-all"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
             title="Kirim email ke digitalserviceprint.io@gmail.com"
           >
-            <Mail className="h-4 w-4 text-[#0055EE]" />
+            <Mail className="h-3.5 w-3.5 text-slate-500" />
             <span>digitalserviceprint.io@gmail.com</span>
           </a>
           <a
             id="link-support-phone"
             href="tel:082186371356"
-            className="flex items-center gap-1.5 rounded-xl bg-[#0055EE] px-3.5 py-2 font-bold text-white shadow-xs hover:bg-[#0044CC] transition-all"
-            title="Hubungi telepon / WhatsApp 082186371356"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 font-semibold text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 tabular-nums"
+            title="Hubungi telepon atau WhatsApp 082186371356"
           >
-            <Phone className="h-4 w-4" />
+            <Phone className="h-3.5 w-3.5" />
             <span>082186371356</span>
           </a>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

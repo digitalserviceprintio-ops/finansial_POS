@@ -3,17 +3,6 @@ import {
   X,
   Printer,
   FileText,
-  Building,
-  CheckCircle2,
-  Calendar,
-  CreditCard,
-  Banknote,
-  DollarSign,
-  TrendingUp,
-  Package,
-  User,
-  Clock,
-  Download,
 } from 'lucide-react';
 import { Transaction, Product, StoreProfile } from '../../types';
 
@@ -131,52 +120,55 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="w-full max-w-3xl rounded-3xl border border-[#e2e1ec] bg-white p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4">
+      <div className="w-full max-w-3xl rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 max-h-[92vh] flex flex-col">
         {/* Modal Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#f3f2fa] shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-50 text-[#4648d4]">
-              <FileText className="h-5 w-5" />
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200 shrink-0 gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700">
+              <FileText className="h-4 w-4" />
             </div>
-            <div>
-              <h3 className="text-base font-extrabold text-[#1b1b23]">
-                Pratinjau Cetak Laporan Penjualan
+            <div className="min-w-0">
+              <h3 className="text-base font-semibold text-slate-900 truncate">
+                Pratinjau Cetak Laporan
               </h3>
-              <p className="text-xs text-[#767680]">
-                Dokumen rekap detail transaksi penjualan ({periodLabel})
+              <p className="text-xs text-slate-500">
+                Rekap transaksi penjualan · {periodLabel}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Format toggle */}
-            <div className="hidden sm:flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden sm:flex rounded-lg bg-slate-100 border border-slate-200 p-1 text-xs font-medium">
               <button
+                type="button"
                 onClick={() => setPrintFormat('a4')}
-                className={`px-3 py-1 rounded-lg transition-all ${
+                className={`px-3 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                   printFormat === 'a4'
-                    ? 'bg-white text-[#4648d4] shadow-2xs'
+                    ? 'bg-white text-slate-900 border border-slate-200'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                A4 / Lembar Resmi
+                A4
               </button>
               <button
+                type="button"
                 onClick={() => setPrintFormat('thermal')}
-                className={`px-3 py-1 rounded-lg transition-all ${
+                className={`px-3 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                   printFormat === 'thermal'
-                    ? 'bg-white text-[#4648d4] shadow-2xs'
+                    ? 'bg-white text-slate-900 border border-slate-200'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Struk Thermal Kasir
+                Struk Thermal
               </button>
             </div>
 
             <button
+              type="button"
               onClick={onClose}
-              className="rounded-xl p-2 text-[#767680] hover:bg-[#f3f2fa] transition-colors"
+              aria-label="Tutup pratinjau cetak"
+              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -248,9 +240,9 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
                     <span>{formatCurrency(totalTax)}</span>
                   </div>
                 )}
-                <div className="flex justify-between pt-1 border-t border-slate-300 text-sm font-black text-slate-900">
+                <div className="flex justify-between pt-1 border-t border-slate-300 text-sm font-bold text-slate-900 tabular-nums">
                   <span>TOTAL OMZET BERSIH:</span>
-                  <span className="text-[#4648d4]">{formatCurrency(netSales)}</span>
+                  <span className="text-indigo-700">{formatCurrency(netSales)}</span>
                 </div>
                 <div className="flex justify-between text-[11px] text-slate-600 pt-1">
                   <span>Rata-Rata Transaksi (AOV):</span>
@@ -377,24 +369,26 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
         </div>
 
         {/* Modal Bottom Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#f3f2fa] shrink-0">
-          <div className="text-xs text-[#767680] text-center sm:text-left">
-            Siap dicetak ke printer standar atau simpan PDF melalui menu cetak browser.
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200 shrink-0">
+          <div className="text-xs text-slate-500 text-center sm:text-left">
+            Bisa dicetak ke printer atau disimpan sebagai PDF dari jendela cetak.
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
+              type="button"
               onClick={onClose}
-              className="flex-1 sm:flex-none rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-200 transition-all"
+              className="flex-1 sm:flex-none rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Tutup
             </button>
             <button
+              type="button"
               onClick={handlePrint}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-xl bg-[#4648d4] hover:bg-[#3435ad] px-5 py-2.5 text-xs font-bold text-white shadow-md transition-all active:scale-98"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 px-5 py-2 text-xs font-medium text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Printer className="h-4 w-4" />
-              <span>Cetak Laporan Sekarang</span>
+              <span>Cetak laporan</span>
             </button>
           </div>
         </div>

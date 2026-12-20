@@ -1,108 +1,135 @@
-import React from 'react';
-import {
-  CreditCard,
-  TrendingUp,
-  PieChart,
-  ShieldCheck,
-  BarChart3,
-  Sparkles,
-} from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Receipt, BarChart3, ShieldCheck } from 'lucide-react';
+
+const HIGHLIGHTS = [
+  {
+    id: 'pos',
+    title: 'Kasir cepat',
+    short: 'Cetak struk thermal langsung.',
+    detail: 'Catat transaksi tunai, transfer, atau debit dalam hitungan detik lengkap dengan cetak struk Bluetooth.',
+    icon: Receipt,
+  },
+  {
+    id: 'report',
+    title: 'Laporan rapi',
+    short: 'Laba rugi terhitung otomatis.',
+    detail: 'Pantau omzet harian, arus kas, dan ringkasan laba rugi bulanan tanpa repot rekap manual.',
+    icon: BarChart3,
+  },
+  {
+    id: 'backup',
+    title: 'Data aman',
+    short: 'Cadangkan rutin ke Drive.',
+    detail: 'Simpan cadangan transaksi ke Google Drive atau Spreadsheet agar riwayat toko selalu terlindungi.',
+    icon: ShieldCheck,
+  },
+] as const;
 
 export const AuthHeroIllustration: React.FC = () => {
-  return (
-    <div className="relative w-full max-w-lg lg:max-w-none mx-auto flex items-center justify-center select-none py-4">
-      {/* Soft ambient background glows matching template */}
-      <div className="absolute -inset-6 bg-gradient-to-tr from-blue-200/40 via-sky-100/30 to-indigo-100/40 rounded-full blur-3xl -z-10 pointer-events-none" />
-      <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-blue-400/10 blur-2xl rounded-full -z-10 pointer-events-none" />
+  const [activeId, setActiveId] = useState<(typeof HIGHLIGHTS)[number]['id']>('pos');
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const sheenRef = useRef<HTMLDivElement | null>(null);
 
-      {/* Main Illustration Area - Clean, borderless and seamlessly merged with canvas */}
-      <div className="relative w-full aspect-square sm:aspect-4/3 lg:aspect-square max-h-[520px] flex items-center justify-center">
-        {/* Organic Background Waves & Vector Orbs */}
-        <div className="absolute inset-4 rounded-full bg-gradient-to-b from-blue-50/60 to-transparent blur-md -z-10" />
-        
-        {/* Seamless Vector Art Container with smooth feathered edge blending */}
-        <div 
-          className="relative w-full h-full flex items-center justify-center overflow-hidden"
-          style={{
-            WebkitMaskImage: 'radial-gradient(ellipse 94% 92% at 50% 50%, black 72%, transparent 99%)',
-            maskImage: 'radial-gradient(ellipse 94% 92% at 50% 50%, black 72%, transparent 99%)',
-          }}
-        >
+  const activeHighlight = HIGHLIGHTS.find((item) => item.id === activeId) || HIGHLIGHTS[0];
+  const activeIndex = HIGHLIGHTS.findIndex((item) => item.id === activeId);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = frameRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rotateX = (0.5 - py) * 7;
+    const rotateY = (px - 0.5) * 9;
+    el.style.transform = `perspective(960px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1)`;
+    if (sheenRef.current) {
+      sheenRef.current.style.opacity = '1';
+      sheenRef.current.style.background = `radial-gradient(360px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.48), transparent 62%)`;
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (frameRef.current) {
+      frameRef.current.style.transform = 'perspective(960px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    }
+    if (sheenRef.current) {
+      sheenRef.current.style.opacity = '0';
+    }
+  };
+
+  return (
+    <div className="w-full max-w-md mx-auto space-y-6 select-none animate-glass-panel-in">
+      <div className="space-y-3">
+        <h1 className="text-3xl xl:text-[2.15rem] font-bold tracking-tight text-slate-900 leading-[1.16]">
+          Kelola kasir dan keuangan usaha dalam satu tempat.
+        </h1>
+        <p className="text-sm text-slate-600 leading-relaxed">
+          Catat penjualan harian, pantau stok barang, terima pesanan dari meja, dan baca laporan
+          laba rugi bulanan dengan lebih tenang.
+        </p>
+      </div>
+
+      {/* Interactive 3D-Tilt Liquid Glass Showcase Frame */}
+      <div
+        ref={frameRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="relative rounded-2xl p-2.5 liquid-glass-surface transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+      >
+        <div className="relative rounded-xl overflow-hidden bg-white/80">
           <img
             src="/delpos_vector_clean.jpg"
-            alt="DelPOS Smart POS & Finance Cashier"
+            alt="Kasir dan pembukuan usaha DelPOS"
             referrerPolicy="no-referrer"
             onError={(e) => {
-              // fallback to delpos_login_hero.jpg if needed
               const target = e.currentTarget;
               if (target.src.indexOf('delpos_login_hero.jpg') === -1) {
                 target.src = '/delpos_login_hero.jpg';
               }
             }}
-            className="w-full h-full object-cover object-center transform hover:scale-102 transition-transform duration-700 ease-out"
+            className="w-full aspect-4/3 object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
           />
+          <div
+            ref={sheenRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
+          />
+        </div>
+      </div>
 
-          {/* Smooth bottom desk grounding blend */}
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f0f5ff]/60 via-[#f0f5ff]/20 to-transparent pointer-events-none" />
+      {/* Interactive Feature Tabs with Sliding Glass Pill */}
+      <div className="space-y-3">
+        <div className="relative grid grid-cols-3 p-1 rounded-xl liquid-glass-subtle">
+          <div
+            aria-hidden="true"
+            className="absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-white/95 border border-white shadow-[0_4px_12px_-4px_rgba(15,23,42,0.12)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            style={{ transform: `translateX(${activeIndex * 100}%)` }}
+          />
+          {HIGHLIGHTS.map((item) => {
+            const Icon = item.icon;
+            const isActive = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveId(item.id)}
+                className={`relative z-10 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap ${
+                  isActive ? 'text-indigo-800 font-semibold' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Icon className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${isActive ? 'scale-110 text-indigo-700' : ''}`} />
+                <span className="truncate">{item.title}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* ============================================================ */}
-        {/* Floating Decorative Badges (Crisp 3D Vector Accents) */}
-        {/* ============================================================ */}
-
-        {/* 1. Floating Pill Card: "Transaksi Lebih Mudah" */}
-        <div className="absolute top-6 left-2 sm:top-8 sm:left-4 z-20 flex items-center gap-2.5 rounded-2xl bg-white/95 backdrop-blur-md px-3.5 py-2.5 shadow-xl border border-white/80 hover:-translate-y-0.5 transition-transform">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-[#0055EE] shadow-2xs">
-            <BarChart3 className="h-5 w-5" strokeWidth={2.5} />
-          </div>
-          <div>
-            <span className="block text-xs sm:text-sm font-extrabold text-[#0055EE] leading-tight">
-              Transaksi
-            </span>
-            <span className="block text-[11px] sm:text-xs font-bold text-[#0055EE]/90 leading-tight">
-              Lebih Mudah
-            </span>
-          </div>
-        </div>
-
-        {/* 2. Floating Circular Bubble: Credit Card (Blue) */}
         <div
-          className="absolute -top-2 left-[32%] sm:left-[36%] z-20 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#0052cc] to-[#0077ff] text-white shadow-lg border-2 border-white/90 hover:scale-110 transition-transform animate-bounce duration-1000"
-          style={{ animationDuration: '3.5s' }}
-          title="Pembayaran Digital & Kartu"
+          key={activeHighlight.id}
+          className="px-4 py-3 rounded-xl liquid-glass-subtle animate-glass-panel-in"
         >
-          <CreditCard className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={2.2} />
-        </div>
-
-        {/* 3. Floating Circular Bubble: Growth Trending Arrow (Green) */}
-        <div
-          className="absolute top-4 right-[26%] sm:right-[28%] z-20 flex h-11 w-11 sm:h-13 sm:w-13 items-center justify-center rounded-full bg-gradient-to-tr from-emerald-600 to-green-500 text-white shadow-lg border-2 border-white/90 hover:scale-110 transition-transform animate-pulse"
-          title="Pertumbuhan Penjualan & Keuangan"
-        >
-          <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
-        </div>
-
-        {/* 4. Floating Circular Bubble: Pie Chart (Orange / Amber) */}
-        <div
-          className="absolute top-20 right-3 sm:top-24 sm:right-4 z-20 flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 to-yellow-400 text-white shadow-lg border-2 border-white/90 hover:scale-110 transition-transform"
-          title="Laporan Penjualan Akurat"
-        >
-          <PieChart className="h-6 w-6" strokeWidth={2.3} />
-        </div>
-
-        {/* 5. Floating Circular Bubble: Security Shield (Cyan / Light Blue) */}
-        <div
-          className="absolute top-40 right-1 sm:top-44 sm:right-2 z-20 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-gradient-to-tr from-sky-500 to-blue-500 text-white shadow-lg border-2 border-white/90 hover:scale-110 transition-transform"
-          title="Cloud Backup & Terenkripsi"
-        >
-          <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.4} />
-        </div>
-
-        {/* 6. Thumbs-Up Blue Sparkles Accent */}
-        <div className="absolute top-[48%] left-[62%] sm:left-[60%] z-20 pointer-events-none">
-          <div className="flex items-center gap-1 text-sky-400 animate-pulse">
-            <Sparkles className="h-5 w-5 drop-shadow-md" />
-          </div>
+          <p className="text-xs font-semibold text-slate-900">{activeHighlight.short}</p>
+          <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">{activeHighlight.detail}</p>
         </div>
       </div>
     </div>
