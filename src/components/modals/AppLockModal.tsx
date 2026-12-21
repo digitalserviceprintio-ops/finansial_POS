@@ -97,7 +97,7 @@ export const AppLockModal: React.FC = () => {
             <span>Terkunci otomatis setelah {lockDurationMinutes} menit</span>
           </div>
 
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-indigo-700">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-orange-700">
             {isSuccess ? (
               <Unlock className="h-5 w-5 text-emerald-600" />
             ) : (
@@ -133,7 +133,7 @@ export const AppLockModal: React.FC = () => {
                   {currentUser.fullName}
                 </p>
                 <span className="text-slate-300">·</span>
-                <span className="text-[11px] font-medium text-indigo-700 shrink-0">
+                <span className="text-[11px] font-medium text-orange-700 shrink-0">
                   {currentUser.role === 'owner' ? 'Pemilik' : 'Kasir'}
                 </span>
               </div>
@@ -162,7 +162,7 @@ export const AppLockModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setUseKeypad(!useKeypad)}
-                  className="text-[11px] font-semibold text-indigo-700 hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold text-orange-700 hover:underline cursor-pointer"
                 >
                   {useKeypad ? 'Pakai keyboard' : 'Pakai numpad'}
                 </button>
@@ -181,7 +181,7 @@ export const AppLockModal: React.FC = () => {
                   className={`w-full rounded-lg border py-2.5 pl-3 pr-10 text-sm text-slate-900 focus:outline-none ${
                     errorMsg
                       ? 'border-red-400 bg-red-50'
-                      : 'border-slate-300 bg-white focus:border-indigo-700'
+                      : 'border-slate-300 bg-white focus:border-orange-700'
                   }`}
                 />
                 <button
@@ -230,7 +230,7 @@ export const AppLockModal: React.FC = () => {
             <button
               type="submit"
               disabled={isSuccess}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-700 py-2.5 px-4 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-70 cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-orange-700 py-2.5 px-4 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-70 cursor-pointer"
             >
               {isSuccess ? (
                 <>

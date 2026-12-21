@@ -90,7 +90,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({ isOpen, onClos
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               placeholder="Contoh: Belanja minyak goreng dan beras"
-              className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-700 focus:outline-none"
             />
           </div>
 
@@ -102,7 +102,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({ isOpen, onClos
                 onChange={(e) =>
                   setFormData({ ...formData, category: e.target.value as (typeof categories)[number] })
                 }
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -120,7 +120,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({ isOpen, onClos
                 required
                 value={formData.amount}
                 onChange={(e) => setFormData({ ...formData, amount: parseFloat(e.target.value) || 0 })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs font-semibold text-red-700 tabular-nums focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs font-semibold text-red-700 tabular-nums focus:border-orange-700 focus:outline-none"
               />
             </div>
           </div>
@@ -133,7 +133,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({ isOpen, onClos
                 value={formData.recipient}
                 onChange={(e) => setFormData({ ...formData, recipient: e.target.value })}
                 placeholder="Contoh: Toko Berkah, PLN"
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-700 focus:outline-none"
               />
             </div>
             <div>
@@ -142,7 +142,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({ isOpen, onClos
                 type="text"
                 value={formData.refNumber}
                 onChange={(e) => setFormData({ ...formData, refNumber: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 font-mono text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 font-mono text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
               />
             </div>
           </div>

@@ -141,7 +141,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
               placeholder="Contoh: Minuman Dingin, Kopi, Makanan Ringan"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-700 focus:outline-none"
             />
           </div>
 
@@ -154,7 +154,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
               placeholder="Catatan singkat untuk kategori ini"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-700 focus:outline-none"
             />
           </div>
 
@@ -199,7 +199,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
                     onClick={() => setIconName(item.name)}
                     className={`flex items-center gap-2 rounded-lg border p-2 text-xs font-medium cursor-pointer ${
                       isSelected
-                        ? 'border-indigo-700 bg-indigo-50 text-indigo-700 font-semibold'
+                        ? 'border-orange-700 bg-orange-50 text-orange-700 font-semibold'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -221,7 +221,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
             </button>
             <button
               type="submit"
-              className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 cursor-pointer"
             >
               {editingCategory ? <Edit2 className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
               <span>{editingCategory ? 'Simpan' : 'Tambah'}</span>

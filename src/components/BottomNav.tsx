@@ -51,7 +51,7 @@ export const BottomNav: React.FC = () => {
               whileTap={{ scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 520, damping: 26 }}
               aria-current={isActive ? 'page' : undefined}
-              className="relative flex flex-1 flex-col items-center justify-end h-full pb-1.5 min-h-[44px] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-xl"
+              className="relative flex flex-1 flex-col items-center justify-end h-full pb-1.5 min-h-[44px] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-xl"
             >
               {/* Lifted Spring Indicator & Icon Container */}
               <motion.div
@@ -79,7 +79,7 @@ export const BottomNav: React.FC = () => {
                       damping: 28,
                       mass: 0.9,
                     }}
-                    className="absolute inset-0 rounded-2xl border-4 border-[#EFF2F7] dark:border-[#0B0C0F] bg-gradient-to-br from-indigo-700 to-indigo-600 shadow-[0_10px_22px_-6px_rgba(55,48,163,0.58),inset_0_1px_0_rgba(255,255,255,0.3)] -m-1"
+                    className="absolute inset-0 rounded-2xl border-4 border-[#F1EDE7] dark:border-[#0B0C0F] bg-gradient-to-br from-orange-500 to-orange-600 shadow-[0_10px_22px_-6px_rgba(234,88,12,0.58),inset_0_1px_0_rgba(255,255,255,0.34)] -m-1"
                   />
                 )}
 
@@ -124,7 +124,7 @@ export const BottomNav: React.FC = () => {
                 }}
                 className={`text-[10.5px] sm:text-[11px] leading-none whitespace-nowrap transition-colors duration-200 -mt-1.5 ${
                   isActive
-                    ? 'font-semibold text-indigo-700 dark:text-indigo-300'
+                    ? 'font-semibold text-orange-700 dark:text-orange-300'
                     : 'font-medium text-slate-600 dark:text-zinc-300'
                 }`}
               >

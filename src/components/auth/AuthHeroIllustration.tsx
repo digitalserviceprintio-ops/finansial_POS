@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Receipt, BarChart3, ShieldCheck } from 'lucide-react';
+import { HeroLiveChartBadge, HeroLiveReceiptBadge } from '../brand/AnimatedIllustrations';
 
 const HIGHLIGHTS = [
   {
@@ -94,6 +95,8 @@ export const AuthHeroIllustration: React.FC = () => {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
           />
+          <HeroLiveReceiptBadge />
+          <HeroLiveChartBadge />
         </div>
       </div>
 

@@ -224,7 +224,7 @@ export const CustomersView: React.FC = () => {
   const getTierTextClass = (tier?: CustomerTier) => {
     switch (tier) {
       case 'VIP':
-        return 'text-indigo-700 font-semibold';
+        return 'text-orange-700 font-semibold';
       case 'Gold':
         return 'text-amber-700 font-semibold';
       case 'Silver':
@@ -330,7 +330,7 @@ export const CustomersView: React.FC = () => {
             id="btn-add-customer"
             type="button"
             onClick={handleOpenAddModal}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Tambah Pelanggan</span>
@@ -398,7 +398,7 @@ export const CustomersView: React.FC = () => {
                 placeholder="Cari nama, nomor WhatsApp, email, atau alamat..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
               />
               {searchQuery && (
                 <button
@@ -417,7 +417,7 @@ export const CustomersView: React.FC = () => {
                 id="filter-customer-debt"
                 value={debtFilter}
                 onChange={(e) => setDebtFilter(e.target.value as 'all' | 'has_debt' | 'no_debt')}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
               >
                 <option value="all">Semua status bon</option>
                 <option value="has_debt">Ada piutang</option>
@@ -430,7 +430,7 @@ export const CustomersView: React.FC = () => {
                 onChange={(e) =>
                   setSortBy(e.target.value as 'spent' | 'orders' | 'name' | 'newest' | 'debt')
                 }
-                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
               >
                 <option value="spent">Belanja terbanyak</option>
                 <option value="orders">Pesanan terbanyak</option>
@@ -605,7 +605,7 @@ export const CustomersView: React.FC = () => {
                               id={`btn-pos-${c.id}`}
                               type="button"
                               onClick={() => handleStartTransactionForCustomer(c)}
-                              className="p-1.5 rounded-md text-slate-500 hover:bg-indigo-50 hover:text-indigo-700 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-md text-slate-500 hover:bg-orange-50 hover:text-orange-700 transition-colors cursor-pointer"
                               title="Pilih di kasir"
                             >
                               <ShoppingBag className="h-4 w-4" />
@@ -722,7 +722,7 @@ export const CustomersView: React.FC = () => {
                           onClick={() => handleStartTransactionForCustomer(c)}
                           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                         >
-                          <ShoppingBag className="h-3.5 w-3.5 text-indigo-700" />
+                          <ShoppingBag className="h-3.5 w-3.5 text-orange-700" />
                           <span>Kasir</span>
                         </button>
                       </div>
@@ -787,7 +787,7 @@ export const CustomersView: React.FC = () => {
                   placeholder="Contoh: Siti Rahmawati"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
                 />
               </div>
 
@@ -801,7 +801,7 @@ export const CustomersView: React.FC = () => {
                     placeholder="08123456789"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 tabular-nums focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 tabular-nums focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
                   />
                 </div>
                 <div>
@@ -811,7 +811,7 @@ export const CustomersView: React.FC = () => {
                     placeholder="email@domain.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
                   />
                 </div>
               </div>
@@ -824,7 +824,7 @@ export const CustomersView: React.FC = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, tier: e.target.value as CustomerTier })
                     }
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
                   >
                     <option value="Reguler">Reguler</option>
                     <option value="Silver">Silver</option>
@@ -843,7 +843,7 @@ export const CustomersView: React.FC = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, debt: Number(e.target.value) || 0 })
                     }
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 tabular-nums focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 tabular-nums focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
                   />
                 </div>
               </div>
@@ -855,7 +855,7 @@ export const CustomersView: React.FC = () => {
                   placeholder="Jl. Mawar No. 10"
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
                 />
               </div>
 
@@ -866,7 +866,7 @@ export const CustomersView: React.FC = () => {
                   placeholder="Misalnya: biasa pesan kopi tanpa gula"
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
                 />
               </div>
 
@@ -879,7 +879,7 @@ export const CustomersView: React.FC = () => {
                   placeholder="https://..."
                   value={formData.avatarUrl}
                   onChange={(e) => setFormData({ ...formData, avatarUrl: e.target.value })}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 font-mono text-[11px] focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-slate-900 font-mono text-[11px] focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
                 />
               </div>
 
@@ -893,7 +893,7 @@ export const CustomersView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+                  className="rounded-lg bg-orange-700 px-4 py-2 font-semibold text-white hover:bg-orange-800 cursor-pointer"
                 >
                   {editingCustomer ? 'Simpan' : 'Tambah Pelanggan'}
                 </button>
@@ -995,7 +995,7 @@ export const CustomersView: React.FC = () => {
                           isAdding: true,
                         })
                       }
-                      className="text-xs font-medium text-indigo-700 hover:underline cursor-pointer"
+                      className="text-xs font-medium text-orange-700 hover:underline cursor-pointer"
                     >
                       Ubah poin
                     </button>
@@ -1036,7 +1036,7 @@ export const CustomersView: React.FC = () => {
                       setDetailCustomer(null);
                       handleStartTransactionForCustomer(detailCustomer);
                     }}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 text-white py-2 font-semibold hover:bg-indigo-800 cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-orange-700 text-white py-2 font-semibold hover:bg-orange-800 cursor-pointer"
                   >
                     <ShoppingBag className="h-3.5 w-3.5" />
                     <span>Buka Kasir</span>
@@ -1091,7 +1091,7 @@ export const CustomersView: React.FC = () => {
                   setDetailCustomer(null);
                   handleOpenEditModal(target);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-orange-700 hover:underline cursor-pointer"
               >
                 <Edit2 className="h-3.5 w-3.5" />
                 Ubah data
@@ -1146,12 +1146,12 @@ export const CustomersView: React.FC = () => {
                 max={debtPayingCustomer.debt || 0}
                 value={debtPaymentAmount || ''}
                 onChange={(e) => setDebtPaymentAmount(Number(e.target.value) || 0)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 tabular-nums focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 tabular-nums focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
               />
               <button
                 type="button"
                 onClick={() => setDebtPaymentAmount(debtPayingCustomer.debt || 0)}
-                className="mt-2 text-xs font-medium text-indigo-700 hover:underline cursor-pointer tabular-nums"
+                className="mt-2 text-xs font-medium text-orange-700 hover:underline cursor-pointer tabular-nums"
               >
                 Isi lunas ({formatCurrency(debtPayingCustomer.debt || 0)})
               </button>
@@ -1252,7 +1252,7 @@ export const CustomersView: React.FC = () => {
                     amount: Math.max(1, Number(e.target.value) || 0),
                   })
                 }
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 tabular-nums focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 tabular-nums focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
               />
             </div>
 
@@ -1278,7 +1278,7 @@ export const CustomersView: React.FC = () => {
                   }
                   setPointsAdjustModal({ ...pointsAdjustModal, isOpen: false });
                 }}
-                className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+                className="rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 cursor-pointer"
               >
                 Simpan
               </button>

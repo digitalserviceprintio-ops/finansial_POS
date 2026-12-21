@@ -205,14 +205,14 @@ export const LicenseExpirationAlert: React.FC = () => {
               <div
                 key={pkg.tier}
                 className={`rounded-lg p-3.5 bg-white border ${
-                  pkg.highlight ? 'border-indigo-300' : 'border-slate-200'
+                  pkg.highlight ? 'border-orange-300' : 'border-slate-200'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <h5 className="text-xs font-semibold text-slate-900">
                     Paket {pkg.name}
                   </h5>
-                  <span className={`text-[11px] font-medium ${pkg.highlight ? 'text-indigo-700' : 'text-slate-500'}`}>
+                  <span className={`text-[11px] font-medium ${pkg.highlight ? 'text-orange-700' : 'text-slate-500'}`}>
                     {pkg.highlight ? `${pkg.badge} · ${pkg.period}` : pkg.period}
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export const LicenseExpirationAlert: React.FC = () => {
                   rel="noreferrer"
                   className={`w-full py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                     pkg.highlight
-                      ? 'bg-indigo-700 hover:bg-indigo-800 text-white'
+                      ? 'bg-orange-700 hover:bg-orange-800 text-white'
                       : 'bg-slate-900 hover:bg-slate-800 text-white'
                   }`}
                 >
@@ -319,14 +319,14 @@ export const LicenseExpirationAlert: React.FC = () => {
             <div
               key={pkg.tier}
               className={`rounded-lg p-3.5 bg-white border ${
-                pkg.highlight ? 'border-indigo-300' : 'border-slate-200'
+                pkg.highlight ? 'border-orange-300' : 'border-slate-200'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <h5 className="text-xs font-semibold text-slate-900">
                   Paket {pkg.name}
                 </h5>
-                <span className={`text-[11px] font-medium ${pkg.highlight ? 'text-indigo-700' : 'text-slate-500'}`}>
+                <span className={`text-[11px] font-medium ${pkg.highlight ? 'text-orange-700' : 'text-slate-500'}`}>
                   {pkg.highlight ? `${pkg.badge} · ${pkg.period}` : pkg.period}
                 </span>
               </div>
@@ -347,7 +347,7 @@ export const LicenseExpirationAlert: React.FC = () => {
                 rel="noreferrer"
                 className={`w-full py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                   pkg.highlight
-                    ? 'bg-indigo-700 hover:bg-indigo-800 text-white'
+                    ? 'bg-orange-700 hover:bg-orange-800 text-white'
                     : 'bg-slate-900 hover:bg-slate-800 text-white'
                 }`}
               >

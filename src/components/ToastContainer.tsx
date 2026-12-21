@@ -23,9 +23,9 @@ export const ToastContainer: React.FC = () => {
           Icon = AlertCircle;
           iconColor = 'text-rose-600';
         } else if (toast.type === 'info') {
-          bg = 'bg-indigo-50 border-indigo-200 text-slate-900';
+          bg = 'bg-orange-50 border-orange-200 text-slate-900';
           Icon = Info;
-          iconColor = 'text-indigo-700';
+          iconColor = 'text-orange-700';
         }
 
         return (

@@ -675,7 +675,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6 font-sans text-slate-900">
         <div className="w-full max-w-md bg-white rounded-xl border border-slate-200 p-6 sm:p-8 relative">
           <div className="text-center mb-6">
-            <div className="h-12 w-12 mx-auto rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700 mb-3">
+            <div className="h-12 w-12 mx-auto rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-700 mb-3">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <h2 className="text-xl font-bold tracking-tight text-slate-900">
@@ -698,7 +698,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   placeholder="Masukkan Master PIN (default: admin888)"
                   value={masterPassword}
                   onChange={(e) => setMasterPassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-3 pl-11 pr-4 text-sm font-medium text-slate-900 placeholder-slate-400 transition-all focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-600/10"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-3 pl-11 pr-4 text-sm font-medium text-slate-900 placeholder-slate-400 transition-all focus:border-orange-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-600/10"
                   autoFocus
                 />
               </div>
@@ -712,7 +712,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-indigo-600 py-3 px-4 text-sm font-bold text-white shadow-sm hover:bg-indigo-700 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+              className="w-full rounded-xl bg-orange-600 py-3 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-700 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
             >
               <Unlock className="h-4 w-4" />
               <span>Buka Portal Super Admin</span>
@@ -741,7 +741,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       {/* Top Super Admin Navigation Bar */}
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200/90 shadow-xs px-4 sm:px-6 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+          <div className="h-10 w-10 rounded-xl bg-orange-600 text-white flex items-center justify-center shadow-xs">
             <Shield className="h-5 w-5" />
           </div>
           <div>
@@ -749,7 +749,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900">
                 Super Admin Center
               </h1>
-              <span className="bg-indigo-50 border border-indigo-200/70 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              <span className="bg-orange-50 border border-orange-200/70 text-orange-700 text-[10px] font-bold px-2 py-0.5 rounded-full">
                 FLEET & AUDIT PRO
               </span>
             </div>
@@ -761,7 +761,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
 
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden md:flex items-center gap-1.5 bg-slate-100/90 text-slate-700 text-xs px-3 py-1.5 rounded-full border border-slate-200 font-medium">
-            <Clock className="h-3.5 w-3.5 text-indigo-600" />
+            <Clock className="h-3.5 w-3.5 text-orange-600" />
             <span>Sesi: {Math.floor(sessionTimeLeft / 60)}m {sessionTimeLeft % 60}s</span>
           </div>
 
@@ -805,11 +805,11 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                 onClick={() => setAdminTab(tab.id as any)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-orange-600 text-white shadow-xs'
                     : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
                 }`}
               >
-                <Icon className={`h-4 w-4 ${isActive ? 'text-white' : tab.highlight ? 'text-indigo-600' : 'text-slate-400'}`} />
+                <Icon className={`h-4 w-4 ${isActive ? 'text-white' : tab.highlight ? 'text-orange-600' : 'text-slate-400'}`} />
                 <span>{tab.label}</span>
                 {tab.badge !== undefined && (
                   <span
@@ -892,11 +892,11 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Lisensi Aktif</span>
-                  <div className="h-9 w-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                  <div className="h-9 w-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
                     <Key className="h-5 w-5" />
                   </div>
                 </div>
-                <div className="text-2xl font-black text-indigo-600 tracking-tight">
+                <div className="text-2xl font-black text-orange-600 tracking-tight">
                   {metrics.activeCount}
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1 font-medium">{licenses.length - metrics.activeCount} non-aktif / expired</p>
@@ -905,11 +905,11 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Tenant Multi-Toko</span>
-                  <div className="h-9 w-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                  <div className="h-9 w-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
                     <Building className="h-5 w-5" />
                   </div>
                 </div>
-                <div className="text-2xl font-black text-purple-700 tracking-tight">
+                <div className="text-2xl font-black text-amber-700 tracking-tight">
                   {tenantsSummary.length}
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1 font-medium">{registeredClients.length} akun pengguna terdaftar</p>
@@ -918,11 +918,11 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Audit Security Log</span>
-                  <div className="h-9 w-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <div className="h-9 w-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
                     <Activity className="h-5 w-5" />
                   </div>
                 </div>
-                <div className="text-2xl font-black text-blue-700 tracking-tight">
+                <div className="text-2xl font-black text-orange-700 tracking-tight">
                   {auditLogs.length}
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1 font-medium">Peristiwa keamanan & transaksi tercatat</p>
@@ -952,16 +952,16 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-sm text-slate-900">{tier} Edition</span>
                             {tier === 'ENTERPRISE' && (
-                              <span className="bg-purple-100 text-purple-700 text-[10px] font-extrabold px-1.5 py-0.5 rounded">LIFETIME</span>
+                              <span className="bg-amber-100 text-amber-700 text-[10px] font-extrabold px-1.5 py-0.5 rounded">LIFETIME</span>
                             )}
                           </div>
-                          <p className="text-sm font-black text-indigo-700 mt-1">
+                          <p className="text-sm font-black text-orange-700 mt-1">
                             {price === 0 ? 'Gratis (Trial)' : formatCurrency(price)}
                           </p>
                         </div>
                         <button
                           onClick={() => setEditingTierModal({ tier, price })}
-                          className="px-3 py-1.5 bg-white border border-slate-200 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 rounded-lg text-xs font-bold shadow-2xs transition-all flex items-center gap-1"
+                          className="px-3 py-1.5 bg-white border border-slate-200 hover:border-orange-600 hover:text-orange-600 text-slate-700 rounded-lg text-xs font-bold shadow-2xs transition-all flex items-center gap-1"
                         >
                           <Pencil className="h-3 w-3" />
                           <span>Ubah</span>
@@ -980,14 +980,14 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                 <div className="space-y-2.5">
                   <button
                     onClick={() => setAdminTab('generator')}
-                    className="w-full p-3 bg-indigo-50/70 hover:bg-indigo-50 border border-indigo-100 rounded-xl text-left flex items-center justify-between transition-all group"
+                    className="w-full p-3 bg-orange-50/70 hover:bg-orange-50 border border-orange-100 rounded-xl text-left flex items-center justify-between transition-all group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="h-8 w-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                      <div className="h-8 w-8 rounded-lg bg-orange-600 text-white flex items-center justify-center shadow-xs">
                         <PlusCircle className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Terbitkan Lisensi Baru</p>
+                        <p className="text-xs font-bold text-slate-900 group-hover:text-orange-600 transition-colors">Terbitkan Lisensi Baru</p>
                         <p className="text-[10px] text-slate-500">Generate serial key & kirim ke WA klien</p>
                       </div>
                     </div>
@@ -996,14 +996,14 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
 
                   <button
                     onClick={() => setAdminTab('mass_backup')}
-                    className="w-full p-3 bg-purple-50/70 hover:bg-purple-50 border border-purple-100 rounded-xl text-left flex items-center justify-between transition-all group"
+                    className="w-full p-3 bg-amber-50/70 hover:bg-amber-50 border border-amber-100 rounded-xl text-left flex items-center justify-between transition-all group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="h-8 w-8 rounded-lg bg-purple-600 text-white flex items-center justify-center shadow-xs">
+                      <div className="h-8 w-8 rounded-lg bg-amber-600 text-white flex items-center justify-center shadow-xs">
                         <Database className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-slate-900 group-hover:text-purple-600 transition-colors">Ekspor Backup Massal</p>
+                        <p className="text-xs font-bold text-slate-900 group-hover:text-amber-600 transition-colors">Ekspor Backup Massal</p>
                         <p className="text-[10px] text-slate-500">Download data seluruh partisi tenant</p>
                       </div>
                     </div>
@@ -1012,14 +1012,14 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
 
                   <button
                     onClick={() => setAdminTab('audit_logs')}
-                    className="w-full p-3 bg-blue-50/70 hover:bg-blue-50 border border-blue-100 rounded-xl text-left flex items-center justify-between transition-all group"
+                    className="w-full p-3 bg-orange-50/70 hover:bg-orange-50 border border-orange-100 rounded-xl text-left flex items-center justify-between transition-all group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="h-8 w-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-xs">
+                      <div className="h-8 w-8 rounded-lg bg-orange-600 text-white flex items-center justify-center shadow-xs">
                         <Activity className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Inspeksi Audit Trail</p>
+                        <p className="text-xs font-bold text-slate-900 group-hover:text-orange-600 transition-colors">Inspeksi Audit Trail</p>
                         <p className="text-[10px] text-slate-500">Periksa log aktivitas & aksi sensitif</p>
                       </div>
                     </div>
@@ -1045,7 +1045,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   placeholder="Cari toko, nama klien, serial key..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 py-2 pl-10 pr-4 text-xs font-medium text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 py-2 pl-10 pr-4 text-xs font-medium text-slate-900 placeholder-slate-400 focus:bg-white focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                 />
               </div>
 
@@ -1053,7 +1053,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                 <select
                   value={filterTier}
                   onChange={(e) => setFilterTier(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-600"
+                  className="rounded-xl border border-slate-200 bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-orange-600"
                 >
                   <option value="all">Semua Paket</option>
                   <option value="TRIAL">Trial</option>
@@ -1065,7 +1065,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                 <select
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-600"
+                  className="rounded-xl border border-slate-200 bg-white py-2 px-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-orange-600"
                 >
                   <option value="all">Semua Status</option>
                   <option value="ACTIVE">Aktif</option>
@@ -1104,14 +1104,14 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   </p>
                   <div className="mt-2.5 flex items-center gap-2 flex-wrap">
                     <span className="text-[11px] font-bold text-slate-500">Kode Lisensi:</span>
-                    <span className="font-mono text-xs font-black text-indigo-900 bg-white border border-indigo-200 px-3 py-1 rounded-lg select-all shadow-xs tracking-wider">
+                    <span className="font-mono text-xs font-black text-orange-900 bg-white border border-orange-200 px-3 py-1 rounded-lg select-all shadow-xs tracking-wider">
                       {UNIVERSAL_LIFETIME_LICENSE_KEY}
                     </span>
                     <button
                       onClick={() => handleCopy(UNIVERSAL_LIFETIME_LICENSE_KEY, 'Kode Master Lifetime')}
                       className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
                     >
-                      <Copy className="h-3.5 w-3.5 text-indigo-600" />
+                      <Copy className="h-3.5 w-3.5 text-orange-600" />
                       <span>Salin Kode</span>
                     </button>
                     <a
@@ -1171,7 +1171,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
 
                             <td className="py-3.5 px-4">
                               <div className="flex items-center gap-1.5">
-                                <span className="font-mono font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded text-[11px]">
+                                <span className="font-mono font-bold text-orange-700 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded text-[11px]">
                                   {lic.licenseKey}
                                 </span>
                                 <button
@@ -1199,7 +1199,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                                     setNewLicensePrice(lic.price);
                                     setPriceUpdateNote('');
                                   }}
-                                  className="p-1 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded transition-colors"
+                                  className="p-1 text-orange-600 hover:text-orange-800 hover:bg-orange-50 rounded transition-colors"
                                   title="Edit / Update Harga Lisensi Klien Ini"
                                 >
                                   <Pencil className="h-3 w-3" />
@@ -1225,7 +1225,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                               </div>
                               <p className="text-[11px] text-slate-500 mt-1 font-medium">
                                 {isLifetime ? (
-                                  <span className="text-purple-700 font-bold">Permanen (Lifetime)</span>
+                                  <span className="text-amber-700 font-bold">Permanen (Lifetime)</span>
                                 ) : isExpired ? (
                                   <span className="text-rose-600 font-bold">Kadaluarsa</span>
                                 ) : (
@@ -1304,7 +1304,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                         setGenTier(t);
                         setGenPrice(tierPricing[t] ?? DEFAULT_TIER_PRICES[t]);
                       }}
-                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm font-semibold text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                     >
                       <option value="TRIAL">TRIAL (Uji Coba 14 Hari)</option>
                       <option value="STARTER">STARTER (Bisnis Pemula)</option>
@@ -1323,7 +1323,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                         const v = e.target.value;
                         setGenDuration(v === 'lifetime' ? null : parseInt(v, 10));
                       }}
-                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm font-semibold text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                     >
                       <option value="14">14 Hari (Uji Coba)</option>
                       <option value="30">30 Hari (1 Bulan)</option>
@@ -1346,7 +1346,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                       value={genClientName}
                       onChange={(e) => setGenClientName(e.target.value)}
                       required
-                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                     />
                   </div>
 
@@ -1360,7 +1360,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                       value={genBusinessName}
                       onChange={(e) => setGenBusinessName(e.target.value)}
                       required
-                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                     />
                   </div>
                 </div>
@@ -1375,7 +1375,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                       placeholder="081234567890"
                       value={genClientPhone}
                       onChange={(e) => setGenClientPhone(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                     />
                   </div>
 
@@ -1388,7 +1388,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                       placeholder="klien@gmail.com"
                       value={genClientEmail}
                       onChange={(e) => setGenClientEmail(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                     />
                   </div>
 
@@ -1401,7 +1401,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                       value={genPrice}
                       onChange={(e) => setGenPrice(Number(e.target.value))}
                       min="0"
-                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm font-bold text-indigo-700 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                      className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm font-bold text-orange-700 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                     />
                   </div>
                 </div>
@@ -1415,13 +1415,13 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                     placeholder="Contoh: Promo kemerdekaan 20% / Diskon mitra franchise"
                     value={genNotes}
                     onChange={(e) => setGenNotes(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-sm text-slate-800 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
                 >
                   <Key className="h-4 w-4" />
                   <span>Terbitkan Lisensi & Buat Kunci Serial</span>
@@ -1450,7 +1450,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
 
                     <div>
                       <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Serial Key Resmi</label>
-                      <div className="mt-1 p-3 bg-slate-900 text-indigo-300 rounded-xl font-mono text-sm font-bold flex items-center justify-between">
+                      <div className="mt-1 p-3 bg-slate-900 text-orange-300 rounded-xl font-mono text-sm font-bold flex items-center justify-between">
                         <span>{recentlyGenerated.licenseKey}</span>
                         <button
                           onClick={() => handleCopy(recentlyGenerated.licenseKey, 'Kunci Serial')}
@@ -1475,7 +1475,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                       </div>
                       <div>
                         <span className="text-slate-500">Nominal:</span>
-                        <p className="font-bold text-indigo-700">{formatCurrency(recentlyGenerated.price)}</p>
+                        <p className="font-bold text-orange-700">{formatCurrency(recentlyGenerated.price)}</p>
                       </div>
                       <div>
                         <span className="text-slate-500">Status:</span>
@@ -1517,7 +1517,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-base font-bold text-slate-900">Layanan Pemeliharaan: Master Backup Massal</h3>
-                  <span className="bg-purple-100 text-purple-800 text-[10px] font-black px-2 py-0.5 rounded-full">
+                  <span className="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full">
                     DISASTER RECOVERY
                   </span>
                 </div>
@@ -1529,13 +1529,13 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <div className="flex items-center gap-2 w-full md:w-auto">
                 <button
                   onClick={handleDownloadMassBackup}
-                  className="w-full md:w-auto px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
+                  className="w-full md:w-auto px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
                 >
                   <Download className="h-4 w-4" />
                   <span>Download Master Backup JSON</span>
                 </button>
 
-                <label className="w-full md:w-auto px-4 py-2.5 bg-white border border-slate-300 hover:border-purple-600 hover:text-purple-700 text-slate-700 font-bold text-xs rounded-xl shadow-2xs transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <label className="w-full md:w-auto px-4 py-2.5 bg-white border border-slate-300 hover:border-amber-600 hover:text-amber-700 text-slate-700 font-bold text-xs rounded-xl shadow-2xs transition-all flex items-center justify-center gap-2 cursor-pointer">
                   <Upload className="h-4 w-4" />
                   <span>Restore File Massal</span>
                   <input
@@ -1584,11 +1584,11 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   return (
                     <div
                       key={tenant.tenantId}
-                      className="bg-slate-50/70 border border-slate-200 rounded-xl p-4 space-y-2.5 hover:border-indigo-300 transition-colors"
+                      className="bg-slate-50/70 border border-slate-200 rounded-xl p-4 space-y-2.5 hover:border-orange-300 transition-colors"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-sm text-slate-900 truncate">{tenant.businessName}</span>
-                        <span className="text-[10px] font-mono bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded border border-indigo-100">
+                        <span className="text-[10px] font-mono bg-orange-50 text-orange-700 px-1.5 py-0.5 rounded border border-orange-100">
                           {tenant.tenantId.slice(-8)}
                         </span>
                       </div>
@@ -1634,7 +1634,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   placeholder="Cari nama pengguna, email, atau bisnis..."
                   value={clientSearchQuery}
                   onChange={(e) => setClientSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 py-2 pl-10 pr-4 text-xs font-medium text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 py-2 pl-10 pr-4 text-xs font-medium text-slate-900 placeholder-slate-400 focus:bg-white focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                 />
               </div>
 
@@ -1681,7 +1681,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                             </td>
 
                             <td className="py-3.5 px-4">
-                              <p className="font-bold text-indigo-700">{client.businessName || 'Toko Mitra'}</p>
+                              <p className="font-bold text-orange-700">{client.businessName || 'Toko Mitra'}</p>
                               <span className="text-[10px] text-slate-400 capitalize">{client.role || 'owner'}</span>
                             </td>
 
@@ -1696,7 +1696,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                             <td className="py-3.5 px-4 text-right">
                               <button
                                 onClick={() => handleGenerateTempPin(client)}
-                                className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-xs font-bold shadow-2xs transition-all inline-flex items-center gap-1"
+                                className="px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 rounded-lg text-xs font-bold shadow-2xs transition-all inline-flex items-center gap-1"
                               >
                                 <KeyRound className="h-3.5 w-3.5" />
                                 <span>Buat PIN Darurat</span>
@@ -1721,7 +1721,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
             <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                  <div className="h-8 w-8 rounded-lg bg-orange-600 text-white flex items-center justify-center shadow-xs">
                     <Activity className="h-4 w-4" />
                   </div>
                   <h3 className="text-base font-bold text-slate-900">Pusat Audit Log & Keamanan Sistem</h3>
@@ -1734,7 +1734,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <div className="flex items-center gap-2 w-full md:w-auto">
                 <button
                   onClick={() => AuditLogger.exportLogsJson()}
-                  className="px-3 py-2 bg-white border border-slate-200 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 rounded-xl text-xs font-bold shadow-2xs transition-all flex items-center gap-1.5"
+                  className="px-3 py-2 bg-white border border-slate-200 hover:border-orange-600 hover:text-orange-600 text-slate-700 rounded-xl text-xs font-bold shadow-2xs transition-all flex items-center gap-1.5"
                   title="Ekspor format JSON"
                 >
                   <Download className="h-3.5 w-3.5" />
@@ -1791,7 +1791,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   placeholder="Cari aksi, detail, aktor..."
                   value={auditSearchQuery}
                   onChange={(e) => setAuditSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 py-1.5 pl-9 pr-3 text-xs font-medium text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 py-1.5 pl-9 pr-3 text-xs font-medium text-slate-900 placeholder-slate-400 focus:bg-white focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                 />
               </div>
             </div>
@@ -1823,13 +1823,13 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                           <div
                             className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 shadow-2xs mt-0.5 ${
                               isAuth
-                                ? 'bg-indigo-100 text-indigo-700'
+                                ? 'bg-orange-100 text-orange-700'
                                 : isLic
-                                ? 'bg-blue-100 text-blue-700'
+                                ? 'bg-orange-100 text-orange-700'
                                 : isPrice
                                 ? 'bg-emerald-100 text-emerald-700'
                                 : isBackup
-                                ? 'bg-purple-100 text-purple-700'
+                                ? 'bg-amber-100 text-amber-700'
                                 : 'bg-slate-100 text-slate-700'
                             }`}
                           >
@@ -1851,13 +1851,13 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                               <span
                                 className={`text-[10px] font-black uppercase px-2 py-0.5 rounded ${
                                   isAuth
-                                    ? 'bg-indigo-600 text-white'
+                                    ? 'bg-orange-600 text-white'
                                     : isLic
-                                    ? 'bg-blue-600 text-white'
+                                    ? 'bg-orange-600 text-white'
                                     : isPrice
                                     ? 'bg-emerald-600 text-white'
                                     : isBackup
-                                    ? 'bg-purple-600 text-white'
+                                    ? 'bg-amber-600 text-white'
                                     : 'bg-slate-800 text-white'
                                 }`}
                               >
@@ -1882,7 +1882,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                               {log.targetName && (
                                 <>
                                   <span>•</span>
-                                  <span>Target: <strong className="text-indigo-700">{log.targetName}</strong></span>
+                                  <span>Target: <strong className="text-orange-700">{log.targetName}</strong></span>
                                 </>
                               )}
                               <span>•</span>
@@ -1954,7 +1954,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
 
             <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
                   <KeyRound className="h-6 w-6" />
                 </div>
                 <div>
@@ -1967,13 +1967,13 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                 Super Admin dapat membuat PIN pemulihan sementara (OTP Darurat) dari tab <strong>Kelola Klien Toko</strong>. PIN ini bersifat satu kali pakai dan diverifikasi langsung ke sesi akun klien.
               </p>
 
-              <div className="p-4 bg-indigo-50/70 border border-indigo-100 rounded-xl text-xs text-indigo-900 space-y-2">
+              <div className="p-4 bg-orange-50/70 border border-orange-100 rounded-xl text-xs text-orange-900 space-y-2">
                 <p className="font-bold flex items-center gap-1.5">
-                  <Shield className="h-4 w-4 text-indigo-600" />
+                  <Shield className="h-4 w-4 text-orange-600" />
                   <span>Protokol Keamanan Master PIN Super Admin</span>
                 </p>
-                <p className="text-indigo-800/80 text-[11px] leading-relaxed">
-                  PIN Master default: <code className="font-mono bg-white px-1.5 py-0.5 rounded text-indigo-700 font-bold border border-indigo-200">admin888</code>. Sesi aktif dilindungi dengan auto-logout timeout 30 menit.
+                <p className="text-orange-800/80 text-[11px] leading-relaxed">
+                  PIN Master default: <code className="font-mono bg-white px-1.5 py-0.5 rounded text-orange-700 font-bold border border-orange-200">admin888</code>. Sesi aktif dilindungi dengan auto-logout timeout 30 menit.
                 </p>
               </div>
             </div>
@@ -2010,7 +2010,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   setEditingTierModal({ ...editingTierModal, price: Number(e.target.value) })
                 }
                 min="0"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-base font-bold text-indigo-700 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-base font-bold text-orange-700 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
               />
               <p className="text-[11px] text-slate-500 mt-1">
                 Format: {formatCurrency(editingTierModal.price)}
@@ -2028,7 +2028,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <button
                 type="button"
                 onClick={handleSaveTierPrice}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
               >
                 Simpan Harga Katalog
               </button>
@@ -2066,7 +2066,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   value={newLicensePrice}
                   onChange={(e) => setNewLicensePrice(Number(e.target.value))}
                   min="0"
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-base font-bold text-indigo-700 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/10"
+                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3 text-base font-bold text-orange-700 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/10"
                 />
                 <p className="text-[11px] text-slate-500 mt-1">
                   Format: {formatCurrency(newLicensePrice)} (Sebelumnya: {formatCurrency(priceEditLicense.price)})
@@ -2082,7 +2082,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   placeholder="Contoh: Diskon perpanjangan tahun kedua / Penyesuaian paket"
                   value={priceUpdateNote}
                   onChange={(e) => setPriceUpdateNote(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2 px-3 text-xs text-slate-800 focus:border-indigo-600 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 bg-white py-2 px-3 text-xs text-slate-800 focus:border-orange-600 focus:outline-none"
                 />
               </div>
             </div>
@@ -2098,7 +2098,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <button
                 type="button"
                 onClick={handleSaveSingleLicensePrice}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
               >
                 Simpan Perubahan Harga
               </button>
@@ -2127,7 +2127,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 bg-slate-900 text-indigo-300 rounded-xl font-mono text-xs font-bold flex items-center justify-between">
+              <div className="p-3 bg-slate-900 text-orange-300 rounded-xl font-mono text-xs font-bold flex items-center justify-between">
                 <span>{selectedLicense.licenseKey}</span>
                 <button
                   onClick={() => handleCopy(selectedLicense.licenseKey, 'Kunci Serial')}
@@ -2152,7 +2152,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                 </div>
                 <div>
                   <span className="text-slate-500">Paket Edition:</span>
-                  <p className="font-bold text-indigo-700">{selectedLicense.tier}</p>
+                  <p className="font-bold text-orange-700">{selectedLicense.tier}</p>
                 </div>
                 <div>
                   <span className="text-slate-500">Investasi / Harga:</span>
@@ -2166,8 +2166,8 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                 </div>
               </div>
 
-              <div className="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100">
-                <span className="font-bold text-indigo-900">Fitur yang Aktif:</span>
+              <div className="p-3 bg-orange-50/60 rounded-xl border border-orange-100">
+                <span className="font-bold text-orange-900">Fitur yang Aktif:</span>
                 <div className="grid grid-cols-2 gap-1.5 mt-2 text-[11px] text-slate-700">
                   <span>✓ Cetak Thermal Bluetooth</span>
                   <span>✓ {selectedLicense.features.multiUser ? 'Multi Kasir & Shift' : 'Single User'}</span>
@@ -2182,13 +2182,13 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => handleExtendLicense(selectedLicense.id, 365)}
-                  className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-bold transition-colors"
+                  className="px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 rounded-lg text-xs font-bold transition-colors"
                 >
                   +1 Tahun
                 </button>
                 <button
                   onClick={() => handleExtendLicense(selectedLicense.id, null)}
-                  className="px-3 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg text-xs font-bold transition-colors"
+                  className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-bold transition-colors"
                 >
                   Set Lifetime
                 </button>
@@ -2233,7 +2233,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                 </div>
                 <div>
                   <span className="text-slate-500">Aksi Sistem:</span>
-                  <p className="font-bold text-indigo-700">{selectedAuditLog.action}</p>
+                  <p className="font-bold text-orange-700">{selectedAuditLog.action}</p>
                 </div>
                 <div>
                   <span className="text-slate-500">Aktor / Pengguna:</span>
@@ -2261,7 +2261,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               {selectedAuditLog.metadata && (
                 <div>
                   <span className="font-bold text-slate-700">Metadata Transaksi:</span>
-                  <pre className="mt-1 p-3 bg-slate-900 text-indigo-300 rounded-xl text-[11px] font-mono overflow-x-auto">
+                  <pre className="mt-1 p-3 bg-slate-900 text-orange-300 rounded-xl text-[11px] font-mono overflow-x-auto">
                     {JSON.stringify(selectedAuditLog.metadata, null, 2)}
                   </pre>
                 </div>
@@ -2327,10 +2327,10 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               </button>
             </div>
 
-            <div className="p-4 bg-indigo-50 rounded-2xl border border-indigo-100 text-center space-y-2">
-              <span className="text-xs font-bold text-indigo-900">PIN Pemulihan Sementara untuk:</span>
+            <div className="p-4 bg-orange-50 rounded-2xl border border-orange-100 text-center space-y-2">
+              <span className="text-xs font-bold text-orange-900">PIN Pemulihan Sementara untuk:</span>
               <p className="text-sm font-black text-slate-900">{resetPinModalUser.fullName} ({resetPinModalUser.email})</p>
-              <div className="py-3 px-6 bg-white rounded-xl border border-indigo-200 inline-block font-mono text-2xl font-black text-indigo-700 tracking-widest shadow-xs">
+              <div className="py-3 px-6 bg-white rounded-xl border border-orange-200 inline-block font-mono text-2xl font-black text-orange-700 tracking-widest shadow-xs">
                 {generatedTempPin}
               </div>
               <p className="text-[11px] text-slate-500">Berikan PIN 6-digit ini kepada klien untuk masuk darurat ke sistem POS.</p>

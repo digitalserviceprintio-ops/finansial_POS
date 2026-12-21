@@ -34,7 +34,7 @@ export const POPULAR_INDONESIAN_BANKS = [
   { code: 'Jago', name: 'Bank Jago', color: 'bg-amber-400 text-slate-950' },
   { code: 'SeaBank', name: 'SeaBank Indonesia', color: 'bg-orange-500 text-white' },
   { code: 'Blu', name: 'Blu by BCA Digital', color: 'bg-cyan-700 text-white' },
-  { code: 'Lainnya', name: 'Bank lainnya (ketik manual)', color: 'bg-indigo-700 text-white' },
+  { code: 'Lainnya', name: 'Bank lainnya (ketik manual)', color: 'bg-orange-700 text-white' },
 ];
 
 export const getBankBadgeColor = (bankName: string): string => {
@@ -50,7 +50,7 @@ export const getBankBadgeColor = (bankName: string): string => {
   if (normalized.includes('JAGO')) return 'bg-amber-400 text-slate-950';
   if (normalized.includes('SEABANK')) return 'bg-orange-500 text-white';
   if (normalized.includes('BLU')) return 'bg-cyan-700 text-white';
-  return 'bg-indigo-700 text-white';
+  return 'bg-orange-700 text-white';
 };
 
 export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> = ({
@@ -210,7 +210,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
             <Landmark className="h-5 w-5" />
           </div>
           <div>
@@ -231,7 +231,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
           <button
             type="button"
             onClick={openAddForm}
-            className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 whitespace-nowrap self-start sm:self-auto cursor-pointer"
+            className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 whitespace-nowrap self-start sm:self-auto cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Tambah rekening</span>
@@ -269,7 +269,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                 <select
                   value={selectedBankCode}
                   onChange={(e) => setSelectedBankCode(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                   required
                 >
                   {POPULAR_INDONESIAN_BANKS.map((b) => (
@@ -290,7 +290,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                     placeholder="Contoh: Bank BJB, Bank Nagari"
                     value={customBankName}
                     onChange={(e) => setCustomBankName(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                     required
                   />
                 </div>
@@ -317,7 +317,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                   placeholder="Contoh: 8830-1928-33"
                   value={accountNumber}
                   onChange={(e) => setAccountNumber(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs font-mono font-semibold text-slate-900 focus:border-indigo-700 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs font-mono font-semibold text-slate-900 focus:border-orange-700 focus:outline-none"
                   required
                 />
               </div>
@@ -330,7 +330,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                       <button
                         type="button"
                         onClick={() => setAccountHolder(storeOwner)}
-                        className="text-indigo-700 hover:underline font-medium cursor-pointer"
+                        className="text-orange-700 hover:underline font-medium cursor-pointer"
                       >
                         Pemilik
                       </button>
@@ -339,7 +339,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                       <button
                         type="button"
                         onClick={() => setAccountHolder(storeName)}
-                        className="text-indigo-700 hover:underline font-medium cursor-pointer"
+                        className="text-orange-700 hover:underline font-medium cursor-pointer"
                       >
                         Toko
                       </button>
@@ -351,7 +351,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                   placeholder="Contoh: BUDI SANTOSO"
                   value={accountHolder}
                   onChange={(e) => setAccountHolder(e.target.value.toUpperCase())}
-                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs font-semibold text-slate-900 focus:border-indigo-700 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs font-semibold text-slate-900 focus:border-orange-700 focus:outline-none"
                   required
                 />
               </div>
@@ -365,7 +365,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                   placeholder="Contoh: Rekening utama kasir"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                 />
               </div>
             </div>
@@ -375,7 +375,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                 type="checkbox"
                 checked={isDefault}
                 onChange={(e) => setIsDefault(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-700 focus:ring-indigo-700"
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-orange-700 focus:ring-orange-700"
               />
               <div>
                 <span className="text-xs font-semibold text-slate-900">
@@ -400,7 +400,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
               </button>
               <button
                 type="submit"
-                className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+                className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 cursor-pointer"
               >
                 <Check className="h-3.5 w-3.5" />
                 <span>{editingIndex !== null ? 'Simpan' : 'Tambahkan'}</span>
@@ -423,7 +423,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
           <button
             type="button"
             onClick={openAddForm}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Tambah rekening</span>
@@ -439,7 +439,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                 key={acc.id || index}
                 className={`flex flex-col justify-between rounded-xl border p-4 ${
                   acc.isDefault
-                    ? 'border-indigo-300 bg-indigo-50/30'
+                    ? 'border-orange-300 bg-orange-50/30'
                     : 'border-slate-200 bg-white'
                 }`}
               >
@@ -450,7 +450,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                         {acc.bankName}
                       </span>
                       {acc.isDefault && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700">
                           <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
                           <span>Utama</span>
                         </span>
@@ -471,7 +471,7 @@ export const StoreBankAccountSettings: React.FC<StoreBankAccountSettingsProps> =
                       <button
                         type="button"
                         onClick={() => openEditForm(index)}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-indigo-700 cursor-pointer"
+                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-orange-700 cursor-pointer"
                         title="Ubah rekening"
                       >
                         <Edit3 className="h-3.5 w-3.5" />

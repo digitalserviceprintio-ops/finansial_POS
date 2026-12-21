@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ReportSubTab } from '../types';
+import { MagneticButton } from '../components/ui/MagneticButton';
 import { ExportAccountingModal } from '../components/modals/ExportAccountingModal';
 import { ExportPdfModal } from '../components/modals/ExportPdfModal';
 import { AccountingReportType } from '../utils/accountingExport';
@@ -382,15 +383,16 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
+          <MagneticButton
             id="print-pdf-report-btn"
+            type="button"
             onClick={() => setIsPdfModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-orange-600 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:bg-orange-500 transition-colors cursor-pointer whitespace-nowrap"
             title={`Cetak & Unduh Laporan PDF Resmi Periode ${monthLabel}`}
           >
             <FileText className="h-3.5 w-3.5" />
             <span>Cetak PDF</span>
-          </button>
+          </MagneticButton>
 
           <button
             id="export-report-btn"
@@ -402,14 +404,15 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
             <span>Ekspor CSV</span>
           </button>
 
-          <button
+          <MagneticButton
             id="open-expense-modal-btn"
+            type="button"
             onClick={onOpenAddExpenseModal}
             className="inline-flex items-center gap-1.5 rounded-lg bg-rose-700 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-800 transition-colors cursor-pointer whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Catat Pengeluaran</span>
-          </button>
+          </MagneticButton>
         </div>
       </div>
 
@@ -518,7 +521,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
             <button
               type="button"
               onClick={handleSelectThisMonth}
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-700 dark:text-indigo-300 hover:text-indigo-800 dark:hover:text-indigo-200 px-2 py-1 rounded-md hover:bg-indigo-50 dark:hover:bg-indigo-500/15 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-medium text-orange-700 dark:text-orange-300 hover:text-orange-800 dark:hover:text-orange-200 px-2 py-1 rounded-md hover:bg-orange-50 dark:hover:bg-orange-500/15 transition-colors cursor-pointer whitespace-nowrap"
               title="Kembali ke Bulan Sekarang"
             >
               <RotateCcw className="h-3 w-3" />
@@ -548,7 +551,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                 Ringkasan {monthLabel}
               </h2>
               {isCurrentMonth && (
-                <span className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
+                <span className="text-xs font-medium text-orange-700 dark:text-orange-300">
                   · Berjalan
                 </span>
               )}
@@ -654,7 +657,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
               <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Arus kas bersih</p>
               <p
                 className={`text-lg font-bold font-mono tabular-nums mt-1 ${
-                  netCashFlow >= 0 ? 'text-indigo-700 dark:text-indigo-300' : 'text-rose-700 dark:text-rose-300'
+                  netCashFlow >= 0 ? 'text-orange-700 dark:text-orange-300' : 'text-rose-700 dark:text-rose-300'
                 }`}
               >
                 {formatCurrency(netCashFlow)}
@@ -1010,7 +1013,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                 type="checkbox"
                 checked={onlyShowSoldProducts}
                 onChange={(e) => setOnlyShowSoldProducts(e.target.checked)}
-                className="rounded border-slate-300 dark:border-white/[0.2] text-indigo-700 focus:ring-indigo-500 cursor-pointer"
+                className="rounded border-slate-300 dark:border-white/[0.2] text-orange-700 focus:ring-orange-500 cursor-pointer"
               />
               <span>Hanya yang terjual ({activeSoldProductsCount})</span>
             </label>
@@ -1075,7 +1078,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                           <div className="w-16 h-1.5 bg-slate-100 dark:bg-white/[0.1] rounded-full overflow-hidden">
                             <div
                               style={{ width: `${prod.contribution}%` }}
-                              className="h-full bg-indigo-600 dark:bg-indigo-400 rounded-full"
+                              className="h-full bg-orange-600 dark:bg-orange-400 rounded-full"
                             ></div>
                           </div>
                         </div>

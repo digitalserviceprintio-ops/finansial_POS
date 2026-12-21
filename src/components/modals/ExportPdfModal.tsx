@@ -255,7 +255,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
         {/* Header Modal */}
         <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 border border-orange-200 text-orange-700">
               <FileText className="h-4 w-4" />
             </div>
             <div className="min-w-0">
@@ -305,7 +305,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                     onClick={() => setReportType(item.id as any)}
                     className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                       reportType === item.id
-                        ? 'bg-indigo-50 border-indigo-700 text-indigo-900'
+                        ? 'bg-orange-50 border-orange-700 text-orange-900'
                         : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
                     }`}
                   >
@@ -320,7 +320,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700 flex items-center justify-between">
                 <span>Periode Tanggal</span>
-                <span className="text-[10px] text-indigo-600 font-semibold">{dates.label}</span>
+                <span className="text-[10px] text-orange-600 font-semibold">{dates.label}</span>
               </label>
               <div className="grid grid-cols-3 gap-1.5">
                 {[
@@ -360,7 +360,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                       id="input-pdf-start-date"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-indigo-600 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-orange-600 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -370,7 +370,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                       id="input-pdf-end-date"
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-indigo-600 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-orange-600 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -385,7 +385,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                   id="select-pdf-payment-method"
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-indigo-600 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-orange-600 focus:outline-none"
                 >
                   <option value="Semua">Semua Metode</option>
                   <option value="Tunai">Tunai / Cash</option>
@@ -400,7 +400,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                   id="select-pdf-cashier"
                   value={cashierFilter}
                   onChange={(e) => setCashierFilter(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-indigo-600 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-orange-600 focus:outline-none"
                 >
                   <option value="Semua">Semua Kasir</option>
                   {cashiersList.map((c) => (
@@ -420,7 +420,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                   id="checkbox-pdf-signatures"
                   checked={includeSignatures}
                   onChange={(e) => setIncludeSignatures(e.target.checked)}
-                  className="h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 cursor-pointer"
+                  className="h-4 w-4 rounded text-orange-600 focus:ring-orange-500 border-slate-300 cursor-pointer"
                 />
                 <span className="text-xs font-bold text-slate-800">
                   Sertakan Kolom Tanda Tangan & Cap Validasi Resmi
@@ -459,12 +459,12 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                     <p className="text-[10px] text-slate-600">
                       {storeProfile.address || 'Jl. Raya Utama Bisnis No. 88'} | Telp: {storeProfile.phone || '0812-3456-7890'}
                     </p>
-                    <p className="text-[10px] text-indigo-700 font-bold mt-0.5">
+                    <p className="text-[10px] text-orange-700 font-bold mt-0.5">
                       DelPOS - Sistem Kasir & Akuntansi Finansial Terintegrasi
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+                    <span className="text-[10px] font-mono font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
                       DOC/FIN/{new Date().toISOString().slice(0, 10).replace(/-/g, '')}/PDF
                     </span>
                     <p className="text-[9px] text-slate-500 mt-1">
@@ -515,7 +515,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                   </div>
                   <div>
                     <p className="text-[8px] font-bold text-slate-500 uppercase">Laba Bersih</p>
-                    <p className={`text-[11px] font-black ${netProfit >= 0 ? 'text-indigo-700' : 'text-rose-700'}`}>
+                    <p className={`text-[11px] font-black ${netProfit >= 0 ? 'text-orange-700' : 'text-rose-700'}`}>
                       {formatCurrency(netProfit)}
                     </p>
                   </div>
@@ -525,7 +525,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                 {(reportType === 'profit_loss' || reportType === 'all_summary') && (
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-slate-800">
-                      <TrendingUp className="h-3.5 w-3.5 text-indigo-600" />
+                      <TrendingUp className="h-3.5 w-3.5 text-orange-600" />
                       <span>Rincian Laba & Rugi (P&L Standar SAK EMKM)</span>
                     </div>
                     <div className="border border-slate-200 rounded-xl overflow-x-auto text-[10px]">
@@ -560,10 +560,10 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                             <td className="p-2 text-center text-slate-500">{filteredExp.length} Pos Biaya Tercatat</td>
                             <td className="p-2 text-right font-bold text-rose-700">({formatCurrency(totalCashOut)})</td>
                           </tr>
-                          <tr className="bg-indigo-50 font-black">
-                            <td className="p-2 text-indigo-950">LABA BERSIH USAHA (NET PROFIT)</td>
-                            <td className="p-2 text-center text-indigo-700">Margin Bersih: {netMarginPercent}%</td>
-                            <td className={`p-2 text-right ${netProfit >= 0 ? 'text-indigo-700' : 'text-rose-700'}`}>
+                          <tr className="bg-orange-50 font-black">
+                            <td className="p-2 text-orange-950">LABA BERSIH USAHA (NET PROFIT)</td>
+                            <td className="p-2 text-center text-orange-700">Margin Bersih: {netMarginPercent}%</td>
+                            <td className={`p-2 text-right ${netProfit >= 0 ? 'text-orange-700' : 'text-rose-700'}`}>
                               {formatCurrency(netProfit)}
                             </td>
                           </tr>
@@ -627,7 +627,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                   <div className="space-y-1.5 pt-1">
                     <div className="flex items-center justify-between text-[11px] font-extrabold text-slate-800">
                       <div className="flex items-center gap-1.5">
-                        <ShoppingBag className="h-3.5 w-3.5 text-blue-600" />
+                        <ShoppingBag className="h-3.5 w-3.5 text-orange-600" />
                         <span>Kinerja & Ranking Penjualan Produk Teratas</span>
                       </div>
                       <span className="text-[10px] text-slate-500 font-normal">
@@ -660,7 +660,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                                 <td className="p-2 font-bold text-slate-800">{p.name}</td>
                                 <td className="p-2 text-slate-500">{p.category}</td>
                                 <td className="p-2 text-right text-slate-700">{formatCurrency(p.price)}</td>
-                                <td className="p-2 text-center font-bold text-indigo-700">{p.qty} unit</td>
+                                <td className="p-2 text-center font-bold text-orange-700">{p.qty} unit</td>
                                 <td className="p-2 text-right font-extrabold text-emerald-700">
                                   {formatCurrency(p.total)}
                                 </td>
@@ -694,7 +694,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                         <tbody className="divide-y divide-slate-100">
                           {filteredTrx.slice(0, 5).map((t, idx) => (
                             <tr key={t.id || idx}>
-                              <td className="p-2 font-mono font-bold text-indigo-700">{t.orderNumber || t.id}</td>
+                              <td className="p-2 font-mono font-bold text-orange-700">{t.orderNumber || t.id}</td>
                               <td className="p-2 text-slate-600">{t.date} {t.time || ''}</td>
                               <td className="p-2 text-slate-700">{t.cashierName || 'Kasir'}</td>
                               <td className="p-2">
@@ -747,7 +747,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                 id="btn-print-pdf-window"
                 onClick={handlePrintDocument}
                 disabled={isGenerating}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-indigo-200 bg-indigo-50 text-xs font-medium text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-orange-200 bg-orange-50 text-xs font-medium text-orange-700 hover:bg-orange-100 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 <Printer className="h-4 w-4" />
                 <span>Cetak</span>
@@ -758,7 +758,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                 id="btn-download-pdf-doc"
                 onClick={handleDownloadPdf}
                 disabled={isGenerating}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-xs font-medium text-white transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-orange-700 hover:bg-orange-800 text-xs font-medium text-white transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 <Download className="h-4 w-4" />
                 <span>{isGenerating ? 'Menyiapkan PDF...' : 'Unduh PDF'}</span>

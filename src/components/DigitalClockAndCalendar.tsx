@@ -257,8 +257,8 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
                     onClick={() => inspectDay(dayNumber)}
                     className={`relative flex flex-col items-center justify-center h-8 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                       isCurrentToday
-                        ? 'bg-slate-900 dark:bg-indigo-600 text-white font-semibold'
-                        : 'hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-100'
+                        ? 'bg-orange-600 dark:bg-orange-500 text-white font-semibold shadow-xs'
+                        : 'hover:bg-orange-50 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-100'
                     }`}
                   >
                     <span>{dayNumber}</span>

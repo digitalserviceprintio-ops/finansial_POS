@@ -85,7 +85,7 @@ export const AboutView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCurrentTab('pos')}
-                className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Buka Kasir
               </button>
@@ -159,7 +159,7 @@ export const AboutView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 text-left text-xs font-semibold text-slate-900 dark:text-zinc-100 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors cursor-pointer"
+                  className="flex w-full items-center justify-between gap-4 text-left text-xs font-semibold text-slate-900 dark:text-zinc-100 hover:text-orange-700 dark:hover:text-orange-300 transition-colors cursor-pointer"
                 >
                   <span>{faq.q}</span>
                   {isOpen ? (

@@ -162,7 +162,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-indigo-700">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-orange-700">
               <Camera className="h-4 w-4" />
             </div>
             <div>
@@ -198,7 +198,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
                   setActiveTab('upload');
                   fileInputRef.current?.click();
                 }}
-                className="absolute bottom-0 right-0 rounded-full border border-white bg-indigo-700 p-1.5 text-white hover:bg-indigo-800 cursor-pointer"
+                className="absolute bottom-0 right-0 rounded-full border border-white bg-orange-700 p-1.5 text-white hover:bg-orange-800 cursor-pointer"
                 title="Ganti dari galeri"
               >
                 <Camera className="h-3.5 w-3.5" />
@@ -211,7 +211,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
                   {currentUser?.fullName || storeProfile.owner}
                 </h3>
                 <span className="text-slate-300">·</span>
-                <span className="text-xs font-medium text-indigo-700">
+                <span className="text-xs font-medium text-orange-700">
                   {currentUser?.role === 'cashier' ? 'Kasir' : 'Pemilik'}
                 </span>
               </div>
@@ -242,7 +242,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
               onClick={() => setActiveTab('upload')}
               className={`flex-1 flex items-center justify-center gap-1.5 rounded-md py-1.5 cursor-pointer ${
                 activeTab === 'upload'
-                  ? 'bg-white text-indigo-700 border border-slate-200'
+                  ? 'bg-white text-orange-700 border border-slate-200'
                   : 'text-slate-600 hover:text-slate-900 border border-transparent'
               }`}
             >
@@ -254,7 +254,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
               onClick={() => setActiveTab('presets')}
               className={`flex-1 rounded-md py-1.5 cursor-pointer ${
                 activeTab === 'presets'
-                  ? 'bg-white text-indigo-700 border border-slate-200'
+                  ? 'bg-white text-orange-700 border border-slate-200'
                   : 'text-slate-600 hover:text-slate-900 border border-transparent'
               }`}
             >
@@ -265,7 +265,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
               onClick={() => setActiveTab('url')}
               className={`flex-1 flex items-center justify-center gap-1.5 rounded-md py-1.5 cursor-pointer ${
                 activeTab === 'url'
-                  ? 'bg-white text-indigo-700 border border-slate-200'
+                  ? 'bg-white text-orange-700 border border-slate-200'
                   : 'text-slate-600 hover:text-slate-900 border border-transparent'
               }`}
             >
@@ -292,8 +292,8 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
                 onClick={() => fileInputRef.current?.click()}
                 className={`flex flex-col items-center justify-center rounded-xl border border-dashed p-6 text-center cursor-pointer transition-colors ${
                   isDragging
-                    ? 'border-indigo-700 bg-indigo-50'
-                    : 'border-slate-300 bg-slate-50 hover:border-indigo-400 hover:bg-white'
+                    ? 'border-orange-700 bg-orange-50'
+                    : 'border-slate-300 bg-slate-50 hover:border-orange-400 hover:bg-white'
                 }`}
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 mb-3">
@@ -312,7 +312,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
                     e.stopPropagation();
                     fileInputRef.current?.click();
                   }}
-                  className="mt-4 flex items-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+                  className="mt-4 flex items-center gap-1.5 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 cursor-pointer"
                 >
                   <FolderOpen className="h-3.5 w-3.5" />
                   <span>Buka galeri</span>
@@ -350,7 +350,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
                     onClick={() => setCategoryFilter(cat)}
                     className={`rounded-lg border px-2.5 py-1 font-medium cursor-pointer ${
                       categoryFilter === cat
-                        ? 'border-indigo-700 bg-indigo-50 text-indigo-700'
+                        ? 'border-orange-700 bg-orange-50 text-orange-700'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -369,7 +369,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
                       onClick={() => handleSelectPreset(preset)}
                       className={`relative flex flex-col items-center rounded-xl border p-2.5 cursor-pointer ${
                         isSelected
-                          ? 'border-indigo-700 bg-indigo-50/50'
+                          ? 'border-orange-700 bg-orange-50/50'
                           : 'border-slate-200 bg-white hover:border-slate-300'
                       }`}
                     >
@@ -381,7 +381,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
                           referrerPolicy="no-referrer"
                         />
                         {isSelected && (
-                          <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-indigo-700 text-white ring-2 ring-white">
+                          <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-orange-700 text-white ring-2 ring-white">
                             <Check className="h-3 w-3 stroke-[3]" />
                           </span>
                         )}
@@ -410,7 +410,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
                   placeholder="https://contoh.com/foto-profil.jpg"
                   value={customUrlInput}
                   onChange={(e) => setCustomUrlInput(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-700 focus:outline-none"
                 />
                 <p className="text-[11px] text-slate-500 mt-1">
                   Pastikan tautan bisa dibuka publik dan berformat JPG, PNG, atau WebP.
@@ -455,7 +455,7 @@ export const EditProfilePhotoModal: React.FC<EditProfilePhotoModalProps> = ({
             <button
               type="button"
               onClick={handleSave}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 cursor-pointer"
             >
               <Check className="h-3.5 w-3.5" />
               <span>Simpan</span>

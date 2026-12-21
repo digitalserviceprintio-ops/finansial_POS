@@ -49,15 +49,27 @@ export default defineConfig(() => {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         },
         devOptions: {
-          enabled: true,
+          enabled: false,
           type: 'module',
         },
       }),
     ],
     resolve: {
+      dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
+    },
+    optimizeDeps: {
+      include: [
+        'react',
+        'react-dom',
+        'recharts',
+        'motion/react',
+        'lottie-web/build/player/lottie_light',
+        'three',
+        'three/addons/environments/RoomEnvironment.js',
+      ],
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

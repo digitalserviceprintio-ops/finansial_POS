@@ -567,7 +567,7 @@ DelPOS • powered by microdata2r system`;
               id="btn-print-bluetooth"
               onClick={handlePrintBluetooth}
               disabled={btState.isPrinting}
-              className="w-full flex items-center justify-center gap-2 rounded-lg bg-indigo-700 py-2.5 px-4 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors disabled:opacity-50 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 rounded-lg bg-orange-700 py-2.5 px-4 text-xs font-semibold text-white hover:bg-orange-800 transition-colors disabled:opacity-50 cursor-pointer"
             >
               <Bluetooth className="h-4 w-4 shrink-0" />
               <span className="truncate">

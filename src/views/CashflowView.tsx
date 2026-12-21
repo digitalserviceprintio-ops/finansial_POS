@@ -15,6 +15,7 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { MagneticButton } from '../components/ui/MagneticButton';
 import { ExportAccountingModal } from '../components/modals/ExportAccountingModal';
 
 interface CashflowViewProps {
@@ -114,14 +115,15 @@ export const CashflowView: React.FC<CashflowViewProps> = ({ onOpenAddExpenseModa
             <TrendingUp className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
             <span>Laba Rugi</span>
           </button>
-          <button
+          <MagneticButton
             id="btn-catat-beban"
+            type="button"
             onClick={onOpenAddExpenseModal}
             className="inline-flex items-center gap-1.5 rounded-lg bg-rose-700 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-800 transition-colors cursor-pointer whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Catat Pengeluaran</span>
-          </button>
+          </MagneticButton>
         </div>
       </div>
 
@@ -202,7 +204,7 @@ export const CashflowView: React.FC<CashflowViewProps> = ({ onOpenAddExpenseModa
               placeholder="Cari buku kas..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] py-1.5 pl-8 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
+              className="w-full rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] py-1.5 pl-8 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/15"
             />
           </div>
         </div>

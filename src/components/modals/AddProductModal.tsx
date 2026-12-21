@@ -8,10 +8,10 @@ import {
   CheckCircle2,
   Sparkles,
   Camera,
-  Loader2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Product, ProductCategory } from '../../types';
+import { BrandLottieLoader } from '../brand/BrandLottieLoader';
 
 interface AddProductModalProps {
   isOpen: boolean;
@@ -281,7 +281,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
               <Package className="h-4 w-4" />
             </div>
             <div>
@@ -313,7 +313,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="Contoh: Nasi Goreng Spesial, Es Kopi Susu"
-              className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-700 focus:outline-none"
             />
           </div>
 
@@ -329,12 +329,12 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   id="btn-generate-ai-sku"
                   onClick={handleGenerateAISku}
                   disabled={isGeneratingSku || !formData.name.trim()}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:text-indigo-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700 hover:text-orange-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   title="Buat kode SKU otomatis"
                 >
                   {isGeneratingSku ? (
                     <>
-                      <Loader2 className="h-3 w-3 animate-spin" />
+                      <BrandLottieLoader size="xs" variant="indigo" />
                       <span>Membuat...</span>
                     </>
                   ) : (
@@ -357,10 +357,10 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     setSkuReason(null);
                   }}
                   placeholder="Contoh: MKN-NSG-01"
-                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 font-mono text-xs uppercase text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 font-mono text-xs uppercase text-slate-900 placeholder:text-slate-400 focus:border-orange-700 focus:outline-none"
                 />
                 {skuSource && (
-                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-indigo-700 pointer-events-none">
+                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-orange-700 pointer-events-none">
                     Otomatis
                   </span>
                 )}
@@ -381,7 +381,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                             setFormData((prev) => ({ ...prev, sku: alt }));
                             showToast(`Kode SKU diubah ke "${alt}".`, 'info');
                           }}
-                          className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-mono font-semibold text-indigo-700 hover:bg-indigo-50 cursor-pointer"
+                          className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-mono font-semibold text-orange-700 hover:bg-orange-50 cursor-pointer"
                         >
                           {alt}
                         </button>
@@ -398,7 +398,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 id="select-product-category"
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.name}>
@@ -424,7 +424,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 required
                 value={formData.purchasePrice}
                 onChange={(e) => setFormData({ ...formData, purchasePrice: parseFloat(e.target.value) || 0 })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 tabular-nums focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 tabular-nums focus:border-orange-700 focus:outline-none"
               />
             </div>
             <div>
@@ -437,7 +437,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 required
                 value={formData.sellingPrice}
                 onChange={(e) => setFormData({ ...formData, sellingPrice: parseFloat(e.target.value) || 0 })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs font-semibold text-indigo-700 tabular-nums focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs font-semibold text-orange-700 tabular-nums focus:border-orange-700 focus:outline-none"
               />
             </div>
             <div>
@@ -449,7 +449,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 required
                 value={formData.stock}
                 onChange={(e) => setFormData({ ...formData, stock: parseInt(e.target.value) || 0 })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 tabular-nums focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 tabular-nums focus:border-orange-700 focus:outline-none"
               />
             </div>
             <div>
@@ -467,7 +467,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 placeholder="5"
                 value={formData.minStockAlert}
                 onChange={(e) => setFormData({ ...formData, minStockAlert: parseInt(e.target.value) || 1 })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 tabular-nums focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 tabular-nums focus:border-orange-700 focus:outline-none"
               />
             </div>
           </div>
@@ -487,7 +487,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   onClick={() => setImageTab('gallery')}
                   className={`flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold whitespace-nowrap cursor-pointer ${
                     imageTab === 'gallery'
-                      ? 'bg-white text-indigo-700 border border-slate-200'
+                      ? 'bg-white text-orange-700 border border-slate-200'
                       : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 >
@@ -500,7 +500,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   onClick={() => setImageTab('presets')}
                   className={`rounded-md px-2.5 py-1 font-semibold whitespace-nowrap cursor-pointer ${
                     imageTab === 'presets'
-                      ? 'bg-white text-indigo-700 border border-slate-200'
+                      ? 'bg-white text-orange-700 border border-slate-200'
                       : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 >
@@ -512,7 +512,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   onClick={() => setImageTab('url')}
                   className={`rounded-md px-2.5 py-1 font-semibold whitespace-nowrap cursor-pointer ${
                     imageTab === 'url'
-                      ? 'bg-white text-indigo-700 border border-slate-200'
+                      ? 'bg-white text-orange-700 border border-slate-200'
                       : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 >
@@ -547,7 +547,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:underline cursor-pointer"
+                  className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700 hover:underline cursor-pointer"
                 >
                   <Camera className="h-3 w-3" />
                   <span>Ganti foto</span>
@@ -563,8 +563,8 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 onClick={() => fileInputRef.current?.click()}
                 className={`flex flex-col items-center justify-center rounded-lg border border-dashed p-5 cursor-pointer transition-colors ${
                   isDragging
-                    ? 'border-indigo-700 bg-indigo-50'
-                    : 'border-slate-300 bg-white hover:border-indigo-400'
+                    ? 'border-orange-700 bg-orange-50'
+                    : 'border-slate-300 bg-white hover:border-orange-400'
                 }`}
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 mb-2">
@@ -593,7 +593,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                       }}
                       className={`relative aspect-square rounded-lg overflow-hidden border-2 cursor-pointer ${
                         formData.image === img.url
-                          ? 'border-indigo-700'
+                          ? 'border-orange-700'
                           : 'border-slate-200 opacity-80 hover:opacity-100'
                       }`}
                       title={img.name}
@@ -605,7 +605,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                         referrerPolicy="no-referrer"
                       />
                       {formData.image === img.url && (
-                        <div className="absolute inset-0 bg-indigo-700/30 flex items-center justify-center">
+                        <div className="absolute inset-0 bg-orange-700/30 flex items-center justify-center">
                           <CheckCircle2 className="h-4 w-4 text-white" />
                         </div>
                       )}
@@ -622,7 +622,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   placeholder="https://contoh.com/foto-produk.jpg"
                   value={customImageUrl}
                   onChange={(e) => setCustomImageUrl(e.target.value)}
-                  className="flex-1 rounded-lg border border-slate-300 bg-white p-2 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                  className="flex-1 rounded-lg border border-slate-300 bg-white p-2 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                 />
                 <button
                   type="button"
@@ -647,7 +647,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
             <button
               id="submit-product-btn"
               type="submit"
-              className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+              className="rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 cursor-pointer"
             >
               {editingProduct ? 'Simpan perubahan' : 'Tambah produk'}
             </button>

@@ -39,7 +39,7 @@ export const LoginModal: React.FC = () => {
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    glow.style.background = `radial-gradient(340px circle at ${x}px ${y}px, rgba(99, 102, 241, 0.14), rgba(56, 189, 248, 0.08) 40%, transparent 72%)`;
+    glow.style.background = `radial-gradient(340px circle at ${x}px ${y}px, rgba(249, 115, 22, 0.14), rgba(251, 146, 60, 0.08) 40%, transparent 72%)`;
     glow.style.opacity = '1';
   };
 
@@ -70,13 +70,13 @@ export const LoginModal: React.FC = () => {
         <div
           className="animate-liquid-orb-a absolute -top-20 -left-16 h-72 w-72 rounded-full blur-3xl opacity-65"
           style={{
-            background: 'radial-gradient(circle, rgba(99,102,241,0.34) 0%, transparent 72%)',
+            background: 'radial-gradient(circle, rgba(249,115,22,0.32) 0%, transparent 72%)',
           }}
         />
         <div
           className="animate-liquid-orb-b absolute -bottom-24 -right-16 h-80 w-80 rounded-full blur-3xl opacity-65"
           style={{
-            background: 'radial-gradient(circle, rgba(56,189,248,0.32) 0%, transparent 72%)',
+            background: 'radial-gradient(circle, rgba(253,186,116,0.36) 0%, transparent 72%)',
           }}
         />
       </div>
@@ -132,7 +132,7 @@ export const LoginModal: React.FC = () => {
                   onClick={() => setSelectedUser(c.name)}
                   className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
                     isSelected
-                      ? 'border-indigo-500/70 bg-white/90 shadow-[0_8px_20px_-10px_rgba(67,56,202,0.32)] -translate-y-0.5'
+                      ? 'border-orange-500/70 bg-white/90 shadow-[0_8px_20px_-10px_rgba(234,88,12,0.34)] -translate-y-0.5'
                       : 'border-white/80 bg-white/55 hover:bg-white/80 hover:-translate-y-0.5'
                   }`}
                 >
@@ -141,7 +141,7 @@ export const LoginModal: React.FC = () => {
                       src={c.avatar}
                       alt={c.name}
                       className={`h-9 w-9 rounded-full object-cover border transition-transform duration-200 ${
-                        isSelected ? 'border-indigo-400 scale-105' : 'border-white'
+                        isSelected ? 'border-orange-400 scale-105' : 'border-white'
                       }`}
                       referrerPolicy="no-referrer"
                     />
@@ -153,7 +153,7 @@ export const LoginModal: React.FC = () => {
                   <div
                     className={`h-5 w-5 rounded-full border flex items-center justify-center transition-all duration-200 ${
                       isSelected
-                        ? 'border-indigo-700 bg-indigo-700 text-white scale-105'
+                        ? 'border-orange-700 bg-orange-700 text-white scale-105'
                         : 'border-slate-300 bg-white/80'
                     }`}
                   >
@@ -167,7 +167,7 @@ export const LoginModal: React.FC = () => {
           <div className="group">
             <label className="block text-xs font-medium text-slate-700 mb-1">PIN kasir</label>
             <div className="relative">
-              <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 transition-colors duration-200 group-focus-within:text-indigo-700" />
+              <Lock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 transition-colors duration-200 group-focus-within:text-orange-700" />
               <input
                 type="password"
                 maxLength={6}

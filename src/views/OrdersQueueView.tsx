@@ -26,6 +26,8 @@ import {
   Receipt,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { EmptyQueueIllustration } from '../components/brand/AnimatedIllustrations';
+import { MagneticButton } from '../components/ui/MagneticButton';
 import { CustomerOrder, CustomerOrderStatus } from '../types';
 import { QueueOrderReceiptModal } from '../components/modals/QueueOrderReceiptModal';
 
@@ -88,14 +90,14 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
         </div>
 
         {onOpenQRModal && (
-          <button
+          <MagneticButton
             type="button"
             onClick={onOpenQRModal}
-            className="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-indigo-600 text-white hover:bg-slate-800 dark:hover:bg-indigo-500 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-orange-600 text-white hover:bg-slate-800 dark:hover:bg-orange-500 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <QrCode className="h-4 w-4" />
             <span>QR Katalog Pelanggan</span>
-          </button>
+          </MagneticButton>
         )}
       </div>
 
@@ -115,7 +117,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
             label: 'Diproses',
             value: inProgressCount,
             note: 'Sedang disiapkan',
-            valueClass: 'text-indigo-300',
+            valueClass: 'text-orange-300',
             activeClass: 'bg-white/[0.1]',
           },
           {
@@ -161,7 +163,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari no. antrian, nama, meja..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.14] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.14] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/15"
           />
         </div>
 
@@ -201,7 +203,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
           const statusTextColor = isWaiting
             ? 'text-amber-700 dark:text-amber-300'
             : isInProgress
-            ? 'text-indigo-700 dark:text-indigo-300'
+            ? 'text-orange-700 dark:text-orange-300'
             : isReady
             ? 'text-emerald-700 dark:text-emerald-300'
             : isCompleted
@@ -319,7 +321,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                     <button
                       type="button"
                       onClick={() => updateCustomerOrderStatus(order.id, 'DIPROSES')}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-orange-700 hover:bg-orange-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <ChefHat className="h-3.5 w-3.5" />
                       <span>Proses</span>
@@ -341,7 +343,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                     <button
                       type="button"
                       onClick={() => updateCustomerOrderStatus(order.id, 'SIAP')}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-orange-700 hover:bg-orange-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Bell className="h-3.5 w-3.5" />
                       <span>Siap saji</span>
@@ -392,8 +394,8 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
 
       {filteredOrders.length === 0 && (
         <div className="matte-surface rounded-2xl p-10 text-center border border-dashed border-slate-300 dark:border-white/[0.16] space-y-2.5">
-          <div className="h-10 w-10 bg-slate-100 dark:bg-white/[0.08] text-slate-500 dark:text-zinc-300 rounded-lg flex items-center justify-center mx-auto">
-            <CheckCircle2 className="h-5 w-5" />
+          <div className="flex items-center justify-center mx-auto">
+            <EmptyQueueIllustration className="h-24 w-24" />
           </div>
           <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-50">Tidak ada antrian pesanan</h3>
           <p className="text-xs text-slate-500 dark:text-zinc-300 max-w-sm mx-auto">
@@ -403,7 +405,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
             <button
               type="button"
               onClick={onOpenQRModal}
-              className="mt-1 inline-flex items-center gap-2 bg-slate-900 dark:bg-indigo-600 text-white px-3.5 py-2 rounded-lg text-xs font-semibold hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors cursor-pointer"
+              className="mt-1 inline-flex items-center gap-2 bg-slate-900 dark:bg-orange-600 text-white px-3.5 py-2 rounded-lg text-xs font-semibold hover:bg-slate-800 dark:hover:bg-orange-500 transition-colors cursor-pointer"
             >
               <QrCode className="h-4 w-4" />
               <span>Buka QR Katalog</span>

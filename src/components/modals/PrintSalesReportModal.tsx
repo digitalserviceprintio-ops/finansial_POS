@@ -125,7 +125,7 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
         {/* Modal Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200 shrink-0 gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 border border-orange-200 text-orange-700">
               <FileText className="h-4 w-4" />
             </div>
             <div className="min-w-0">
@@ -242,7 +242,7 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
                 )}
                 <div className="flex justify-between pt-1 border-t border-slate-300 text-sm font-bold text-slate-900 tabular-nums">
                   <span>TOTAL OMZET BERSIH:</span>
-                  <span className="text-indigo-700">{formatCurrency(netSales)}</span>
+                  <span className="text-orange-700">{formatCurrency(netSales)}</span>
                 </div>
                 <div className="flex justify-between text-[11px] text-slate-600 pt-1">
                   <span>Rata-Rata Transaksi (AOV):</span>
@@ -391,7 +391,7 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
             <button
               type="button"
               onClick={handlePrint}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 px-5 py-2 text-xs font-medium text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-lg bg-orange-700 hover:bg-orange-800 px-5 py-2 text-xs font-medium text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Printer className="h-4 w-4" />
               <span>Cetak laporan</span>

@@ -104,7 +104,9 @@ export const TopHeader: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <DelPOSLogo variant="compact" size="md" showPoweredBy={false} />
+            <div className="group/logo inline-flex items-center shrink-0">
+              <DelPOSLogo variant="compact" size="md" showPoweredBy={false} />
+            </div>
             <div className="hidden lg:block h-5 w-px bg-slate-200 dark:bg-slate-700 shrink-0" />
             <div className="hidden sm:flex items-center gap-2 text-xs min-w-0">
               <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[130px] md:max-w-[190px] lg:max-w-[220px]">
@@ -174,7 +176,7 @@ export const TopHeader: React.FC = () => {
                           {unreadNotificationCount > 0 && (
                             <button
                               onClick={markAllNotificationsAsRead}
-                              className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 hover:text-indigo-800 dark:hover:text-indigo-200 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 px-2 py-1 rounded-md transition-colors flex items-center gap-1"
+                              className="text-[11px] font-semibold text-orange-600 dark:text-orange-300 hover:text-orange-800 dark:hover:text-orange-200 hover:bg-orange-50 dark:hover:bg-orange-500/15 px-2 py-1 rounded-md transition-colors flex items-center gap-1"
                               title="Tandai semua dibaca"
                             >
                               <CheckCheck className="h-3.5 w-3.5" />
@@ -199,8 +201,8 @@ export const TopHeader: React.FC = () => {
                           onClick={() => setNotifFilter('all')}
                           className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                             notifFilter === 'all'
-                              ? 'bg-slate-900 dark:bg-indigo-600 text-white font-semibold'
-                              : 'hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-600 dark:text-zinc-300'
+                              ? 'bg-orange-600 dark:bg-orange-500 text-white font-semibold'
+                              : 'hover:bg-orange-50 dark:hover:bg-white/[0.08] text-slate-600 dark:text-zinc-300'
                           }`}
                         >
                           Semua ({notifications.length})
@@ -220,8 +222,8 @@ export const TopHeader: React.FC = () => {
                           onClick={() => setNotifFilter('system')}
                           className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                             notifFilter === 'system'
-                              ? 'bg-indigo-700 text-white font-semibold'
-                              : 'hover:bg-indigo-50 dark:hover:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                              ? 'bg-orange-700 text-white font-semibold'
+                              : 'hover:bg-orange-50 dark:hover:bg-orange-500/15 text-orange-700 dark:text-orange-300'
                           }`}
                         >
                           Sistem
@@ -250,8 +252,8 @@ export const TopHeader: React.FC = () => {
                             return (
                               <div
                                 key={notif.id}
-                                className={`p-3.5 transition-colors hover:bg-slate-50 dark:hover:bg-white/[0.04] flex items-start gap-3 relative ${
-                                  !notif.isRead ? 'bg-indigo-50/35 dark:bg-indigo-500/10' : 'bg-white dark:bg-transparent'
+                                className={`p-3.5 transition-colors hover:bg-orange-50/40 dark:hover:bg-white/[0.04] flex items-start gap-3 relative ${
+                                  !notif.isRead ? 'bg-orange-50/55 dark:bg-orange-500/10' : 'bg-white dark:bg-transparent'
                                 }`}
                               >
                                 <div
@@ -294,7 +296,7 @@ export const TopHeader: React.FC = () => {
                                           ? 'text-rose-700 dark:text-rose-300'
                                           : isStockAlert
                                           ? 'text-amber-700 dark:text-amber-300'
-                                          : 'text-indigo-700 dark:text-indigo-300'
+                                          : 'text-orange-700 dark:text-orange-300'
                                       }`}
                                     >
                                       {isLicenseAlert
@@ -327,7 +329,7 @@ export const TopHeader: React.FC = () => {
                                   {isStockAlert && (
                                     <button
                                       onClick={() => handleNotificationClick(notif)}
-                                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 hover:text-indigo-900 dark:hover:text-indigo-200 transition-colors cursor-pointer"
+                                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700 dark:text-orange-300 hover:text-orange-900 dark:hover:text-orange-200 transition-colors cursor-pointer"
                                     >
                                       <span>Restok produk</span>
                                       <ArrowRight className="h-3 w-3" />
@@ -347,7 +349,7 @@ export const TopHeader: React.FC = () => {
                             setCurrentTab('products');
                             setShowNotifications(false);
                           }}
-                          className="text-xs font-semibold text-slate-700 dark:text-slate-100 hover:text-indigo-700 dark:hover:text-indigo-300 px-2 py-1 rounded transition-colors flex items-center gap-1.5 cursor-pointer"
+                          className="text-xs font-semibold text-slate-700 dark:text-slate-100 hover:text-orange-700 dark:hover:text-orange-300 px-2 py-1 rounded transition-colors flex items-center gap-1.5 cursor-pointer"
                         >
                           <Package className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-300" />
                           <span>Kelola produk</span>

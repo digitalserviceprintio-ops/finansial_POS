@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { APP_CONFIG } from '../../utils/appConfig';
 
 interface DelPOSLogoProps {
@@ -16,6 +16,16 @@ export const DelPOSLogo: React.FC<DelPOSLogoProps> = ({
   theme = 'light',
   showPoweredBy = false,
 }) => {
+  const uid = useId().replace(/:/g, '');
+  const idBlueMain = `delpos_blue_main_${uid}`;
+  const idBlueHighlight = `delpos_blue_highlight_${uid}`;
+  const idBlueShadow = `delpos_blue_shadow_${uid}`;
+  const idOrangeArrow = `delpos_orange_arrow_${uid}`;
+  const idGreenBar = `delpos_green_bar_${uid}`;
+  const idTermTop = `delpos_terminal_top_${uid}`;
+  const idTermBase = `delpos_terminal_base_${uid}`;
+  const idShadow = `delpos_shadow_${uid}`;
+
   // Dimension scales
   const sizeConfig = {
     sm: { iconSize: 32, textScale: 'text-sm', subScale: 'text-[9px]', height: 'h-8' },
@@ -26,8 +36,9 @@ export const DelPOSLogo: React.FC<DelPOSLogoProps> = ({
   }[size];
 
   const iconDimension = sizeConfig.iconSize;
+  const isSplash = variant === 'splash';
 
-  // Render the high-precision 3D D-POS Graphic
+  // Render the high-precision 3D D-POS Graphic with lightweight living SVG motion
   const render3DIcon = (dimension: number) => (
     <svg
       width={dimension}
@@ -35,66 +46,66 @@ export const DelPOSLogo: React.FC<DelPOSLogoProps> = ({
       viewBox="0 0 200 200"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="shrink-0 drop-shadow-md select-none"
+      className={`delpos-logo-svg shrink-0 drop-shadow-md select-none ${isSplash ? 'delpos-logo-splash' : ''}`}
     >
       <defs>
         {/* Gradients for 3D Blue D Shape */}
-        <linearGradient id="delpos_blue_main" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+        <linearGradient id={idBlueMain} x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#00A2FF" />
           <stop offset="35%" stopColor="#0066FF" />
           <stop offset="75%" stopColor="#0047D4" />
           <stop offset="100%" stopColor="#002D9C" />
         </linearGradient>
 
-        <linearGradient id="delpos_blue_highlight" x1="40" y1="10" x2="120" y2="90" gradientUnits="userSpaceOnUse">
+        <linearGradient id={idBlueHighlight} x1="40" y1="10" x2="120" y2="90" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#80D0FF" stopOpacity="0.9" />
           <stop offset="100%" stopColor="#0066FF" stopOpacity="0" />
         </linearGradient>
 
-        <linearGradient id="delpos_blue_shadow" x1="160" y1="140" x2="60" y2="190" gradientUnits="userSpaceOnUse">
+        <linearGradient id={idBlueShadow} x1="160" y1="140" x2="60" y2="190" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#001866" />
           <stop offset="100%" stopColor="#0038B8" />
         </linearGradient>
 
         {/* Orange Growth Arrow Gradient */}
-        <linearGradient id="delpos_orange_arrow" x1="40" y1="170" x2="180" y2="80" gradientUnits="userSpaceOnUse">
+        <linearGradient id={idOrangeArrow} x1="40" y1="170" x2="180" y2="80" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FF6B00" />
           <stop offset="50%" stopColor="#FFAA00" />
           <stop offset="100%" stopColor="#FFD000" />
         </linearGradient>
 
         {/* Green Bars Gradient */}
-        <linearGradient id="delpos_green_bar" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={idGreenBar} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#10B981" />
           <stop offset="100%" stopColor="#047857" />
         </linearGradient>
 
         {/* Terminal Body Gradients */}
-        <linearGradient id="delpos_terminal_top" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={idTermTop} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#F8FAFC" />
           <stop offset="100%" stopColor="#E2E8F0" />
         </linearGradient>
 
-        <linearGradient id="delpos_terminal_base" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={idTermBase} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#1E3A8A" />
           <stop offset="100%" stopColor="#0F172A" />
         </linearGradient>
 
         {/* Filters for 3D depth */}
-        <filter id="delpos_shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <filter id={idShadow} x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow dx="2" dy="5" stdDeviation="4" floodColor="#000000" floodOpacity="0.3" />
         </filter>
       </defs>
 
       {/* Outer 3D "D" Letter Silhouette */}
-      <g filter="url(#delpos_shadow)">
+      <g filter={`url(#${idShadow})`}>
         <path
           d="M 32 20 H 115 C 162 20 188 56 188 100 C 188 144 162 180 115 180 H 32 Z"
-          fill="url(#delpos_blue_shadow)"
+          fill={`url(#${idBlueShadow})`}
         />
         <path
           d="M 28 15 H 112 C 158 15 182 50 182 95 C 182 140 158 175 112 175 H 28 Z"
-          fill="url(#delpos_blue_main)"
+          fill={`url(#${idBlueMain})`}
         />
         <path
           d="M 64 52 H 105 C 132 52 148 70 148 95 C 148 120 132 138 105 138 H 64 Z"
@@ -102,25 +113,26 @@ export const DelPOSLogo: React.FC<DelPOSLogoProps> = ({
         />
         <path
           d="M 28 15 H 112 C 142 15 168 35 178 68 C 160 38 130 25 105 25 H 35 Z"
-          fill="url(#delpos_blue_highlight)"
+          fill={`url(#${idBlueHighlight})`}
         />
       </g>
 
       {/* INNER POS TERMINAL */}
-      <g filter="url(#delpos_shadow)" transform="translate(10, 25)">
-        <rect x="25" y="65" width="62" height="42" rx="10" fill="url(#delpos_terminal_base)" />
-        <rect x="28" y="45" width="56" height="58" rx="8" fill="url(#delpos_terminal_top)" />
+      <g filter={`url(#${idShadow})`} transform="translate(10, 25)">
+        {/* Thermal Receipt (slips upward on hover) */}
+        <g className="delpos-receipt">
+          <path
+            d="M 36 10 C 36 8 38 5 42 5 H 70 C 74 5 76 8 76 10 V 48 H 36 Z"
+            fill="#FFFFFF"
+          />
+          <line x1="42" y1="15" x2="70" y2="15" stroke="#64748B" strokeWidth="2.5" strokeLinecap="round" className="illus-line-a" />
+          <line x1="42" y1="22" x2="65" y2="22" stroke="#64748B" strokeWidth="2.5" strokeLinecap="round" className="illus-line-b" />
+          <line x1="42" y1="29" x2="68" y2="29" stroke="#64748B" strokeWidth="2.5" strokeLinecap="round" className="illus-line-a" />
+          <line x1="42" y1="36" x2="58" y2="36" stroke="#64748B" strokeWidth="2.5" strokeLinecap="round" className="illus-line-b" />
+        </g>
 
-        {/* Thermal Receipt */}
-        <path
-          d="M 36 10 C 36 8 38 5 42 5 H 70 C 74 5 76 8 76 10 V 48 H 36 Z"
-          fill="#FFFFFF"
-          filter="url(#delpos_shadow)"
-        />
-        <line x1="42" y1="15" x2="70" y2="15" stroke="#64748B" strokeWidth="2.5" strokeLinecap="round" />
-        <line x1="42" y1="22" x2="65" y2="22" stroke="#64748B" strokeWidth="2.5" strokeLinecap="round" />
-        <line x1="42" y1="29" x2="68" y2="29" stroke="#64748B" strokeWidth="2.5" strokeLinecap="round" />
-        <line x1="42" y1="36" x2="58" y2="36" stroke="#64748B" strokeWidth="2.5" strokeLinecap="round" />
+        <rect x="25" y="65" width="62" height="42" rx="10" fill={`url(#${idTermBase})`} />
+        <rect x="28" y="45" width="56" height="58" rx="8" fill={`url(#${idTermTop})`} />
 
         <rect x="34" y="52" width="44" height="15" rx="3" fill="#0284C7" />
         <rect x="34" y="73" width="10" height="7" rx="2" fill="#3B82F6" />
@@ -135,20 +147,21 @@ export const DelPOSLogo: React.FC<DelPOSLogoProps> = ({
       </g>
 
       {/* GREEN GROWTH BARS */}
-      <g filter="url(#delpos_shadow)" transform="translate(102, 68)">
-        <rect x="0" y="24" width="10" height="26" rx="3" fill="url(#delpos_green_bar)" />
-        <rect x="14" y="12" width="10" height="38" rx="3" fill="url(#delpos_green_bar)" />
-        <rect x="28" y="0" width="10" height="50" rx="3" fill="url(#delpos_green_bar)" />
+      <g filter={`url(#${idShadow})`} transform="translate(102, 68)">
+        <rect x="0" y="24" width="10" height="26" rx="3" fill={`url(#${idGreenBar})`} className="delpos-bar delpos-bar-1" />
+        <rect x="14" y="12" width="10" height="38" rx="3" fill={`url(#${idGreenBar})`} className="delpos-bar delpos-bar-2" />
+        <rect x="28" y="0" width="10" height="50" rx="3" fill={`url(#${idGreenBar})`} className="delpos-bar delpos-bar-3" />
       </g>
 
       {/* GROWTH ARROW */}
-      <g filter="url(#delpos_shadow)">
+      <g filter={`url(#${idShadow})`} className="delpos-arrow">
         <path
           d="M 50 162 C 90 168 140 155 168 85"
           fill="none"
-          stroke="url(#delpos_orange_arrow)"
+          stroke={`url(#${idOrangeArrow})`}
           strokeWidth="11"
           strokeLinecap="round"
+          className="delpos-arrow-path"
         />
         <polygon points="160,70 186,80 172,106" fill="#FFAA00" />
         <polygon points="163,73 183,82 172,102" fill="#FFD000" />

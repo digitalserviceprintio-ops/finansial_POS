@@ -51,8 +51,8 @@ export const InteractiveNotificationModal: React.FC<InteractiveNotificationModal
         };
       case 'order':
         return {
-          iconWrap: 'bg-indigo-50 border-indigo-200 text-indigo-700',
-          btnBg: 'bg-indigo-700 hover:bg-indigo-800',
+          iconWrap: 'bg-orange-50 border-orange-200 text-orange-700',
+          btnBg: 'bg-orange-700 hover:bg-orange-800',
           icon: <ShoppingBag className="h-5 w-5" />,
           label: 'Pesanan baru',
         };

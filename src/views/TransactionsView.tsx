@@ -367,7 +367,7 @@ export const TransactionsView: React.FC = () => {
       case 'Tunai':
         return <Banknote className="h-3.5 w-3.5 text-emerald-700 shrink-0" />;
       case 'Transfer Bank':
-        return <Building className="h-3.5 w-3.5 text-indigo-700 shrink-0" />;
+        return <Building className="h-3.5 w-3.5 text-orange-700 shrink-0" />;
       case 'Kartu Debit':
         return <CreditCard className="h-3.5 w-3.5 text-slate-600 shrink-0" />;
       case 'QRIS':
@@ -589,7 +589,7 @@ Terima kasih atas kunjungan Anda!`;
                   placeholder="Cari no. nota, pelanggan, kasir, atau nama produk..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-2 pl-9 pr-8 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-hidden transition-colors"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-2 pl-9 pr-8 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-orange-600 focus:bg-white focus:outline-hidden transition-colors"
                 />
                 {searchQuery && (
                   <button

@@ -15,7 +15,6 @@ import {
   Zap,
   Sliders,
   Power,
-  RefreshCw,
   BluetoothSearching,
   Lock,
   Check,
@@ -33,6 +32,7 @@ import {
   Landmark,
   FileSpreadsheet,
 } from 'lucide-react';
+import { BrandLottieLoader } from '../components/brand/BrandLottieLoader';
 import { useApp } from '../context/AppContext';
 import { checkEmailServiceStatus, testSmtpConnection, EmailServiceStatus } from '../utils/emailService';
 import {
@@ -268,35 +268,35 @@ export const SettingsView: React.FC = () => {
       <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
         <a
           href="#settings-store-identity"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-orange-300 dark:hover:border-orange-500/60 hover:text-orange-700 dark:hover:text-orange-300 whitespace-nowrap shrink-0"
         >
           <Store className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Profil toko</span>
         </a>
         <a
           href="#settings-bank-accounts"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-orange-300 dark:hover:border-orange-500/60 hover:text-orange-700 dark:hover:text-orange-300 whitespace-nowrap shrink-0"
         >
           <Landmark className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Rekening bank ({bankAccounts.length})</span>
         </a>
         <a
           href="#settings-cashier-tax"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-orange-300 dark:hover:border-orange-500/60 hover:text-orange-700 dark:hover:text-orange-300 whitespace-nowrap shrink-0"
         >
           <User className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Kasir dan pajak</span>
         </a>
         <a
           href="#settings-printer"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-orange-300 dark:hover:border-orange-500/60 hover:text-orange-700 dark:hover:text-orange-300 whitespace-nowrap shrink-0"
         >
           <Bluetooth className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Printer</span>
         </a>
         <a
           href="#settings-security-lock"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:text-indigo-700 dark:hover:text-indigo-300 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-orange-300 dark:hover:border-orange-500/60 hover:text-orange-700 dark:hover:text-orange-300 whitespace-nowrap shrink-0"
         >
           <Lock className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Kunci layar</span>
@@ -307,7 +307,7 @@ export const SettingsView: React.FC = () => {
       <div id="settings-printer" className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
               <Bluetooth className="h-5 w-5" />
             </div>
             <div>
@@ -347,7 +347,7 @@ export const SettingsView: React.FC = () => {
                   type="button"
                   onClick={handleTestPrintBt}
                   disabled={btState.isPrinting}
-                  className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-50 whitespace-nowrap cursor-pointer"
                 >
                   <Zap className="h-3.5 w-3.5" />
                   <span>Tes cetak</span>
@@ -366,11 +366,11 @@ export const SettingsView: React.FC = () => {
                 type="button"
                 onClick={handleConnectBt}
                 disabled={btState.isConnecting}
-                className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-50 whitespace-nowrap cursor-pointer"
               >
                 {btState.isConnecting ? (
                   <>
-                    <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                    <BrandLottieLoader size="xs" variant="white" />
                     <span>Mencari...</span>
                   </>
                 ) : (
@@ -414,7 +414,7 @@ export const SettingsView: React.FC = () => {
                 onClick={() => bluetoothPrinter.setPaperWidth('58mm')}
                 className={`rounded px-2.5 py-1 font-semibold tabular-nums cursor-pointer ${
                   btState.paperWidth === '58mm'
-                    ? 'bg-white text-indigo-700 border border-slate-200'
+                    ? 'bg-white text-orange-700 border border-slate-200'
                     : 'text-slate-600 border border-transparent'
                 }`}
               >
@@ -425,7 +425,7 @@ export const SettingsView: React.FC = () => {
                 onClick={() => bluetoothPrinter.setPaperWidth('80mm')}
                 className={`rounded px-2.5 py-1 font-semibold tabular-nums cursor-pointer ${
                   btState.paperWidth === '80mm'
-                    ? 'bg-white text-indigo-700 border border-slate-200'
+                    ? 'bg-white text-orange-700 border border-slate-200'
                     : 'text-slate-600 border border-transparent'
                 }`}
               >
@@ -446,7 +446,7 @@ export const SettingsView: React.FC = () => {
                 onChange={(e) => bluetoothPrinter.setAutoPrintOnCheckout(e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-indigo-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all" />
+              <div className="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-orange-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all" />
             </label>
           </div>
         </div>
@@ -456,7 +456,7 @@ export const SettingsView: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
               <FileSpreadsheet className="h-4 w-4" />
             </div>
             <div>
@@ -478,7 +478,7 @@ export const SettingsView: React.FC = () => {
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
               <HardDrive className="h-4 w-4" />
             </div>
             <div>
@@ -515,7 +515,7 @@ export const SettingsView: React.FC = () => {
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                 required
               />
             </div>
@@ -526,7 +526,7 @@ export const SettingsView: React.FC = () => {
                 type="text"
                 value={formData.branch}
                 onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                 required
               />
             </div>
@@ -537,7 +537,7 @@ export const SettingsView: React.FC = () => {
                 type="text"
                 value={formData.owner}
                 onChange={(e) => setFormData({ ...formData, owner: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                 required
               />
             </div>
@@ -548,7 +548,7 @@ export const SettingsView: React.FC = () => {
                 type="text"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                 required
               />
             </div>
@@ -559,7 +559,7 @@ export const SettingsView: React.FC = () => {
                 rows={2}
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                 required
               />
             </div>
@@ -570,7 +570,7 @@ export const SettingsView: React.FC = () => {
         <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
                 <Camera className="h-4 w-4" />
               </div>
               <div>
@@ -615,7 +615,7 @@ export const SettingsView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => avatarFileInputRef.current?.click()}
-                className="absolute bottom-0 right-0 rounded-full border border-white bg-indigo-700 p-1.5 text-white hover:bg-indigo-800 cursor-pointer"
+                className="absolute bottom-0 right-0 rounded-full border border-white bg-orange-700 p-1.5 text-white hover:bg-orange-800 cursor-pointer"
                 title="Pilih foto dari perangkat"
               >
                 <Camera className="h-3.5 w-3.5" />
@@ -627,7 +627,7 @@ export const SettingsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => avatarFileInputRef.current?.click()}
-                  className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 whitespace-nowrap cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 whitespace-nowrap cursor-pointer"
                 >
                   <FolderOpen className="h-3.5 w-3.5" />
                   <span>Unggah foto</span>
@@ -668,8 +668,8 @@ export const SettingsView: React.FC = () => {
                 onClick={() => avatarFileInputRef.current?.click()}
                 className={`flex items-center justify-between rounded-lg border border-dashed p-3 cursor-pointer ${
                   isDraggingAvatar
-                    ? 'border-indigo-700 bg-indigo-50'
-                    : 'border-slate-300 bg-slate-50 hover:border-indigo-400'
+                    ? 'border-orange-700 bg-orange-50'
+                    : 'border-slate-300 bg-slate-50 hover:border-orange-400'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -680,7 +680,7 @@ export const SettingsView: React.FC = () => {
                       : 'Tarik file gambar ke sini (JPG, PNG, WebP)'}
                   </span>
                 </div>
-                <span className="text-xs font-semibold text-indigo-700 shrink-0 ml-2">Pilih</span>
+                <span className="text-xs font-semibold text-orange-700 shrink-0 ml-2">Pilih</span>
               </div>
             </div>
           </div>
@@ -698,7 +698,7 @@ export const SettingsView: React.FC = () => {
                   }}
                   className={`relative shrink-0 rounded-full cursor-pointer ${
                     formData.avatarUrl === preset.url
-                      ? 'ring-2 ring-indigo-700 ring-offset-2'
+                      ? 'ring-2 ring-orange-700 ring-offset-2'
                       : 'opacity-75 hover:opacity-100 ring-1 ring-slate-200'
                   }`}
                   title={preset.name}
@@ -710,7 +710,7 @@ export const SettingsView: React.FC = () => {
                     referrerPolicy="no-referrer"
                   />
                   {formData.avatarUrl === preset.url && (
-                    <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-700 text-white ring-1 ring-white">
+                    <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-orange-700 text-white ring-1 ring-white">
                       <Check className="h-2.5 w-2.5 stroke-[3]" />
                     </span>
                   )}
@@ -743,7 +743,7 @@ export const SettingsView: React.FC = () => {
                 type="text"
                 value={currentCashier}
                 onChange={(e) => setCurrentCashier(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                 required
               />
               <p className="text-[11px] text-slate-500 mt-1">Muncul pada struk belanja pelanggan.</p>
@@ -759,7 +759,7 @@ export const SettingsView: React.FC = () => {
                   step="0.1"
                   value={formData.taxRate}
                   onChange={(e) => setFormData({ ...formData, taxRate: parseFloat(e.target.value) || 0 })}
-                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 pr-8 text-xs text-slate-900 tabular-nums focus:border-indigo-700 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 pr-8 text-xs text-slate-900 tabular-nums focus:border-orange-700 focus:outline-none"
                   required
                 />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500">%</span>
@@ -773,7 +773,7 @@ export const SettingsView: React.FC = () => {
         <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
                 <Smartphone className="h-5 w-5" />
               </div>
               <div>
@@ -829,7 +829,7 @@ export const SettingsView: React.FC = () => {
         <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
                 <Bell className="h-5 w-5" />
               </div>
               <div>
@@ -937,7 +937,7 @@ export const SettingsView: React.FC = () => {
                     }}
                     className={`rounded-lg border py-2 px-2 text-xs font-semibold tabular-nums cursor-pointer ${
                       lockDurationMinutes === item.value
-                        ? 'border-indigo-700 bg-indigo-50 text-indigo-700'
+                        ? 'border-orange-700 bg-orange-50 text-orange-700'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -963,7 +963,7 @@ export const SettingsView: React.FC = () => {
         <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
                 <Mail className="h-5 w-5" />
               </div>
               <div>
@@ -1030,7 +1030,7 @@ export const SettingsView: React.FC = () => {
                   placeholder="Email tujuan"
                   value={testEmailTarget}
                   onChange={(e) => setTestEmailTarget(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-700 focus:outline-none"
                 />
               </div>
               <button
@@ -1041,7 +1041,7 @@ export const SettingsView: React.FC = () => {
               >
                 {isTestingSmtp ? (
                   <>
-                    <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                    <BrandLottieLoader size="xs" variant="white" />
                     <span>Menguji...</span>
                   </>
                 ) : (
@@ -1109,7 +1109,7 @@ export const SettingsView: React.FC = () => {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="flex items-center gap-2 rounded-lg bg-indigo-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 whitespace-nowrap cursor-pointer"
+            className="flex items-center gap-2 rounded-lg bg-orange-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-800 whitespace-nowrap cursor-pointer"
           >
             <Save className="h-4 w-4" />
             <span>Simpan pengaturan</span>

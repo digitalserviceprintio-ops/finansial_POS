@@ -332,7 +332,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
               <ScanLine className="h-4 w-4" />
             </div>
             <div>
@@ -359,7 +359,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             onClick={() => setScanMode('auto_add')}
             className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 px-3 text-xs font-semibold cursor-pointer ${
               scanMode === 'auto_add'
-                ? 'bg-white text-indigo-700 border border-slate-200'
+                ? 'bg-white text-orange-700 border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900 border border-transparent'
             }`}
           >
@@ -372,7 +372,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             onClick={() => setScanMode('lookup')}
             className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 px-3 text-xs font-semibold cursor-pointer ${
               scanMode === 'lookup'
-                ? 'bg-white text-indigo-700 border border-slate-200'
+                ? 'bg-white text-orange-700 border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900 border border-transparent'
             }`}
           >
@@ -390,7 +390,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
 
           {scannerActive && !cameraError && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="relative w-64 sm:w-72 h-36 sm:h-40 rounded-lg border-2 border-indigo-400">
+              <div className="relative w-64 sm:w-72 h-36 sm:h-40 rounded-lg border-2 border-orange-400">
                 <div className="absolute -top-0.5 -left-0.5 h-5 w-5 border-t-4 border-l-4 border-white rounded-tl-sm" />
                 <div className="absolute -top-0.5 -right-0.5 h-5 w-5 border-t-4 border-r-4 border-white rounded-tr-sm" />
                 <div className="absolute -bottom-0.5 -left-0.5 h-5 w-5 border-b-4 border-l-4 border-white rounded-bl-sm" />
@@ -412,7 +412,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
               <button
                 type="button"
                 onClick={startScanner}
-                className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+                className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Coba lagi</span>
@@ -503,7 +503,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                 {lastScannedResult.product && (
                   <div className="mt-1.5 flex items-center justify-between gap-2 text-xs">
                     <div className="tabular-nums">
-                      <span className="font-bold text-indigo-700">
+                      <span className="font-bold text-orange-700">
                         {formatCurrency(lastScannedResult.product.sellingPrice)}
                       </span>
                       <span className="text-[11px] text-slate-600 ml-2">
@@ -527,7 +527,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                           type="button"
                           onClick={() => addToCart(lastScannedResult.product!)}
                           disabled={matchedProductInCart.quantity >= lastScannedResult.product!.stock}
-                          className="p-1 text-indigo-700 hover:text-indigo-800 disabled:opacity-30 cursor-pointer"
+                          className="p-1 text-orange-700 hover:text-orange-800 disabled:opacity-30 cursor-pointer"
                         >
                           <Plus className="h-3 w-3" />
                         </button>
@@ -541,7 +541,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                           showToast(`+1 ${lastScannedResult.product!.name} masuk keranjang.`, 'success');
                         }}
                         disabled={lastScannedResult.product.stock <= 0}
-                        className="flex items-center gap-1 rounded-lg bg-indigo-700 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-indigo-800 disabled:opacity-40 cursor-pointer"
+                        className="flex items-center gap-1 rounded-lg bg-orange-700 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-orange-800 disabled:opacity-40 cursor-pointer"
                       >
                         <Plus className="h-3 w-3" />
                         <span>Tambah</span>
@@ -573,7 +573,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
               type="checkbox"
               checked={continuousMode}
               onChange={(e) => setContinuousMode(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-700 focus:ring-indigo-700"
+              className="h-4 w-4 rounded border-slate-300 text-orange-700 focus:ring-orange-700"
             />
             <span className="font-semibold text-slate-800">Scan beberapa produk sekaligus</span>
           </label>
@@ -596,14 +596,14 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                 value={manualCodeInput}
                 onChange={(e) => setManualCodeInput(e.target.value)}
                 placeholder="Contoh: MKN-001"
-                className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-700 focus:outline-none"
               />
             </div>
             <button
               id="btn-submit-manual-barcode"
               type="submit"
               disabled={!manualCodeInput.trim()}
-              className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 cursor-pointer"
+              className="rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-50 cursor-pointer"
             >
               Cari
             </button>
@@ -620,7 +620,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                 id={`chip-test-sku-${p.sku}`}
                 type="button"
                 onClick={() => handleBarcodeDecoded(p.sku)}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-mono text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer"
+                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-mono text-slate-700 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 cursor-pointer"
               >
                 {p.sku}
               </button>

@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   TrendingUp,
   ShoppingBag,
   Users,
   AlertTriangle,
-  ArrowRight,
   Printer,
   Banknote,
   CreditCard,
@@ -14,6 +14,11 @@ import {
 import { useApp } from '../context/AppContext';
 import { Transaction } from '../types';
 import { isDateInRange, formatLocalDateToISO } from '../utils/dateUtils';
+import { EmptyDataIllustration } from '../components/brand/AnimatedIllustrations';
+import { RevenueTrafficChartCard } from '../components/dashboard/RevenueTrafficChartCard';
+import { InteractivePos3DScene } from '../components/dashboard/InteractivePos3DScene';
+import { MagneticButton } from '../components/ui/MagneticButton';
+import { Tilt3DCard } from '../components/ui/Tilt3DCard';
 
 export const DashboardView: React.FC = () => {
   const {
@@ -81,51 +86,6 @@ export const DashboardView: React.FC = () => {
     [products]
   );
 
-  // Real 7-day rolling cashflow series
-  const dailySeries = useMemo(() => {
-    const dayLabels = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-    const today = new Date();
-    const rows = [];
-
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(today);
-      d.setDate(today.getDate() - i);
-      const iso = formatLocalDateToISO(d);
-
-      const inVal = transactions
-        .filter(
-          (t) =>
-            t.status === 'Selesai' &&
-            isDateInRange(t.date, t.timestamp, iso, iso)
-        )
-        .reduce((sum, t) => sum + t.total, 0);
-
-      const outVal = expenses
-        .filter((e) => isDateInRange(e.date, e.timestamp, iso, iso))
-        .reduce((sum, e) => sum + e.amount, 0);
-
-      rows.push({
-        label: dayLabels[d.getDay()],
-        dateNum: d.getDate(),
-        inVal,
-        outVal,
-      });
-    }
-    return rows;
-  }, [transactions, expenses]);
-
-  const maxChartVal = useMemo(() => {
-    const peak = Math.max(
-      ...dailySeries.flatMap((d) => [d.inVal, d.outVal]),
-      0
-    );
-    return peak > 0 ? peak : 1;
-  }, [dailySeries]);
-
-  const weeklyCashInTotal = dailySeries.reduce((s, d) => s + d.inVal, 0);
-  const weeklyCashOutTotal = dailySeries.reduce((s, d) => s + d.outVal, 0);
-  const hasChartData = weeklyCashInTotal > 0 || weeklyCashOutTotal > 0;
-
   const todayFormatted = new Intl.DateTimeFormat('id-ID', {
     weekday: 'long',
     day: 'numeric',
@@ -139,215 +99,178 @@ export const DashboardView: React.FC = () => {
   };
 
   return (
-    <div id="dashboard-view" className="space-y-6">
+    <div id="dashboard-view" className="space-y-7 sm:space-y-8">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+      >
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-slate-900 dark:text-slate-50">
             Ringkasan Toko
           </h1>
-          <p className="text-xs text-slate-600 dark:text-zinc-300 mt-1">
+          <p className="text-xs sm:text-[13px] text-slate-600 dark:text-zinc-300 mt-1.5">
             {todayFormatted}
-            <span aria-hidden="true" className="mx-1.5 text-slate-300 dark:text-zinc-600">·</span>
+            <span aria-hidden="true" className="mx-2 text-slate-300 dark:text-zinc-600">·</span>
             <span>Periode: {timeframe}</span>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           {/* Interactive Period Segmented Control */}
-          <div className="inline-flex max-w-full overflow-x-auto no-scrollbar rounded-lg bg-slate-200/80 dark:bg-white/[0.08] p-0.5 border border-transparent dark:border-white/[0.08]">
+          <div className="inline-flex max-w-full overflow-x-auto no-scrollbar rounded-xl bg-[#EAE5DD] dark:bg-white/[0.08] p-1 border border-transparent dark:border-white/[0.08]">
             {(['Hari Ini', '7 Hari', 'Bulan Ini'] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setTimeframe(t)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   timeframe === t
-                    ? 'bg-white text-slate-900 dark:bg-[#1B1E25] dark:text-white font-semibold shadow-2xs'
-                    : 'text-slate-700 hover:text-slate-900 dark:text-zinc-300 dark:hover:text-white'
+                    ? 'text-slate-900 dark:text-white font-semibold'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-zinc-300 dark:hover:text-white'
                 }`}
               >
-                {t}
+                {timeframe === t && (
+                  <motion.span
+                    layoutId="dash-period-pill"
+                    transition={{ type: 'spring', stiffness: 460, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-white dark:bg-[#1E2027] shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">{t}</span>
               </button>
             ))}
           </div>
 
-          <button
+          <MagneticButton
             id="dash-open-pos-btn"
             type="button"
             onClick={() => setCurrentTab('pos')}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(234,88,12,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] hover:brightness-105 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Transaksi Baru</span>
-          </button>
+          </MagneticButton>
         </div>
-      </div>
+      </motion.div>
 
-      {/* 4 KPI Strip (matte black / hitam doff cards with smooth hover lift) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <button
+      {/* 4 KPI Strip (Orange Kulit Jeruk tactile 3D tilt cards with parallax depth) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <Tilt3DCard
           id="kpi-total-sales"
-          type="button"
+          staggerIndex={0}
           onClick={() => {
             setCurrentTab('reports');
             setReportSubTab('cashflow');
           }}
-          className="text-left rounded-2xl matte-card p-5 cursor-pointer"
+          className="text-left rounded-2xl p-5 cursor-pointer flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between text-zinc-200">
-            <span className="text-xs font-medium">Total Penjualan</span>
-            <TrendingUp className="h-4 w-4 text-zinc-300" />
+          <span aria-hidden="true" className="orange-peel-sheen" />
+          <div className="orange-layer-top flex items-center justify-between gap-2 text-orange-50/95">
+            <span className="text-xs font-medium tracking-[0.01em]">Total Penjualan</span>
+            <span className="orange-icon-chip flex h-7 w-7 items-center justify-center rounded-lg bg-white/18 border border-white/28 text-white shrink-0">
+              <TrendingUp className="h-3.5 w-3.5" />
+            </span>
           </div>
-          <p className="text-2xl font-bold text-white tracking-tight tabular-nums mt-2.5">
+          <p className="orange-layer-value text-2xl font-bold text-white tracking-tight tabular-nums mt-3">
             {formatCurrency(totalSalesAmount)}
           </p>
-          <p className="text-xs text-zinc-300 mt-2 tabular-nums">
+          <p className="orange-layer-sub text-xs text-orange-50/88 mt-2 tabular-nums">
             Pengeluaran: {formatCurrency(totalExpenseAmount)}
           </p>
-        </button>
+        </Tilt3DCard>
 
-        <button
+        <Tilt3DCard
           id="kpi-total-transactions"
-          type="button"
+          staggerIndex={1}
           onClick={() => setCurrentTab('transactions')}
-          className="text-left rounded-2xl matte-card p-5 cursor-pointer"
+          className="text-left rounded-2xl p-5 cursor-pointer flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between text-zinc-200">
-            <span className="text-xs font-medium">Transaksi Selesai</span>
-            <ShoppingBag className="h-4 w-4 text-zinc-300" />
+          <span aria-hidden="true" className="orange-peel-sheen" />
+          <div className="orange-layer-top flex items-center justify-between gap-2 text-orange-50/95">
+            <span className="text-xs font-medium tracking-[0.01em]">Transaksi Selesai</span>
+            <span className="orange-icon-chip flex h-7 w-7 items-center justify-center rounded-lg bg-white/18 border border-white/28 text-white shrink-0">
+              <ShoppingBag className="h-3.5 w-3.5" />
+            </span>
           </div>
-          <p className="text-2xl font-bold text-white tracking-tight tabular-nums mt-2.5">
+          <p className="orange-layer-value text-2xl font-bold text-white tracking-tight tabular-nums mt-3">
             {totalTransactionCount}
           </p>
-          <p className="text-xs text-zinc-300 mt-2 tabular-nums">
+          <p className="orange-layer-sub text-xs text-orange-50/88 mt-2 tabular-nums">
             Rata-rata {formatCurrency(avgOrderValue)} / nota
           </p>
-        </button>
+        </Tilt3DCard>
 
-        <button
+        <Tilt3DCard
           id="kpi-customers"
-          type="button"
+          staggerIndex={2}
           onClick={() => setCurrentTab('customers')}
-          className="text-left rounded-2xl matte-card p-5 cursor-pointer"
+          className="text-left rounded-2xl p-5 cursor-pointer flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between text-zinc-200">
-            <span className="text-xs font-medium">Pelanggan Terdaftar</span>
-            <Users className="h-4 w-4 text-zinc-300" />
+          <span aria-hidden="true" className="orange-peel-sheen" />
+          <div className="orange-layer-top flex items-center justify-between gap-2 text-orange-50/95">
+            <span className="text-xs font-medium tracking-[0.01em]">Pelanggan Terdaftar</span>
+            <span className="orange-icon-chip flex h-7 w-7 items-center justify-center rounded-lg bg-white/18 border border-white/28 text-white shrink-0">
+              <Users className="h-3.5 w-3.5" />
+            </span>
           </div>
-          <p className="text-2xl font-bold text-white tracking-tight tabular-nums mt-2.5">
+          <p className="orange-layer-value text-2xl font-bold text-white tracking-tight tabular-nums mt-3">
             {customers.length}
           </p>
-          <p className="text-xs text-zinc-300 mt-2">
+          <p className="orange-layer-sub text-xs text-orange-50/88 mt-2">
             Total member aktif toko
           </p>
-        </button>
+        </Tilt3DCard>
 
-        <button
+        <Tilt3DCard
           id="kpi-low-stock"
-          type="button"
+          staggerIndex={3}
           onClick={() => setCurrentTab('products')}
-          className="text-left rounded-2xl matte-card p-5 cursor-pointer"
+          className="text-left rounded-2xl p-5 cursor-pointer flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between text-zinc-200">
-            <span className="text-xs font-medium">Stok Menipis</span>
-            <AlertTriangle className={`h-4 w-4 ${lowStockProducts.length > 0 ? 'text-amber-300' : 'text-zinc-300'}`} />
+          <span aria-hidden="true" className="orange-peel-sheen" />
+          <div className="orange-layer-top flex items-center justify-between gap-2 text-orange-50/95">
+            <span className="text-xs font-medium tracking-[0.01em]">Stok Menipis</span>
+            <span
+              className={`orange-icon-chip flex h-7 w-7 items-center justify-center rounded-lg shrink-0 ${
+                lowStockProducts.length > 0
+                  ? 'bg-white text-orange-600 border border-white/80'
+                  : 'bg-white/18 border border-white/28 text-white'
+              }`}
+            >
+              <AlertTriangle className="h-3.5 w-3.5" />
+            </span>
           </div>
-          <p className={`text-2xl font-bold tracking-tight tabular-nums mt-2.5 ${lowStockProducts.length > 0 ? 'text-amber-300' : 'text-white'}`}>
+          <p className="orange-layer-value text-2xl font-bold text-white tracking-tight tabular-nums mt-3">
             {lowStockProducts.length}
           </p>
-          <p className="text-xs text-zinc-300 mt-2">
+          <p className="orange-layer-sub text-xs text-orange-50/90 mt-2 font-medium">
             {lowStockProducts.length > 0 ? 'Perlu restok segera' : 'Seluruh stok aman'}
           </p>
-        </button>
+        </Tilt3DCard>
       </div>
 
-      {/* Main Split: 7-Day Cashflow Chart & Best Sellers */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-        {/* Left 2 Cols: 7-Day Cashflow */}
-        <section className="lg:col-span-2 rounded-2xl matte-surface p-5 flex flex-col justify-between">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-white/[0.08]">
-            <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">Arus Kas 7 Hari Terakhir</h2>
-              <p className="text-xs text-slate-500 dark:text-zinc-300 mt-0.5">
-                Perbandingan pemasukan penjualan dan pengeluaran operasional
-              </p>
-            </div>
-            <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-zinc-300 shrink-0">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-indigo-600 dark:bg-indigo-400" aria-hidden="true" />
-                Pemasukan
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-rose-400" aria-hidden="true" />
-                Pengeluaran
-              </span>
-            </div>
-          </div>
-
-          <div className="py-6 flex-1 flex flex-col justify-end">
-            {hasChartData ? (
-              <div className="flex items-end justify-between gap-1 sm:gap-2.5 md:gap-3 h-48 pt-6">
-                {dailySeries.map((item, idx) => {
-                  const inHeight = item.inVal > 0 ? Math.max(4, Math.round((item.inVal / maxChartVal) * 100)) : 0;
-                  const outHeight = item.outVal > 0 ? Math.max(4, Math.round((item.outVal / maxChartVal) * 100)) : 0;
-                  return (
-                    <div key={idx} className="flex-1 min-w-0 flex flex-col items-center gap-2 h-full justify-end group">
-                      <div className="relative flex items-end justify-center gap-0.5 sm:gap-1.5 w-full h-full">
-                        <div
-                          style={{ height: `${inHeight}%` }}
-                          className="w-full max-w-[20px] rounded-t-sm bg-indigo-600 dark:bg-indigo-400 group-hover:bg-indigo-700 dark:group-hover:bg-indigo-300 transition-colors relative"
-                          title={`Pemasukan: ${formatCurrency(item.inVal)}`}
-                        />
-                        <div
-                          style={{ height: `${outHeight}%` }}
-                          className="w-full max-w-[20px] rounded-t-sm bg-rose-400 group-hover:bg-rose-500 dark:group-hover:bg-rose-300 transition-colors relative"
-                          title={`Pengeluaran: ${formatCurrency(item.outVal)}`}
-                        />
-                      </div>
-                      <span className="text-[10px] sm:text-[11px] font-medium text-slate-600 dark:text-zinc-300 tabular-nums text-center leading-tight whitespace-nowrap">
-                        <span className="block sm:inline">{item.label}</span>
-                        <span className="hidden sm:inline"> </span>
-                        <span className="block sm:inline">{item.dateNum}</span>
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="h-48 flex flex-col items-center justify-center text-center text-xs text-slate-500 dark:text-zinc-300">
-                <p className="font-medium text-slate-700 dark:text-slate-100">Belum ada aktivitas 7 hari terakhir</p>
-                <p className="mt-1">Transaksi penjualan dan pengeluaran baru akan otomatis muncul di grafik ini.</p>
-              </div>
-            )}
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-4 border-t border-slate-100 dark:border-white/[0.08] text-xs">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-600 dark:text-zinc-300 tabular-nums">
-              <span>
-                Masuk <strong className="font-semibold text-slate-900 dark:text-white">{formatCurrency(weeklyCashInTotal)}</strong>
-              </span>
-              <span aria-hidden="true" className="text-slate-300 dark:text-zinc-600 hidden sm:inline">·</span>
-              <span>
-                Keluar <strong className="font-semibold text-slate-900 dark:text-white">{formatCurrency(weeklyCashOutTotal)}</strong>
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setCurrentTab('reports');
-                setReportSubTab('cashflow');
-              }}
-              className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:text-indigo-900 dark:text-indigo-300 dark:hover:text-indigo-200 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <span>Laporan arus kas</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </section>
+      {/* Main Split: Revenue & Traffic Charts & Best Sellers */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.42, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch"
+      >
+        <RevenueTrafficChartCard
+          transactions={transactions}
+          expenses={expenses}
+          formatCurrency={formatCurrency}
+          onOpenCashflowReport={() => {
+            setCurrentTab('reports');
+            setReportSubTab('cashflow');
+          }}
+        />
 
         {/* Right Col: Produk Terlaris */}
-        <section className="rounded-2xl matte-surface p-5 flex flex-col">
+        <section className="rounded-2xl matte-surface p-5 sm:p-6 flex flex-col">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-white/[0.08]">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">Produk Terlaris</h2>
@@ -359,7 +282,7 @@ export const DashboardView: React.FC = () => {
                 setCurrentTab('reports');
                 setReportSubTab('product_sales');
               }}
-              className="text-xs font-semibold text-indigo-700 hover:text-indigo-900 dark:text-indigo-300 dark:hover:text-indigo-200 cursor-pointer whitespace-nowrap"
+              className="text-xs font-semibold text-orange-700 hover:text-orange-900 dark:text-orange-300 dark:hover:text-orange-200 transition-colors cursor-pointer whitespace-nowrap"
             >
               Semua
             </button>
@@ -373,7 +296,7 @@ export const DashboardView: React.FC = () => {
                 const maxSold = bestSellers[0]?.soldCount || 1;
                 const percent = Math.round(((prod.soldCount || 0) / maxSold) * 100);
                 return (
-                  <div key={prod.id} className="flex items-center gap-3 py-3">
+                  <div key={prod.id} className="flex items-center gap-3 py-3.5">
                     <span className="text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums w-4 shrink-0">
                       {index + 1}.
                     </span>
@@ -390,10 +313,12 @@ export const DashboardView: React.FC = () => {
                           {prod.soldCount || 0} unit
                         </span>
                       </div>
-                      <div className="mt-1.5 h-1 w-full rounded-full bg-slate-100 dark:bg-white/[0.1] overflow-hidden">
-                        <div
-                          style={{ width: `${percent}%` }}
-                          className="h-full rounded-full bg-indigo-600 dark:bg-indigo-400"
+                      <div className="mt-1.5 h-1.5 w-full rounded-full bg-orange-100/80 dark:bg-white/[0.08] overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${percent}%` }}
+                          transition={{ duration: 0.65, delay: 0.15 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                          className="h-full rounded-full bg-gradient-to-r from-orange-500 to-orange-600"
                         />
                       </div>
                     </div>
@@ -403,38 +328,46 @@ export const DashboardView: React.FC = () => {
             )}
           </div>
         </section>
-      </div>
+      </motion.div>
 
       {/* Recent Transactions Table */}
-      <section className="rounded-2xl matte-surface overflow-hidden">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-slate-100 dark:border-white/[0.08]">
+      <motion.section
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.42, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-2xl matte-surface overflow-hidden"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-white/[0.08]">
           <div>
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">Transaksi Terakhir</h2>
             <p className="text-xs text-slate-500 dark:text-zinc-300 mt-0.5">Lima transaksi terbaru di kasir</p>
           </div>
           <div className="flex items-center gap-2">
-            <button
+            <MagneticButton
               type="button"
+              strength={0.22}
+              maxOffset={6}
               onClick={() => setCurrentTab('transactions')}
               className="rounded-lg border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.12] transition-colors cursor-pointer whitespace-nowrap"
             >
               Lihat semua
-            </button>
+            </MagneticButton>
           </div>
         </div>
 
         {transactions.length === 0 ? (
-          <div className="px-5 py-12 text-center space-y-2">
+          <div className="px-5 py-10 text-center space-y-2 flex flex-col items-center">
+            <EmptyDataIllustration className="h-20 w-20" />
             <p className="text-sm font-medium text-slate-800 dark:text-slate-100">Belum ada transaksi tercatat</p>
             <p className="text-xs text-slate-500 dark:text-zinc-300">Mulai penjualan pertama Anda dari layar Kasir POS.</p>
-            <button
+            <MagneticButton
               type="button"
               onClick={() => setCurrentTab('pos')}
-              className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors cursor-pointer"
+              className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 px-4 py-2 text-xs font-semibold text-white hover:brightness-105 transition-all cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Buka Kasir</span>
-            </button>
+            </MagneticButton>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -452,7 +385,7 @@ export const DashboardView: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-white/[0.07]">
                 {transactions.slice(0, 5).map((trx) => (
-                  <tr key={trx.id} className="hover:bg-slate-50/70 dark:hover:bg-white/[0.04] transition-colors">
+                  <tr key={trx.id} className="hover:bg-orange-50/45 dark:hover:bg-white/[0.04] transition-colors">
                     <td className="py-3 px-5 font-mono font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
                       {trx.orderNumber}
                     </td>
@@ -494,7 +427,7 @@ export const DashboardView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleOpenReceipt(trx)}
-                        className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-100 hover:border-slate-300 hover:text-slate-900 dark:hover:bg-white/[0.12] dark:hover:text-white transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-white/[0.14] bg-white dark:bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-100 hover:border-orange-300 hover:text-orange-700 dark:hover:bg-white/[0.12] dark:hover:text-orange-300 transition-colors cursor-pointer"
                         title="Lihat & Cetak Struk"
                       >
                         <Printer className="h-3.5 w-3.5" />
@@ -507,7 +440,16 @@ export const DashboardView: React.FC = () => {
             </table>
           </div>
         )}
-      </section>
+      </motion.section>
+
+      {/* Interactive 3D GLTF Counter Showcase */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.42, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <InteractivePos3DScene />
+      </motion.div>
     </div>
   );
 };

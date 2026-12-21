@@ -92,12 +92,12 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
               align-items: center;
               justify-content: center;
               min-height: 90vh;
-              border: 2px dashed #4338ca;
+              border: 2px dashed #ea580c;
               border-radius: 16px;
             }
             .store-name { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 4px; text-transform: uppercase; }
             .store-branch { font-size: 14px; font-weight: 600; color: #64748b; margin-bottom: 20px; }
-            .badge { background: #eef2ff; color: #4338ca; padding: 6px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 16px; }
+            .badge { background: #fff7ed; color: #c2410c; padding: 6px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 16px; }
             .qr-frame { background: #ffffff; padding: 16px; border: 1px solid #cbd5e1; border-radius: 12px; display: inline-block; }
             .qr-img { width: 260px; height: 260px; display: block; }
             .table-box { margin-top: 18px; font-size: 18px; font-weight: 800; background: #0f172a; color: #ffffff; padding: 8px 24px; border-radius: 8px; display: inline-block; }
@@ -149,7 +149,7 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
               <QrCode className="h-4 w-4" />
             </div>
             <div>
@@ -181,7 +181,7 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
                 type="checkbox"
                 checked={includeTableParam}
                 onChange={(e) => setIncludeTableParam(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-700 focus:ring-indigo-700"
+                className="h-3.5 w-3.5 rounded border-slate-300 text-orange-700 focus:ring-orange-700"
               />
               <span>Sertakan nomor meja di QR</span>
             </label>
@@ -194,7 +194,7 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
                 value={tableNumber}
                 onChange={(e) => setTableNumber(e.target.value)}
                 placeholder="Contoh: 01, VIP-1"
-                className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 focus:border-orange-700 focus:outline-none"
               />
               <div className="flex gap-1">
                 {['01', '02', '03', '04', 'VIP'].map((preset) => (
@@ -204,7 +204,7 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
                     onClick={() => setTableNumber(preset)}
                     className={`rounded-md border px-2 py-1 text-[11px] font-semibold cursor-pointer ${
                       tableNumber === preset
-                        ? 'border-indigo-700 bg-indigo-700 text-white'
+                        ? 'border-orange-700 bg-orange-700 text-white'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
                     }`}
                   >
@@ -259,7 +259,7 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 shrink-0 cursor-pointer"
+                className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-orange-700 hover:bg-orange-50 shrink-0 cursor-pointer"
               >
                 {copiedLink ? (
                   <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -286,7 +286,7 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
           <button
             type="button"
             onClick={handlePrintStandee}
-            className="flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 py-2.5 px-3 text-xs font-semibold text-white hover:bg-indigo-800 cursor-pointer"
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-orange-700 py-2.5 px-3 text-xs font-semibold text-white hover:bg-orange-800 cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Cetak standee</span>

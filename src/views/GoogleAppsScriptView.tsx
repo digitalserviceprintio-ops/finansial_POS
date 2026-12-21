@@ -20,6 +20,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { DEFAULT_GOOGLE_APPS_SCRIPT_CODE } from '../utils/googleAppsScript';
 import { APP_CONFIG } from '../utils/appConfig';
+import { BrandLottieLoader } from '../components/brand/BrandLottieLoader';
 
 export const GoogleAppsScriptView: React.FC = () => {
   const {
@@ -124,7 +125,7 @@ export const GoogleAppsScriptView: React.FC = () => {
       <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-indigo-700 dark:text-indigo-300">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-orange-700 dark:text-orange-300">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
             <div>
@@ -158,7 +159,7 @@ export const GoogleAppsScriptView: React.FC = () => {
               onClick={() => setActiveSubTab(tab.id)}
               className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeSubTab === tab.id
-                  ? 'bg-white dark:bg-zinc-800 text-indigo-700 dark:text-white border border-slate-200 dark:border-zinc-700'
+                  ? 'bg-white dark:bg-zinc-800 text-orange-700 dark:text-white border border-slate-200 dark:border-zinc-700'
                   : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border border-transparent'
               }`}
             >
@@ -195,7 +196,7 @@ export const GoogleAppsScriptView: React.FC = () => {
                     value={inputUrl}
                     onChange={(e) => setInputUrl(e.target.value)}
                     placeholder="https://script.google.com/macros/s/.../exec"
-                    className="flex-1 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-indigo-700 focus:outline-none"
+                    className="flex-1 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-orange-700 focus:outline-none"
                   />
                   <div className="flex gap-2 shrink-0">
                     <button
@@ -209,9 +210,13 @@ export const GoogleAppsScriptView: React.FC = () => {
                       type="button"
                       disabled={isTesting || !inputUrl.trim()}
                       onClick={handleTestConnection}
-                      className="flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-50 whitespace-nowrap cursor-pointer"
                     >
-                      <RefreshCw className={`h-3.5 w-3.5 ${isTesting ? 'animate-spin' : ''}`} />
+                      {isTesting ? (
+                        <BrandLottieLoader size="xs" variant="white" />
+                      ) : (
+                        <RefreshCw className="h-3.5 w-3.5" />
+                      )}
                       <span>{isTesting ? 'Menguji...' : 'Tes koneksi'}</span>
                     </button>
                   </div>
@@ -258,7 +263,7 @@ export const GoogleAppsScriptView: React.FC = () => {
                     }
                     className={`flex items-center justify-between gap-3 rounded-lg border p-3.5 text-left transition-colors cursor-pointer ${
                       rule.enabled
-                        ? 'border-indigo-200 bg-indigo-50/60'
+                        ? 'border-orange-200 bg-orange-50/60'
                         : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
                     }`}
                   >
@@ -273,7 +278,7 @@ export const GoogleAppsScriptView: React.FC = () => {
                     </div>
                     <span
                       className={`text-xs font-semibold shrink-0 ${
-                        rule.enabled ? 'text-indigo-700' : 'text-slate-500'
+                        rule.enabled ? 'text-orange-700' : 'text-slate-500'
                       }`}
                     >
                       {rule.enabled ? 'Aktif' : 'Nonaktif'}
@@ -300,9 +305,13 @@ export const GoogleAppsScriptView: React.FC = () => {
                 type="button"
                 disabled={isSyncing || !inputUrl.trim()}
                 onClick={handleSyncAll}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-700 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 cursor-pointer"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-orange-700 py-2.5 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-50 cursor-pointer"
               >
-                <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
+                {isSyncing ? (
+                  <BrandLottieLoader size="xs" variant="white" />
+                ) : (
+                  <RefreshCw className="h-3.5 w-3.5" />
+                )}
                 <span>{isSyncing ? 'Mengirim data...' : 'Sinkronkan sekarang'}</span>
               </button>
             </div>
@@ -390,7 +399,7 @@ export const GoogleAppsScriptView: React.FC = () => {
               },
             ].map((step) => (
               <div key={step.num} className="flex gap-3.5 rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-700 text-xs font-bold text-white tabular-nums">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-orange-700 text-xs font-bold text-white tabular-nums">
                   {step.num}
                 </div>
                 <div className="space-y-1">
@@ -405,7 +414,7 @@ export const GoogleAppsScriptView: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveSubTab('code')}
-              className="flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 whitespace-nowrap cursor-pointer"
+              className="flex items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 whitespace-nowrap cursor-pointer"
             >
               <span>Lihat kode Code.gs</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -430,7 +439,7 @@ export const GoogleAppsScriptView: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyCode}
-              className="flex items-center justify-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{isCopied ? 'Tersalin' : 'Salin kode'}</span>

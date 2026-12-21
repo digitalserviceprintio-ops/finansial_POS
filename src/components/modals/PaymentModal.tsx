@@ -230,7 +230,7 @@ export const PaymentModal: React.FC = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Building2 className="h-4 w-4 text-indigo-700" />
+            <Building2 className="h-4 w-4 text-orange-700" />
             <span>Transfer</span>
           </button>
 
@@ -274,7 +274,7 @@ export const PaymentModal: React.FC = () => {
                     setCashGiven(Number.isFinite(parsed) && parsed >= 0 ? parsed : 0);
                   }}
                   placeholder="0"
-                  className="w-full pl-11 pr-4 py-2.5 text-base font-bold text-slate-900 rounded-lg border border-slate-300 bg-white focus:border-indigo-700 focus:outline-none tabular-nums"
+                  className="w-full pl-11 pr-4 py-2.5 text-base font-bold text-slate-900 rounded-lg border border-slate-300 bg-white focus:border-orange-700 focus:outline-none tabular-nums"
                   autoFocus
                 />
               </div>
@@ -346,7 +346,7 @@ export const PaymentModal: React.FC = () => {
                       onClick={() => setSelectedBankIdx(idx)}
                       className={`p-3 flex items-center justify-between gap-3 cursor-pointer transition-colors ${
                         isSelected
-                          ? 'bg-indigo-50/50'
+                          ? 'bg-orange-50/50'
                           : 'bg-white hover:bg-slate-50'
                       }`}
                     >
@@ -354,7 +354,7 @@ export const PaymentModal: React.FC = () => {
                         <div
                           className={`h-8 w-8 rounded-md flex items-center justify-center font-bold text-[11px] shrink-0 ${
                             isSelected
-                              ? 'bg-indigo-700 text-white'
+                              ? 'bg-orange-700 text-white'
                               : 'bg-slate-100 text-slate-700'
                           }`}
                         >
@@ -401,7 +401,7 @@ export const PaymentModal: React.FC = () => {
                 value={bankRefNumber}
                 onChange={(e) => setBankRefNumber(e.target.value)}
                 placeholder="Contoh: TRF-BCA-9921 / Doni"
-                className="w-full px-3.5 py-2 text-xs text-slate-900 rounded-lg border border-slate-300 focus:border-indigo-700 focus:outline-none"
+                className="w-full px-3.5 py-2 text-xs text-slate-900 rounded-lg border border-slate-300 focus:border-orange-700 focus:outline-none"
               />
             </div>
           </div>
@@ -430,7 +430,7 @@ export const PaymentModal: React.FC = () => {
                 onChange={(e) => setCardLastDigits(e.target.value)}
                 placeholder="Contoh: 4321 - APPR 981244"
                 maxLength={20}
-                className="w-full px-3.5 py-2 text-xs text-slate-900 rounded-lg border border-slate-300 focus:border-indigo-700 focus:outline-none font-mono"
+                className="w-full px-3.5 py-2 text-xs text-slate-900 rounded-lg border border-slate-300 focus:border-orange-700 focus:outline-none font-mono"
               />
             </div>
           </div>
@@ -449,7 +449,7 @@ export const PaymentModal: React.FC = () => {
             type="button"
             disabled={isProcessing || (pendingPaymentMethod === 'Tunai' && !isCashSufficient)}
             onClick={handleConfirmPayment}
-            className="flex-2 py-2.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer tabular-nums"
+            className="flex-2 py-2.5 rounded-lg bg-orange-700 hover:bg-orange-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer tabular-nums"
           >
             {isProcessing ? (
               <span>Memproses pembayaran...</span>

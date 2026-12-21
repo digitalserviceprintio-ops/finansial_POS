@@ -56,7 +56,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-slate-50 p-5">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-indigo-700">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-orange-700">
               <Smartphone className="h-5 w-5" />
             </div>
             <div>
@@ -98,7 +98,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
                 <button
                   type="button"
                   onClick={handleInstallClick}
-                  className="flex items-center justify-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 whitespace-nowrap cursor-pointer shrink-0"
+                  className="flex items-center justify-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 whitespace-nowrap cursor-pointer shrink-0"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Pasang sekarang</span>
@@ -134,7 +134,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
                 onClick={() => setActiveTab('android')}
                 className={`flex-1 rounded-md py-1.5 cursor-pointer ${
                   activeTab === 'android'
-                    ? 'bg-white text-indigo-700 border border-slate-200'
+                    ? 'bg-white text-orange-700 border border-slate-200'
                     : 'text-slate-600 hover:text-slate-900 border border-transparent'
                 }`}
               >
@@ -145,7 +145,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
                 onClick={() => setActiveTab('ios')}
                 className={`flex-1 rounded-md py-1.5 cursor-pointer ${
                   activeTab === 'ios'
-                    ? 'bg-white text-indigo-700 border border-slate-200'
+                    ? 'bg-white text-orange-700 border border-slate-200'
                     : 'text-slate-600 hover:text-slate-900 border border-transparent'
                 }`}
               >
@@ -156,7 +156,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
                 onClick={() => setActiveTab('desktop')}
                 className={`flex-1 rounded-md py-1.5 cursor-pointer ${
                   activeTab === 'desktop'
-                    ? 'bg-white text-indigo-700 border border-slate-200'
+                    ? 'bg-white text-orange-700 border border-slate-200'
                     : 'text-slate-600 hover:text-slate-900 border border-transparent'
                 }`}
               >

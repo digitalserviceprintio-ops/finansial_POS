@@ -38,6 +38,7 @@ import { AppLockModal } from './components/modals/AppLockModal';
 import { NotificationPopupManager } from './components/NotificationPopupManager';
 import { LicenseExpirationAlert } from './components/LicenseExpirationAlert';
 import { Footer } from './components/Footer';
+import { useGlobalCardSpotlight } from './components/ui/SpotlightCard';
 import { Product } from './types';
 
 const MainAppContent: React.FC = () => {
@@ -62,6 +63,9 @@ const MainAppContent: React.FC = () => {
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isAddExpenseOpen, setIsAddExpenseOpen] = useState(false);
   const mainScrollRef = React.useRef<HTMLElement | null>(null);
+
+  // Activate smooth cursor-following spotlight & glowing border on all matte cards
+  useGlobalCardSpotlight();
 
   // Smooth scroll content template back to top when switching views
   React.useEffect(() => {
@@ -224,27 +228,27 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen lg:h-[100dvh] lg:overflow-hidden flex-col bg-[#EFF2F7] text-[#0F172A] dark:bg-[#0B0C0F] dark:text-[#F4F5F7] font-sans antialiased transition-colors duration-300">
+    <div className="flex min-h-screen lg:h-[100dvh] lg:overflow-hidden flex-col bg-[#F1EDE7] text-[#141210] dark:bg-[#0B0C0F] dark:text-[#F4F5F7] font-sans antialiased transition-colors duration-300">
       {/* Top Header (strictly z-40 shrink-0 above sidebar and content) */}
       <TopHeader />
 
       {/* Main Workspace Frame - Clean Separated Desktop Shell */}
-      <div className="flex flex-1 min-h-0 min-w-0 relative lg:p-3 lg:gap-3 overflow-x-clip lg:overflow-visible">
+      <div className="flex flex-1 min-h-0 min-w-0 relative lg:p-3.5 lg:gap-3.5 overflow-x-clip lg:overflow-visible">
         <Sidebar />
 
         <main
           ref={mainScrollRef}
-          className="relative z-10 flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar lg:rounded-2xl lg:border lg:border-slate-200/80 lg:bg-[#F8FAFC]/90 lg:dark:border-white/[0.07] lg:dark:bg-[#101216]/90 lg:shadow-[0_1px_3px_rgba(15,23,42,0.04)] p-3 sm:p-4 md:p-6 lg:p-7 xl:p-8 pb-[calc(6.75rem+env(safe-area-inset-bottom))] lg:pb-8 flex flex-col justify-between transition-colors duration-300"
+          className="relative z-10 flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar lg:rounded-2xl lg:border lg:border-[#E5DFD6] lg:bg-[#FAF8F5]/95 lg:dark:border-white/[0.07] lg:dark:bg-[#111216]/95 lg:shadow-[0_1px_4px_rgba(20,18,16,0.04)] p-3.5 sm:p-5 md:p-7 lg:p-8 xl:p-9 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:pb-10 flex flex-col justify-between transition-colors duration-300"
         >
-          <div className="mx-auto w-full max-w-[1400px] min-w-0">
+          <div className="mx-auto w-full max-w-[1380px] min-w-0">
             <LicenseExpirationAlert />
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentTab}
-                initial={{ opacity: 0, y: 10, scale: 0.992 }}
+                initial={{ opacity: 0, y: 12, scale: 0.992 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -6, scale: 0.996 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: -8, scale: 0.995 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="w-full min-w-0 will-change-transform"
               >
                 {renderActiveView()}

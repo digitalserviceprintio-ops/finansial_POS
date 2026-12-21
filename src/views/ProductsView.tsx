@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Product, ProductCategory } from '../types';
+import { EmptyDataIllustration } from '../components/brand/AnimatedIllustrations';
 
 interface ProductsViewProps {
   onOpenAddModal: () => void;
@@ -165,7 +166,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
             placeholder="Cari nama atau SKU..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 pl-9 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
+            className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 pl-9 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/15"
           />
         </div>
 
@@ -173,7 +174,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
           id="inventory-category-select"
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
-          className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 px-3 text-xs font-medium text-slate-800 dark:text-zinc-100 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 px-3 text-xs font-medium text-slate-800 dark:text-zinc-100 focus:border-orange-500 focus:outline-none"
         >
           {categoryOptions.map((c) => (
             <option key={c} value={c} className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">
@@ -186,7 +187,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
           id="inventory-stock-select"
           value={stockFilter}
           onChange={(e) => setStockFilter(e.target.value as 'all' | 'available' | 'low' | 'empty')}
-          className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 px-3 text-xs font-medium text-slate-800 dark:text-zinc-100 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 px-3 text-xs font-medium text-slate-800 dark:text-zinc-100 focus:border-orange-500 focus:outline-none"
         >
           <option value="all" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Semua stok ({products.length})</option>
           <option value="low" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Menipis / habis ({lowStockAlertProducts.length})</option>
@@ -198,7 +199,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
           id="inventory-sort-select"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as any)}
-          className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 px-3 text-xs font-medium text-slate-800 dark:text-zinc-100 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-[#15171C] py-2 px-3 text-xs font-medium text-slate-800 dark:text-zinc-100 focus:border-orange-500 focus:outline-none"
         >
           <option value="name" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Urut: Nama (A - Z)</option>
           <option value="stock" className="bg-white dark:bg-[#15171C] text-slate-900 dark:text-zinc-100">Urut: Stok terendah</option>
@@ -228,7 +229,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
               {sortedProducts.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-10 text-center text-slate-600 dark:text-zinc-300">
-                    <Package className="h-7 w-7 mx-auto mb-2 text-slate-400 dark:text-zinc-500" />
+                    <EmptyDataIllustration className="h-20 w-20 mx-auto mb-1" />
                     <p className="font-medium text-xs text-slate-800 dark:text-zinc-100">Tidak ada produk yang cocok</p>
                     <p className="text-[11px] mt-0.5 text-slate-500 dark:text-zinc-400">Coba sesuaikan filter pencarian Anda.</p>
                   </td>
@@ -344,7 +345,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                   setQuickRestockId(prod.id);
                                   setRestockAmount(10);
                                 }}
-                                className="text-[11px] font-medium text-indigo-700 dark:text-indigo-300 hover:underline whitespace-nowrap cursor-pointer"
+                                className="text-[11px] font-medium text-orange-700 dark:text-orange-300 hover:underline whitespace-nowrap cursor-pointer"
                                 title="Tambah Stok Cepat"
                               >
                                 +Restok

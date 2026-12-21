@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { DelPOSLogo } from '../components/brand/DelPOSLogo';
+import { BrandLottieLoader } from '../components/brand/BrandLottieLoader';
 import { checkEmailServiceStatus, EmailServiceStatus } from '../utils/emailService';
 
 export const VerifyEmailView: React.FC = () => {
@@ -235,7 +236,7 @@ export const VerifyEmailView: React.FC = () => {
       <main className="max-w-lg w-full mx-auto my-auto">
         <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-5">
           <div className="text-center space-y-1.5">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 mb-2">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-orange-50 text-orange-700 mb-2">
               <Mail className="h-6 w-6" />
             </div>
             <h1 className="text-xl font-bold text-slate-900 tracking-tight">
@@ -257,7 +258,7 @@ export const VerifyEmailView: React.FC = () => {
                     setNewEmailInput(activeEmail);
                     setIsEditingEmail(true);
                   }}
-                  className="text-xs text-indigo-700 hover:underline font-medium inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-orange-700 hover:underline font-medium inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Edit2 className="h-3 w-3" />
                   <span>Ganti email</span>
@@ -272,7 +273,7 @@ export const VerifyEmailView: React.FC = () => {
                   value={newEmailInput}
                   onChange={(e) => setNewEmailInput(e.target.value)}
                   placeholder="nama@email.com"
-                  className="w-full rounded-lg border border-indigo-600 bg-white py-2 px-3 text-xs text-slate-900 focus:outline-none"
+                  className="w-full rounded-lg border border-orange-600 bg-white py-2 px-3 text-xs text-slate-900 focus:outline-none"
                   autoFocus
                 />
                 <div className="flex items-center gap-2">
@@ -280,7 +281,7 @@ export const VerifyEmailView: React.FC = () => {
                     type="button"
                     disabled={isUpdatingEmail}
                     onClick={handleSaveNewEmail}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-indigo-700 rounded-lg hover:bg-indigo-800 disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-orange-700 rounded-lg hover:bg-orange-800 disabled:opacity-50 cursor-pointer"
                   >
                     <Check className="h-3.5 w-3.5" />
                     <span>{isUpdatingEmail ? 'Menyimpan...' : 'Simpan'}</span>
@@ -329,10 +330,10 @@ export const VerifyEmailView: React.FC = () => {
             </p>
 
             {devTestCode && (
-              <div className="mt-2 pt-2.5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-indigo-50/70 p-3 rounded-lg">
-                <div className="text-[11px] text-indigo-900">
+              <div className="mt-2 pt-2.5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-orange-50/70 p-3 rounded-lg">
+                <div className="text-[11px] text-orange-900">
                   Kode verifikasi saat ini:{' '}
-                  <span className="font-mono font-bold text-sm text-indigo-700 tabular-nums">
+                  <span className="font-mono font-bold text-sm text-orange-700 tabular-nums">
                     {devTestCode}
                   </span>
                 </div>
@@ -343,7 +344,7 @@ export const VerifyEmailView: React.FC = () => {
                     setOtpDigits(digits);
                     handleVerify(devTestCode);
                   }}
-                  className="px-2.5 py-1 text-[11px] font-semibold text-white bg-indigo-700 hover:bg-indigo-800 rounded-md shrink-0 cursor-pointer"
+                  className="px-2.5 py-1 text-[11px] font-semibold text-white bg-orange-700 hover:bg-orange-800 rounded-md shrink-0 cursor-pointer"
                 >
                   Isi otomatis
                 </button>
@@ -379,9 +380,9 @@ export const VerifyEmailView: React.FC = () => {
                     onKeyDown={(e) => handleKeyDown(idx, e)}
                     className={`w-11 h-12 sm:w-12 sm:h-13 text-center text-lg sm:text-xl font-bold font-mono tabular-nums rounded-lg border transition-colors ${
                       digit
-                        ? 'border-indigo-600 bg-indigo-50/30 text-indigo-700'
-                        : 'border-slate-300 bg-white text-slate-900 focus:border-indigo-600'
-                    } focus:outline-none focus:ring-1 focus:ring-indigo-600`}
+                        ? 'border-orange-600 bg-orange-50/30 text-orange-700'
+                        : 'border-slate-300 bg-white text-slate-900 focus:border-orange-600'
+                    } focus:outline-none focus:ring-1 focus:ring-orange-600`}
                   />
                 ))}
               </div>
@@ -405,11 +406,11 @@ export const VerifyEmailView: React.FC = () => {
               id="btn-confirm-email"
               type="submit"
               disabled={isVerifying || otpDigits.some((d) => d === '')}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-orange-700 hover:bg-orange-800 text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isVerifying ? (
                 <>
-                  <RefreshCw className="h-4 w-4 animate-spin" />
+                  <BrandLottieLoader size="xs" variant="white" />
                   <span>Memeriksa kode...</span>
                 </>
               ) : (
@@ -427,9 +428,13 @@ export const VerifyEmailView: React.FC = () => {
                 type="button"
                 disabled={resendCooldown > 0 || isResending}
                 onClick={handleResend}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 hover:underline disabled:text-slate-400 disabled:no-underline disabled:cursor-not-allowed cursor-pointer tabular-nums"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-orange-700 hover:underline disabled:text-slate-400 disabled:no-underline disabled:cursor-not-allowed cursor-pointer tabular-nums"
               >
-                <RefreshCw className={`h-3.5 w-3.5 ${isResending ? 'animate-spin' : ''}`} />
+                {isResending ? (
+                  <BrandLottieLoader size="xs" variant="indigo" />
+                ) : (
+                  <RefreshCw className="h-3.5 w-3.5" />
+                )}
                 <span>
                   {resendCooldown > 0
                     ? `Kirim ulang dalam ${resendCooldown} detik`

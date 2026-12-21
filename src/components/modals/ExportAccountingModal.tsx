@@ -251,7 +251,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 border border-orange-200 text-orange-700">
               <FileSpreadsheet className="h-4 w-4" />
             </div>
             <div className="min-w-0">
@@ -291,21 +291,21 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
                     onClick={() => setReportType(opt.id)}
                     className={`flex flex-col text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-indigo-700 bg-indigo-50/70'
+                        ? 'border-orange-700 bg-orange-50/70'
                         : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 mb-1.5">
                       <div
                         className={`p-1.5 rounded-lg ${
-                          isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-600'
+                          isSelected ? 'bg-orange-700 text-white' : 'bg-slate-100 text-slate-600'
                         }`}
                       >
                         <Icon className="h-3.5 w-3.5" />
                       </div>
                       <span
                         className={`text-xs font-semibold ${
-                          isSelected ? 'text-indigo-800' : 'text-slate-900'
+                          isSelected ? 'text-orange-800' : 'text-slate-900'
                         }`}
                       >
                         {opt.title}
@@ -331,7 +331,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
               <select
                 value={periodPreset}
                 onChange={(e) => setPeriodPreset(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-indigo-700 focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-orange-700 focus:outline-none"
               >
                 <option value="this_month">Bulan ini</option>
                 <option value="last_month">Bulan lalu</option>
@@ -350,7 +350,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
                       type="date"
                       value={customStartDate}
                       onChange={(e) => setCustomStartDate(e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -359,7 +359,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
                       type="date"
                       value={customEndDate}
                       onChange={(e) => setCustomEndDate(e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-700 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-orange-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -378,7 +378,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
                   onClick={() => setDelimiter(';')}
                   className={`p-2 rounded-lg text-xs font-medium border transition-colors text-center cursor-pointer ${
                     delimiter === ';'
-                      ? 'bg-indigo-700 text-white border-indigo-700'
+                      ? 'bg-orange-700 text-white border-orange-700'
                       : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -390,7 +390,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
                   onClick={() => setDelimiter(',')}
                   className={`p-2 rounded-lg text-xs font-medium border transition-colors text-center cursor-pointer ${
                     delimiter === ','
-                      ? 'bg-indigo-700 text-white border-indigo-700'
+                      ? 'bg-orange-700 text-white border-orange-700'
                       : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -402,7 +402,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
                   onClick={() => setDelimiter('\t')}
                   className={`p-2 rounded-lg text-xs font-medium border transition-colors text-center cursor-pointer ${
                     delimiter === '\t'
-                      ? 'bg-indigo-700 text-white border-indigo-700'
+                      ? 'bg-orange-700 text-white border-orange-700'
                       : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -521,7 +521,7 @@ export const ExportAccountingModal: React.FC<ExportAccountingModalProps> = ({
               id="btn-confirm-download-csv"
               type="button"
               onClick={handleDownload}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-lg bg-indigo-700 px-5 py-2 text-xs sm:text-sm font-medium text-white hover:bg-indigo-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-lg bg-orange-700 px-5 py-2 text-xs sm:text-sm font-medium text-white hover:bg-orange-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Download className="h-4 w-4" />
               <span>Unduh CSV</span>

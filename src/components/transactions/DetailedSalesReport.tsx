@@ -387,7 +387,7 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
             <button
               type="button"
               onClick={onBackToTransactions}
-              className="flex items-center gap-1.5 rounded-lg bg-indigo-50 border border-indigo-200 px-3.5 py-2 text-xs font-medium text-indigo-700 hover:bg-indigo-100 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 rounded-lg bg-orange-50 border border-orange-200 px-3.5 py-2 text-xs font-medium text-orange-700 hover:bg-orange-100 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Receipt className="h-3.5 w-3.5" />
               <span>Daftar nota</span>
@@ -501,7 +501,7 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
             <span className="text-xs font-medium text-slate-500">
               Omzet bersih
             </span>
-            <TrendingUp className="h-4 w-4 text-indigo-700" />
+            <TrendingUp className="h-4 w-4 text-orange-700" />
           </div>
           <p className="text-lg sm:text-xl font-semibold text-slate-900 tabular-nums">
             {formatCurrency(financialStats.netSales)}
@@ -583,7 +583,7 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                 placeholder="Cari produk..."
                 value={productSearchQuery}
                 onChange={(e) => setProductSearchQuery(e.target.value)}
-                className="w-44 sm:w-56 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-7 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-700"
+                className="w-44 sm:w-56 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-7 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-orange-700"
               />
               {productSearchQuery && (
                 <button
@@ -709,7 +709,7 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                           </span>
                           <div className="w-16 bg-slate-100 h-1.5 rounded-full overflow-hidden">
                             <div
-                              className="bg-indigo-700 h-full rounded-full"
+                              className="bg-orange-700 h-full rounded-full"
                               style={{ width: `${Math.min(100, contribution)}%` }}
                             />
                           </div>
@@ -757,7 +757,7 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                       {method === 'Tunai' ? (
                         <Banknote className="h-4 w-4 text-emerald-600" />
                       ) : method === 'Transfer Bank' ? (
-                        <Building className="h-4 w-4 text-indigo-700" />
+                        <Building className="h-4 w-4 text-orange-700" />
                       ) : (
                         <CreditCard className="h-4 w-4 text-slate-600" />
                       )}
@@ -774,7 +774,7 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                         method === 'Tunai'
                           ? 'bg-emerald-600'
                           : method === 'Transfer Bank'
-                          ? 'bg-indigo-700'
+                          ? 'bg-orange-700'
                           : 'bg-slate-600'
                       }`}
                       style={{ width: `${Math.min(100, share)}%` }}
@@ -818,7 +818,7 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                 <div key={cashier} className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold text-xs">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-md bg-orange-50 border border-orange-200 text-orange-700 font-semibold text-xs">
                         {cashier.charAt(0)}
                       </div>
                       <span className="font-medium text-slate-900 text-xs">{cashier}</span>

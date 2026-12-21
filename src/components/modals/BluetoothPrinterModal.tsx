@@ -8,7 +8,6 @@ import {
   AlertTriangle,
   Sliders,
   Smartphone,
-  RefreshCw,
   Power,
   Zap,
   ExternalLink,
@@ -19,6 +18,7 @@ import {
   Check,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { BrandLottieLoader } from '../brand/BrandLottieLoader';
 import {
   bluetoothPrinter,
   BluetoothPrinterState,
@@ -125,7 +125,7 @@ export const BluetoothPrinterModal: React.FC<BluetoothPrinterModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-orange-700">
               <Bluetooth className="h-4 w-4" />
             </div>
             <div>
@@ -154,7 +154,7 @@ export const BluetoothPrinterModal: React.FC<BluetoothPrinterModalProps> = ({
             onClick={() => setActiveTab('connect')}
             className={`flex-1 rounded-md py-1.5 text-center whitespace-nowrap cursor-pointer ${
               activeTab === 'connect'
-                ? 'bg-white text-indigo-700 border border-slate-200'
+                ? 'bg-white text-orange-700 border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900 border border-transparent'
             }`}
           >
@@ -165,7 +165,7 @@ export const BluetoothPrinterModal: React.FC<BluetoothPrinterModalProps> = ({
             onClick={() => setActiveTab('troubleshoot')}
             className={`flex-1 flex items-center justify-center gap-1 rounded-md py-1.5 text-center whitespace-nowrap cursor-pointer ${
               activeTab === 'troubleshoot'
-                ? 'bg-white text-indigo-700 border border-slate-200'
+                ? 'bg-white text-orange-700 border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900 border border-transparent'
             }`}
           >
@@ -177,7 +177,7 @@ export const BluetoothPrinterModal: React.FC<BluetoothPrinterModalProps> = ({
             onClick={() => setActiveTab('guide')}
             className={`flex-1 rounded-md py-1.5 text-center whitespace-nowrap cursor-pointer ${
               activeTab === 'guide'
-                ? 'bg-white text-indigo-700 border border-slate-200'
+                ? 'bg-white text-orange-700 border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900 border border-transparent'
             }`}
           >
@@ -266,7 +266,7 @@ export const BluetoothPrinterModal: React.FC<BluetoothPrinterModalProps> = ({
                       type="button"
                       onClick={handleTestPrint}
                       disabled={btState.isPrinting}
-                      className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 cursor-pointer"
+                      className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-50 cursor-pointer"
                     >
                       <Zap className="h-3.5 w-3.5" />
                       <span>{btState.isPrinting ? 'Mencetak...' : 'Tes cetak'}</span>
@@ -286,11 +286,11 @@ export const BluetoothPrinterModal: React.FC<BluetoothPrinterModalProps> = ({
                       type="button"
                       onClick={handleConnect}
                       disabled={btState.isConnecting}
-                      className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50 cursor-pointer"
+                      className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-50 cursor-pointer"
                     >
                       {btState.isConnecting ? (
                         <>
-                          <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                          <BrandLottieLoader size="xs" variant="white" />
                           <span>Mencari printer...</span>
                         </>
                       ) : (
@@ -332,14 +332,14 @@ export const BluetoothPrinterModal: React.FC<BluetoothPrinterModalProps> = ({
                   onClick={() => bluetoothPrinter.setPaperWidth('58mm')}
                   className={`rounded-lg border p-3 text-left cursor-pointer ${
                     btState.paperWidth === '58mm'
-                      ? 'border-indigo-700 bg-indigo-50/50'
+                      ? 'border-orange-700 bg-orange-50/50'
                       : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-bold text-slate-900 tabular-nums">58 mm</span>
                     {btState.paperWidth === '58mm' && (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-indigo-700" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-orange-700" />
                     )}
                   </div>
                   <p className="text-[11px] text-slate-500">
@@ -352,14 +352,14 @@ export const BluetoothPrinterModal: React.FC<BluetoothPrinterModalProps> = ({
                   onClick={() => bluetoothPrinter.setPaperWidth('80mm')}
                   className={`rounded-lg border p-3 text-left cursor-pointer ${
                     btState.paperWidth === '80mm'
-                      ? 'border-indigo-700 bg-indigo-50/50'
+                      ? 'border-orange-700 bg-orange-50/50'
                       : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-bold text-slate-900 tabular-nums">80 mm</span>
                     {btState.paperWidth === '80mm' && (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-indigo-700" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-orange-700" />
                     )}
                   </div>
                   <p className="text-[11px] text-slate-500">
@@ -384,7 +384,7 @@ export const BluetoothPrinterModal: React.FC<BluetoothPrinterModalProps> = ({
                     onChange={(e) => bluetoothPrinter.setAutoPrintOnCheckout(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-indigo-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all" />
+                  <div className="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-orange-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all" />
                 </label>
               </div>
             </div>

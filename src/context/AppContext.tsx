@@ -372,8 +372,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [googleSheetsSyncLogs, setGoogleSheetsSyncLogs] = useState<GoogleSheetsSyncLog[]>(() => {
-    const saved = localStorage.getItem('delpos_google_sheets_logs');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('delpos_google_sheets_logs');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
   });
 
   // Auto-persist Google Sheets Config & Logs
@@ -387,8 +391,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Auth & User Management
   const [registeredUsers, setRegisteredUsers] = useState<AuthUser[]>(() => {
-    const saved = localStorage.getItem('finansialpro_registered_users');
-    return saved ? JSON.parse(saved) : initialAuthUsers;
+    try {
+      const saved = localStorage.getItem('finansialpro_registered_users');
+      return saved ? JSON.parse(saved) : initialAuthUsers;
+    } catch {
+      return initialAuthUsers;
+    }
   });
 
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
@@ -396,8 +404,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (isExplicitlyLoggedOut) {
       return null;
     }
-    const saved = typeof window !== 'undefined' ? localStorage.getItem('finansialpro_current_user') : null;
-    return saved ? JSON.parse(saved) : initialAuthUsers[0];
+    try {
+      const saved = typeof window !== 'undefined' ? localStorage.getItem('finansialpro_current_user') : null;
+      return saved ? JSON.parse(saved) : initialAuthUsers[0];
+    } catch {
+      return initialAuthUsers[0];
+    }
   });
 
   const [currentDeviceInfo] = useState<CurrentDeviceInfo>(() => getCurrentDeviceInfo());

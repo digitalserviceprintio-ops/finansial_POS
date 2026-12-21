@@ -198,7 +198,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
       case 'MENUNGGU':
         return 'text-amber-700';
       case 'DIPROSES':
-        return 'text-indigo-700';
+        return 'text-orange-700';
       case 'SIAP':
         return 'text-emerald-700';
       case 'SELESAI':
@@ -244,7 +244,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
             <button
               type="button"
               onClick={() => setIsTrayOpen(true)}
-              className="inline-flex items-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
+              className="inline-flex items-center gap-1.5 bg-orange-700 hover:bg-orange-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
             >
               <ShoppingBag className="h-3.5 w-3.5" />
               <span>Pesanan ({totalItemsCount})</span>
@@ -270,7 +270,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
       {/* Active Ticket */}
       {liveTicket && (
         <div className="max-w-4xl mx-auto px-4 pt-4">
-          <div className="bg-white rounded-xl p-5 border border-indigo-200 space-y-4">
+          <div className="bg-white rounded-xl p-5 border border-orange-200 space-y-4">
             <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
               <div>
                 <p className="text-[11px] font-medium text-slate-500">Nomor antrian Anda</p>
@@ -294,7 +294,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
               <div
                 className={`py-1.5 px-2 rounded-md font-medium ${
                   ['MENUNGGU', 'DIPROSES', 'SIAP', 'SELESAI'].includes(liveTicket.status)
-                    ? 'bg-indigo-50 text-indigo-700'
+                    ? 'bg-orange-50 text-orange-700'
                     : 'bg-slate-100 text-slate-400'
                 }`}
               >
@@ -303,7 +303,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
               <div
                 className={`py-1.5 px-2 rounded-md font-medium ${
                   ['DIPROSES', 'SIAP', 'SELESAI'].includes(liveTicket.status)
-                    ? 'bg-indigo-50 text-indigo-700'
+                    ? 'bg-orange-50 text-orange-700'
                     : 'bg-slate-100 text-slate-400'
                 }`}
               >
@@ -356,7 +356,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari menu..."
-              className="w-full pl-9 pr-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full pl-9 pr-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
             />
           </div>
 
@@ -435,7 +435,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                           type="button"
                           onClick={() => updateQuantity(product.id, 1)}
                           disabled={inCartItem.quantity >= product.stock}
-                          className="h-7 w-7 rounded-md bg-indigo-700 text-white flex items-center justify-center hover:bg-indigo-800 disabled:opacity-50 cursor-pointer"
+                          className="h-7 w-7 rounded-md bg-orange-700 text-white flex items-center justify-center hover:bg-orange-800 disabled:opacity-50 cursor-pointer"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
@@ -445,7 +445,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                         type="button"
                         onClick={() => addToCustomerCart(product)}
                         disabled={isOutOfStock}
-                        className="w-full inline-flex items-center justify-center gap-1 py-2 rounded-lg text-xs font-semibold bg-indigo-700 hover:bg-indigo-800 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white transition-colors cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1 py-2 rounded-lg text-xs font-semibold bg-orange-700 hover:bg-orange-800 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white transition-colors cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         <span>Tambah</span>
@@ -479,7 +479,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
             <button
               type="button"
               onClick={() => setIsTrayOpen(true)}
-              className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Lihat Pesanan</span>
               <ShoppingBag className="h-3.5 w-3.5" />
@@ -545,7 +545,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.productId, 1)}
-                          className="h-6 w-6 rounded-md bg-indigo-700 text-white flex items-center justify-center cursor-pointer"
+                          className="h-6 w-6 rounded-md bg-orange-700 text-white flex items-center justify-center cursor-pointer"
                         >
                           <Plus className="h-3 w-3" />
                         </button>
@@ -557,7 +557,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                       value={item.notes || ''}
                       onChange={(e) => updateItemNotes(item.productId, e.target.value)}
                       placeholder="Catatan menu (misalnya: tanpa es, sedikit gula)"
-                      className="w-full text-[11px] bg-slate-50 px-3 py-1.5 rounded-md border border-slate-200 focus:border-indigo-600 focus:bg-white focus:outline-none"
+                      className="w-full text-[11px] bg-slate-50 px-3 py-1.5 rounded-md border border-slate-200 focus:border-orange-600 focus:bg-white focus:outline-none"
                     />
                   </div>
                 ))
@@ -587,7 +587,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                     setIsTrayOpen(false);
                     setIsCheckoutModalOpen(true);
                   }}
-                  className="w-full inline-flex items-center justify-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 text-white py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 bg-orange-700 hover:bg-orange-800 text-white py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <span>Lanjut Kirim Pesanan</span>
                   <Send className="h-3.5 w-3.5" />
@@ -626,7 +626,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Contoh: Doni, Rian"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 focus:border-orange-600 focus:outline-none focus:ring-1 focus:ring-orange-600"
                   required
                 />
               </div>
@@ -637,7 +637,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                   <select
                     value={orderType}
                     onChange={(e) => setOrderType(e.target.value as 'DINE_IN' | 'TAKEAWAY')}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:border-indigo-600 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:border-orange-600 focus:outline-none"
                   >
                     <option value="DINE_IN">Makan di tempat</option>
                     <option value="TAKEAWAY">Bawa pulang</option>
@@ -652,7 +652,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                       value={tableNumber}
                       onChange={(e) => setTableNumber(e.target.value)}
                       placeholder="01, 02"
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 tabular-nums focus:border-indigo-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 tabular-nums focus:border-orange-600 focus:outline-none"
                     />
                   </div>
                 ) : (
@@ -663,7 +663,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="0812xxxxxxxx"
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 tabular-nums focus:border-indigo-600 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 tabular-nums focus:border-orange-600 focus:outline-none"
                     />
                   </div>
                 )}
@@ -677,7 +677,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                     onClick={() => setSelectedPaymentMethod('Bayar di Kasir (Tunai)')}
                     className={`flex items-center gap-2 p-2.5 rounded-lg border text-left cursor-pointer transition-colors ${
                       selectedPaymentMethod === 'Bayar di Kasir (Tunai)'
-                        ? 'border-indigo-600 bg-indigo-50/50 text-indigo-900'
+                        ? 'border-orange-600 bg-orange-50/50 text-orange-900'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -693,7 +693,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                     onClick={() => setSelectedPaymentMethod('Transfer Bank')}
                     className={`flex items-center gap-2 p-2.5 rounded-lg border text-left cursor-pointer transition-colors ${
                       selectedPaymentMethod === 'Transfer Bank'
-                        ? 'border-indigo-600 bg-indigo-50/50 text-indigo-900'
+                        ? 'border-orange-600 bg-orange-50/50 text-orange-900'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -774,7 +774,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
               <button
                 type="button"
                 onClick={handleSubmitOrder}
-                className="flex-2 py-2.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="flex-2 py-2.5 rounded-lg bg-orange-700 hover:bg-orange-800 text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 Kirim Pesanan
               </button>

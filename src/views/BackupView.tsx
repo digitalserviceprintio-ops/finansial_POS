@@ -243,7 +243,7 @@ export const BackupView: React.FC = () => {
         <button
           type="button"
           onClick={handleDownloadFullBackup}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Unduh Cadangan</span>
@@ -348,7 +348,7 @@ export const BackupView: React.FC = () => {
                     className="w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-slate-50 dark:hover:bg-zinc-800/60 rounded-lg px-2 -mx-2 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 shrink-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 shrink-0">
                         <FileJson className="h-4.5 w-4.5" />
                       </div>
                       <div className="min-w-0">
@@ -402,7 +402,7 @@ export const BackupView: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyJson}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-orange-700 dark:text-orange-300 hover:underline cursor-pointer"
                 >
                   {copied ? (
                     <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -428,7 +428,7 @@ export const BackupView: React.FC = () => {
                   onDragOver={handleDragOver}
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className="border border-dashed border-slate-300 dark:border-zinc-700 hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-zinc-900 rounded-xl p-8 text-center cursor-pointer transition-colors space-y-2"
+                  className="border border-dashed border-slate-300 dark:border-zinc-700 hover:border-orange-500 hover:bg-slate-50 dark:hover:bg-zinc-900 rounded-xl p-8 text-center cursor-pointer transition-colors space-y-2"
                 >
                   <input
                     ref={fileInputRef}
@@ -442,7 +442,7 @@ export const BackupView: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-slate-900 dark:text-white">
-                      Pilih file <span className="text-indigo-700 dark:text-indigo-300">.JSON</span> atau seret ke kotak ini
+                      Pilih file <span className="text-orange-700 dark:text-orange-300">.JSON</span> atau seret ke kotak ini
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">
                       Isi file akan diperiksa dulu sebelum diterapkan.
@@ -480,7 +480,7 @@ export const BackupView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
           <div className="w-full max-w-lg rounded-xl bg-white dark:bg-[#15171C] p-6 border border-slate-200 dark:border-zinc-800 space-y-5">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 shrink-0">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 shrink-0">
                 <FileJson className="h-5 w-5" />
               </div>
               <div>
@@ -540,7 +540,7 @@ export const BackupView: React.FC = () => {
                   onClick={() => setRestoreMode('replace')}
                   className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                     restoreMode === 'replace'
-                      ? 'border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/50'
+                      ? 'border-orange-600 bg-orange-50/60 dark:bg-orange-950/50'
                       : 'border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800'
                   }`}
                 >
@@ -557,7 +557,7 @@ export const BackupView: React.FC = () => {
                   onClick={() => setRestoreMode('merge')}
                   className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                     restoreMode === 'merge'
-                      ? 'border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/50'
+                      ? 'border-orange-600 bg-orange-50/60 dark:bg-orange-950/50'
                       : 'border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800'
                   }`}
                 >
@@ -583,7 +583,7 @@ export const BackupView: React.FC = () => {
                 id="btn-confirm-restore"
                 type="button"
                 onClick={handleExecuteRestore}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 transition-colors cursor-pointer"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>Pulihkan Data</span>
