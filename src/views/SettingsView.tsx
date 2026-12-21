@@ -17,11 +17,8 @@ import {
   Power,
   RefreshCw,
   BluetoothSearching,
-  Key,
   Lock,
-  Unlock,
   Check,
-  ExternalLink,
   Smartphone,
   Bell,
   Volume2,
@@ -35,7 +32,6 @@ import {
   AlertCircle,
   Landmark,
   FileSpreadsheet,
-  Phone,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { checkEmailServiceStatus, testSmtpConnection, EmailServiceStatus } from '../utils/emailService';
@@ -46,7 +42,6 @@ import {
 import { BluetoothPrinterModal } from '../components/modals/BluetoothPrinterModal';
 import { soundManager, requestNativeNotificationPermission, sendBrowserNotification } from '../utils/soundAlert';
 import { DEFAULT_AVATAR_PRESETS, processAvatarImageFile } from '../utils/avatarUtils';
-import { LicenseManager } from '../utils/licenseManager';
 import { StoreBankAccountSettings } from '../components/settings/StoreBankAccountSettings';
 import { StoreBankAccount } from '../types';
 
@@ -59,8 +54,6 @@ export const SettingsView: React.FC = () => {
     setCurrentTab,
     exportBackupJson,
     showToast,
-    currentLicense,
-    activateLicenseKey,
     setIsPwaInstallModalOpen,
     setIsEditProfilePhotoModalOpen,
     lockDurationMinutes,
@@ -68,7 +61,6 @@ export const SettingsView: React.FC = () => {
     lockAppNow,
     currentUser,
     logoutUser,
-    formatCurrency,
   } = useApp();
 
   const avatarFileInputRef = React.useRef<HTMLInputElement>(null);
@@ -156,19 +148,6 @@ export const SettingsView: React.FC = () => {
     bluetoothPrinter.getState()
   );
 
-  const [activationKeyInput, setActivationKeyInput] = useState('');
-  const [isActivating, setIsActivating] = useState(false);
-  const [tierPricing, setTierPricing] = useState(() => LicenseManager.getTierPricing());
-
-  useEffect(() => {
-    const syncPricing = () => {
-      setTierPricing(LicenseManager.getTierPricing());
-    };
-    syncPricing();
-    window.addEventListener('storage', syncPricing);
-    return () => window.removeEventListener('storage', syncPricing);
-  }, []);
-
   const [smtpStatus, setSmtpStatus] = useState<EmailServiceStatus | null>(null);
   const [isTestingSmtp, setIsTestingSmtp] = useState(false);
   const [testEmailTarget, setTestEmailTarget] = useState(currentUser?.email || '');
@@ -200,22 +179,6 @@ export const SettingsView: React.FC = () => {
     } finally {
       setIsTestingSmtp(false);
     }
-  };
-
-  const handleActivateLicense = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!activationKeyInput.trim()) {
-      showToast('Masukkan nomor serial lisensi dulu.', 'warning');
-      return;
-    }
-    setIsActivating(true);
-    setTimeout(() => {
-      const res = activateLicenseKey(activationKeyInput.trim());
-      setIsActivating(false);
-      if (res.success) {
-        setActivationKeyInput('');
-      }
-    }, 600);
   };
 
   useEffect(() => {
@@ -535,168 +498,6 @@ export const SettingsView: React.FC = () => {
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
-      </div>
-
-      {/* License Card */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-indigo-700">
-              <Key className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-bold text-slate-900">Lisensi aplikasi</h3>
-                <span className="text-slate-300">·</span>
-                <span className="text-xs font-semibold text-indigo-700">
-                  {currentLicense.tier}
-                </span>
-              </div>
-              <p className="text-xs text-slate-600 mt-0.5">
-                Data toko Anda disimpan terpisah dari akun toko lain.
-              </p>
-            </div>
-          </div>
-
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 shrink-0">
-            <ShieldCheck className="h-4 w-4" />
-            <span>{currentLicense.status === 'ACTIVE' ? 'Aktif' : currentLicense.status}</span>
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
-            <span className="block text-[11px] text-slate-500">Status</span>
-            <span className="font-semibold text-slate-900">
-              {currentLicense.status === 'ACTIVE' ? 'Terverifikasi' : currentLicense.status}
-            </span>
-          </div>
-
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
-            <span className="block text-[11px] text-slate-500">Masa berlaku</span>
-            <span className="font-semibold text-slate-900 tabular-nums">
-              {currentLicense.expiresAt === null
-                ? 'Permanen'
-                : new Date(currentLicense.expiresAt).toLocaleDateString('id-ID', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                  })}
-            </span>
-          </div>
-
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1">
-            <span className="block text-[11px] text-slate-500">Batas penggunaan</span>
-            <span className="font-semibold text-slate-900 tabular-nums">
-              {currentLicense.maxCashiers > 100
-                ? 'Kasir tanpa batas'
-                : `Maks. ${currentLicense.maxCashiers} kasir`}{' '}
-              ·{' '}
-              {currentLicense.maxProducts > 10000
-                ? 'Produk tanpa batas'
-                : `${currentLicense.maxProducts} produk`}
-            </span>
-          </div>
-        </div>
-
-        {/* Package Pricing */}
-        <div className="space-y-2.5 pt-1">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-900">Pilihan paket lisensi</span>
-            <span className="text-[11px] text-slate-500">Harga resmi terbaru</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {[
-              {
-                tier: 'STARTER',
-                name: 'Starter',
-                period: '6 bulan',
-                price: tierPricing.STARTER,
-                cashiers: '2 kasir',
-                products: '1.000 produk',
-                highlight: false,
-              },
-              {
-                tier: 'PRO',
-                name: 'Pro',
-                period: '1 tahun',
-                price: tierPricing.PRO,
-                cashiers: '10 kasir',
-                products: '10.000 produk',
-                highlight: true,
-              },
-              {
-                tier: 'ENTERPRISE',
-                name: 'Enterprise',
-                period: 'Permanen',
-                price: tierPricing.ENTERPRISE,
-                cashiers: 'Kasir tanpa batas',
-                products: 'Produk tanpa batas',
-                highlight: false,
-              },
-            ].map((pkg) => (
-              <div
-                key={pkg.tier}
-                className={`flex flex-col justify-between rounded-lg border p-3.5 text-xs ${
-                  pkg.highlight
-                    ? 'border-indigo-300 bg-indigo-50/40'
-                    : 'border-slate-200 bg-white'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-900">{pkg.name}</span>
-                    <span className="text-[11px] text-slate-500">{pkg.period}</span>
-                  </div>
-                  <p className="text-base font-bold text-slate-900 tabular-nums mt-1">
-                    {formatCurrency(pkg.price)}
-                  </p>
-                  <p className="text-[11px] text-slate-600 mt-1">
-                    {pkg.cashiers} · {pkg.products}
-                  </p>
-                </div>
-
-                <a
-                  href={`https://wa.me/?text=${encodeURIComponent(
-                    `Halo Admin DelPOS,\n\nSaya ingin memesan paket *${pkg.name}* seharga *${formatCurrency(pkg.price)}* untuk toko *${currentLicense.businessName || storeProfile.name}*.\n\nMohon info cara pembayaran dan aktivasinya. Terima kasih.`
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
-                >
-                  <Phone className="h-3 w-3 text-slate-500" />
-                  <span>Pesan via WhatsApp</span>
-                  <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Activate Key */}
-        <form onSubmit={handleActivateLicense} className="space-y-2 border-t border-slate-100 pt-4">
-          <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-            <Unlock className="h-3.5 w-3.5 text-slate-500" />
-            <span>Aktivasi atau perpanjang serial lisensi</span>
-          </label>
-          <div className="flex flex-col sm:flex-row gap-2">
-            <input
-              type="text"
-              placeholder="Masukkan nomor serial lisensi"
-              value={activationKeyInput}
-              onChange={(e) => setActivationKeyInput(e.target.value.toUpperCase())}
-              className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono font-semibold text-slate-900 placeholder:text-slate-400 focus:border-indigo-700 focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={isActivating}
-              className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {isActivating ? 'Memeriksa...' : 'Aktifkan'}
-            </button>
-          </div>
-        </form>
       </div>
 
       <form onSubmit={handleSave} className="space-y-5">
