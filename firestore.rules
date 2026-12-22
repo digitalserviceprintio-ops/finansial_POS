@@ -1,24 +1,171 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Registered users collection for multi-device sync and single session enforcement
-    match /registered_users/{userId} {
-      allow read, write: if true;
-    }
-
-    // Scheduled cloud backup snapshots
-    match /scheduled_backups/{backupId} {
-      allow read, write: if true;
-    }
-
-    // Connection test document
-    match /test/{docId} {
-      allow read, write: if true;
-    }
-
-    // Default catch-all deny
+    // Default catch-all deny (Master safety net)
     match /{document=**} {
       allow read, write: if false;
+    }
+
+    // Global hardened helper primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'digitalserviceprint.io@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwnerOf(data) {
+      return isSignedIn() && (
+        ('ownerUid' in data && data.ownerUid == request.auth.uid) ||
+        (isVerifiedEmail() && 'email' in data && data.email == request.auth.token.email)
+      );
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidRegisteredUser(data) {
+      return data.keys().hasAll(['id', 'email', 'ownerUid']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'fullName', 'email', 'phone', 'businessName',
+          'role', 'isEmailVerified', 'avatarUrl', 'password', 'passwordHash',
+          'pinCode', 'createdAt', 'lastLoginAt', 'updatedAt', 'activeSession',
+          'googleDriveEmail'
+        ]) &&
+        data.id is string && data.id.size() >= 1 && data.id.size() <= 128 &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        isOptionalString(data, 'fullName', 120) &&
+        isOptionalString(data, 'phone', 32) &&
+        isOptionalString(data, 'businessName', 150) &&
+        (!('role' in data) || data.role in ['owner', 'admin', 'cashier']) &&
+        (!('isEmailVerified' in data) || data.isEmailVerified is bool) &&
+        isOptionalString(data, 'avatarUrl', 2048) &&
+        isOptionalString(data, 'password', 256) &&
+        isOptionalString(data, 'passwordHash', 256) &&
+        isOptionalString(data, 'pinCode', 64) &&
+        isOptionalString(data, 'createdAt', 64) &&
+        isOptionalString(data, 'lastLoginAt', 64) &&
+        isOptionalString(data, 'updatedAt', 64) &&
+        isOptionalString(data, 'googleDriveEmail', 254) &&
+        (!('activeSession' in data) || data.activeSession == null || data.activeSession is map);
+    }
+
+    function isValidScheduledBackup(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'createdAt', 'savedAt', 'backupType',
+          'recordCount', 'storeName', 'summary', 'sizeBytes'
+        ]) &&
+        data.id is string && data.id.size() >= 1 && data.id.size() <= 128 &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        isOptionalString(data, 'savedAt', 64) &&
+        isOptionalString(data, 'backupType', 64) &&
+        isOptionalString(data, 'storeName', 150) &&
+        (!('recordCount' in data) || (data.recordCount is number && data.recordCount >= 0)) &&
+        (!('sizeBytes' in data) || (data.sizeBytes is number && data.sizeBytes >= 0)) &&
+        (!('summary' in data) || data.summary == null || data.summary is map);
+    }
+
+    // Admin role marker documents (read-only for self, managed via Firebase Console)
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Registered users: strict owner-only or verified admin access
+    match /registered_users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isAdmin() || isOwnerOf(existing()));
+      allow list: if isSignedIn() && (
+        isAdmin() ||
+        resource.data.ownerUid == request.auth.uid ||
+        (isVerifiedEmail() && resource.data.email == request.auth.token.email)
+      );
+      allow create: if isSignedIn() &&
+        isVerifiedEmail() &&
+        isValidId(userId) &&
+        isValidRegisteredUser(incoming()) &&
+        (
+          (incoming().ownerUid == request.auth.uid && (!('role' in incoming()) || incoming().role in ['owner', 'cashier'])) ||
+          isAdmin()
+        );
+      allow update: if isSignedIn() &&
+        isVerifiedEmail() &&
+        isValidId(userId) &&
+        isValidRegisteredUser(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().email == existing().email &&
+        (
+          isAdmin() ||
+          (
+            isOwnerOf(existing()) &&
+            incoming().ownerUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'ownerUid', 'fullName', 'phone', 'businessName', 'isEmailVerified',
+              'avatarUrl', 'passwordHash', 'lastLoginAt', 'updatedAt',
+              'activeSession', 'googleDriveEmail'
+            ])
+          )
+        );
+      allow delete: if isAdmin() || (isSignedIn() && isVerifiedEmail() && isOwnerOf(existing()));
+    }
+
+    // Scheduled cloud backups: strictly owner-only or verified admin
+    match /scheduled_backups/{backupId} {
+      allow get: if isSignedIn() && isValidId(backupId) && (isAdmin() || isOwnerOf(existing()));
+      allow list: if isSignedIn() && (
+        isAdmin() ||
+        resource.data.ownerUid == request.auth.uid
+      );
+      allow create: if isSignedIn() &&
+        isVerifiedEmail() &&
+        isValidId(backupId) &&
+        isValidScheduledBackup(incoming()) &&
+        incoming().ownerUid == request.auth.uid;
+      allow update: if isSignedIn() &&
+        isVerifiedEmail() &&
+        isValidId(backupId) &&
+        isValidScheduledBackup(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        (
+          isAdmin() ||
+          (
+            isOwnerOf(existing()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'savedAt', 'backupType', 'recordCount', 'storeName', 'summary', 'sizeBytes'
+            ])
+          )
+        );
+      allow delete: if isAdmin() || (isSignedIn() && isVerifiedEmail() && isOwnerOf(existing()));
+    }
+
+    // Connection check document (authenticated read-only)
+    match /test/{docId} {
+      allow get: if isSignedIn() && docId == 'connection';
+      allow list, create, update, delete: if false;
     }
   }
 }

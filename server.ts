@@ -1,4 +1,6 @@
 import express from 'express';
+import crypto from 'crypto';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -11,10 +13,198 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = 3000;
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+
+// ==========================================
+// SECURITY HELPERS: Escaping, Validation, Rate Limiting
+// ==========================================
+function escapeHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeHttpUrl(rawUrl: unknown): string {
+  try {
+    const parsed = new URL(String(rawUrl ?? ''));
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+  } catch {
+    // invalid URL
+  }
+  return '';
+}
+
+function isValidEmail(email: unknown): boolean {
+  if (typeof email !== 'string') return false;
+  const trimmed = email.trim();
+  if (!trimmed || trimmed.length > 254) return false;
+  return /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(trimmed);
+}
+
+function isValidPhoneDigits(phone: string): boolean {
+  return /^\d{8,15}$/.test(phone);
+}
+
+function isValidOtpCode(code: unknown): boolean {
+  return typeof code === 'string' && /^\d{6}$/.test(code.trim());
+}
+
+function isValidOperationName(name: unknown): boolean {
+  return typeof name === 'string' && name.length >= 3 && name.length <= 200 && /^[a-zA-Z0-9/_-]+$/.test(name);
+}
+
+function getClientIp(req: express.Request): string {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0].trim();
+  }
+  return req.ip || req.socket.remoteAddress || 'unknown';
+}
+
+function createRateLimiter(maxRequests: number, windowMs: number) {
+  const buckets = new Map<string, { count: number; resetAt: number }>();
+  return (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    const key = `${req.path}:${getClientIp(req)}`;
+    const now = Date.now();
+    const existing = buckets.get(key);
+    if (!existing || now > existing.resetAt) {
+      buckets.set(key, { count: 1, resetAt: now + windowMs });
+      return next();
+    }
+    if (existing.count >= maxRequests) {
+      const retrySec = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
+      res.setHeader('Retry-After', String(retrySec));
+      return res.status(429).json({
+        success: false,
+        error: `Terlalu banyak permintaan. Coba lagi dalam ${retrySec} detik.`,
+      });
+    }
+    existing.count += 1;
+    return next();
+  };
+}
+
+const aiRateLimiter = createRateLimiter(30, 10 * 60 * 1000);
+const videoRateLimiter = createRateLimiter(10, 10 * 60 * 1000);
+const otpRateLimiter = createRateLimiter(8, 10 * 60 * 1000);
+const otpVerifyRateLimiter = createRateLimiter(10, 10 * 60 * 1000);
+const adminAuthRateLimiter = createRateLimiter(10, 15 * 60 * 1000);
+const smtpTestRateLimiter = createRateLimiter(5, 10 * 60 * 1000);
+
+// ==========================================
+// SERVER-SIDE SUPER ADMIN AUTH (Bearer Token in Memory)
+// ==========================================
+const ADMIN_SESSION_TTL_MS = 30 * 60 * 1000;
+const adminSessions = new Map<string, { expiresAt: number }>();
+let claimedAdminPinHash: string | null = null; // scrypt "salt:hash" when env SUPERADMIN_PIN is unset
+
+function hashWithScrypt(secret: string): string {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(secret, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+function verifyWithScrypt(secret: string, stored: string): boolean {
+  const [salt, expectedHex] = stored.split(':');
+  if (!salt || !expectedHex) return false;
+  const derived = crypto.scryptSync(secret, salt, 64);
+  const expected = Buffer.from(expectedHex, 'hex');
+  if (derived.length !== expected.length) return false;
+  return crypto.timingSafeEqual(derived, expected);
+}
+
+function timingSafeCompareStrings(a: string, b: string): boolean {
+  const hashA = crypto.createHash('sha256').update(a).digest();
+  const hashB = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
+}
+
+function isAdminPinConfigured(): boolean {
+  return Boolean((process.env.SUPERADMIN_PIN || '').trim() || claimedAdminPinHash);
+}
+
+function verifyAdminPin(pin: string): boolean {
+  const envPin = (process.env.SUPERADMIN_PIN || '').trim();
+  if (envPin) {
+    return timingSafeCompareStrings(pin, envPin);
+  }
+  if (claimedAdminPinHash) {
+    return verifyWithScrypt(pin, claimedAdminPinHash);
+  }
+  return false;
+}
+
+function createAdminSession(): { token: string; expiresAt: number } {
+  const token = crypto.randomBytes(32).toString('hex');
+  const expiresAt = Date.now() + ADMIN_SESSION_TTL_MS;
+  adminSessions.set(token, { expiresAt });
+  return { token, expiresAt };
+}
+
+function getValidAdminToken(req: express.Request): string | null {
+  const authHeader = req.headers.authorization || '';
+  if (!authHeader.startsWith('Bearer ')) return null;
+  const token = authHeader.slice(7).trim();
+  if (!token) return null;
+  const session = adminSessions.get(token);
+  if (!session) return null;
+  if (Date.now() > session.expiresAt) {
+    adminSessions.delete(token);
+    return null;
+  }
+  return token;
+}
+
+// ==========================================
+// SERVER-SIDE OTP STORE (Hashed, TTL 10 min, max 5 attempts)
+// ==========================================
+const OTP_TTL_MS = 10 * 60 * 1000;
+const OTP_MAX_ATTEMPTS = 5;
+const otpStore = new Map<string, { codeHash: string; expiresAt: number; attempts: number }>();
+
+function storeServerOtp(identifier: string, code: string): void {
+  const key = identifier.trim().toLowerCase();
+  const codeHash = crypto.createHash('sha256').update(`${key}:${code.trim()}`).digest('hex');
+  otpStore.set(key, {
+    codeHash,
+    expiresAt: Date.now() + OTP_TTL_MS,
+    attempts: 0,
+  });
+}
+
+function verifyServerOtp(identifier: string, code: string): { ok: boolean; error?: string } {
+  const key = identifier.trim().toLowerCase();
+  const record = otpStore.get(key);
+  if (!record) {
+    return { ok: false, error: 'Kode verifikasi tidak ditemukan atau sudah digunakan.' };
+  }
+  if (Date.now() > record.expiresAt) {
+    otpStore.delete(key);
+    return { ok: false, error: 'Kode verifikasi sudah kadaluarsa. Silakan minta kode baru.' };
+  }
+  if (record.attempts >= OTP_MAX_ATTEMPTS) {
+    otpStore.delete(key);
+    return { ok: false, error: 'Terlalu banyak percobaan salah. Silakan minta kode baru.' };
+  }
+  const expectedHash = crypto.createHash('sha256').update(`${key}:${code.trim()}`).digest('hex');
+  const bufA = Buffer.from(record.codeHash, 'hex');
+  const bufB = Buffer.from(expectedHash, 'hex');
+  if (bufA.length !== bufB.length || !crypto.timingSafeEqual(bufA, bufB)) {
+    record.attempts += 1;
+    return { ok: false, error: 'Kode verifikasi tidak sesuai.' };
+  }
+  otpStore.delete(key);
+  return { ok: true };
+}
 
 // Helper fallback SKU generator
 function generateFallbackSku(name: string, category: string = 'Umum', existingSkus: string[] = []): {
@@ -104,10 +294,112 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+// ==========================================
+// API: SUPER ADMIN AUTH ROUTES
+// ==========================================
+app.get('/api/superadmin/status', (req, res) => {
+  const token = getValidAdminToken(req);
+  const envConfigured = Boolean((process.env.SUPERADMIN_PIN || '').trim());
+  res.json({
+    configured: isAdminPinConfigured(),
+    source: envConfigured ? 'env' : claimedAdminPinHash ? 'claimed' : 'none',
+    authenticated: Boolean(token),
+    expiresAt: token ? adminSessions.get(token)?.expiresAt : undefined,
+  });
+});
+
+app.post('/api/superadmin/setup', adminAuthRateLimiter, (req, res) => {
+  if (isAdminPinConfigured()) {
+    return res.status(409).json({
+      success: false,
+      error: 'Master PIN Super Admin sudah dikonfigurasi. Silakan masuk menggunakan PIN yang berlaku.',
+    });
+  }
+  const { pin } = req.body || {};
+  if (typeof pin !== 'string' || pin.trim().length < 8 || pin.trim().length > 128) {
+    return res.status(400).json({
+      success: false,
+      error: 'Master PIN harus berupa teks minimal 8 karakter.',
+    });
+  }
+  claimedAdminPinHash = hashWithScrypt(pin.trim());
+  const session = createAdminSession();
+  return res.json({
+    success: true,
+    token: session.token,
+    expiresAt: session.expiresAt,
+    message: 'Master PIN berhasil diatur. Untuk penyimpanan permanen, tambahkan SUPERADMIN_PIN di pengaturan Secrets server.',
+  });
+});
+
+app.post('/api/superadmin/login', adminAuthRateLimiter, (req, res) => {
+  if (!isAdminPinConfigured()) {
+    return res.status(400).json({
+      success: false,
+      needsSetup: true,
+      error: 'Master PIN belum dikonfigurasi. Silakan atur terlebih dahulu.',
+    });
+  }
+  const { pin } = req.body || {};
+  if (typeof pin !== 'string' || !pin.trim() || pin.length > 128) {
+    return res.status(400).json({
+      success: false,
+      error: 'Master PIN wajib diisi.',
+    });
+  }
+  if (!verifyAdminPin(pin.trim())) {
+    return res.status(401).json({
+      success: false,
+      error: 'PIN Kunci Master Super Admin tidak valid!',
+    });
+  }
+  const session = createAdminSession();
+  return res.json({
+    success: true,
+    token: session.token,
+    expiresAt: session.expiresAt,
+  });
+});
+
+app.post('/api/superadmin/logout', (req, res) => {
+  const token = getValidAdminToken(req);
+  if (token) {
+    adminSessions.delete(token);
+  }
+  return res.json({ success: true });
+});
+
+app.get('/api/superadmin/session', (req, res) => {
+  const token = getValidAdminToken(req);
+  if (!token) {
+    return res.status(401).json({ authenticated: false });
+  }
+  return res.json({
+    authenticated: true,
+    expiresAt: adminSessions.get(token)?.expiresAt,
+  });
+});
+
+// API: Server-side OTP verification
+app.post('/api/otp/verify', otpVerifyRateLimiter, (req, res) => {
+  const { identifier, code } = req.body || {};
+  if (typeof identifier !== 'string' || !identifier.trim() || !isValidOtpCode(code)) {
+    return res.status(400).json({
+      success: false,
+      error: 'Identitas akun dan 6 digit kode OTP wajib diisi dengan benar.',
+    });
+  }
+  const result = verifyServerOtp(identifier, code);
+  if (!result.ok) {
+    return res.status(400).json({ success: false, error: result.error });
+  }
+  return res.json({ success: true, message: 'Kode OTP berhasil diverifikasi.' });
+});
+
 // API: AI-Powered SKU Generator
-app.post('/api/generate-sku', async (req, res) => {
+app.post('/api/generate-sku', aiRateLimiter, async (req, res) => {
   try {
-    const { name, category = 'Makanan', existingSkus = [] } = req.body;
+    const { name, category = 'Makanan', existingSkus = [] } = req.body || {};
 
     if (!name || typeof name !== 'string' || !name.trim()) {
       return res.status(400).json({
@@ -115,9 +407,11 @@ app.post('/api/generate-sku', async (req, res) => {
       });
     }
 
-    const trimmedName = name.trim();
-    const trimmedCat = (category || 'Umum').trim();
-    const existingList = Array.isArray(existingSkus) ? existingSkus.map(String) : [];
+    const trimmedName = name.trim().slice(0, 120);
+    const trimmedCat = (typeof category === 'string' && category.trim() ? category.trim() : 'Umum').slice(0, 60);
+    const existingList = Array.isArray(existingSkus)
+      ? existingSkus.slice(0, 100).map((s) => String(s).slice(0, 40))
+      : [];
 
     const ai = getGeminiClient();
 
@@ -212,13 +506,13 @@ Format SKU yang diharapkan:
 // ==========================================
 
 // Step 1: Start Video Generation
-app.post('/api/generate-video', async (req, res) => {
+app.post('/api/generate-video', videoRateLimiter, async (req, res) => {
   try {
-    const { image, mimeType = 'image/jpeg', prompt, aspectRatio = '16:9' } = req.body;
+    const { image, mimeType = 'image/jpeg', prompt, aspectRatio = '16:9' } = req.body || {};
 
-    if (!image || typeof image !== 'string') {
+    if (!image || typeof image !== 'string' || image.length > 20 * 1024 * 1024) {
       return res.status(400).json({
-        error: 'Foto / Gambar diperlukan untuk menganimasikan video.',
+        error: 'Foto / Gambar valid diperlukan (maksimal 20MB payload).',
       });
     }
 
@@ -229,12 +523,16 @@ app.post('/api/generate-video', async (req, res) => {
       });
     }
 
-    // Clean base64 string
+    // Clean base64 string & validate allowed MIME types
+    const allowedMimes = new Set(['image/jpeg', 'image/png', 'image/webp']);
     let cleanBase64 = image;
-    let detectedMime = mimeType;
+    let detectedMime = typeof mimeType === 'string' && allowedMimes.has(mimeType) ? mimeType : 'image/jpeg';
     if (image.startsWith('data:')) {
       const match = image.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
       if (match) {
+        if (!allowedMimes.has(match[1])) {
+          return res.status(400).json({ error: 'Format gambar harus JPEG, PNG, atau WebP.' });
+        }
         detectedMime = match[1];
         cleanBase64 = match[2];
       } else {
@@ -245,7 +543,7 @@ app.post('/api/generate-video', async (req, res) => {
     const targetRatio = aspectRatio === '9:16' ? '9:16' : '16:9';
     const finalPrompt =
       prompt && typeof prompt === 'string' && prompt.trim()
-        ? prompt.trim()
+        ? prompt.trim().slice(0, 1000)
         : 'Animate this photo into an engaging cinematic commercial video with dynamic motion, smooth lighting transitions, and professional commercial aesthetics.';
 
     console.log(`[Veo Video] Initiating generation with model: veo-3.1-fast-generate-preview, ratio: ${targetRatio}`);
@@ -296,12 +594,12 @@ app.post('/api/generate-video', async (req, res) => {
 });
 
 // Step 2: Poll Video Status
-app.post('/api/video-status', async (req, res) => {
+app.post('/api/video-status', aiRateLimiter, async (req, res) => {
   try {
-    const { operationName } = req.body;
+    const { operationName } = req.body || {};
 
-    if (!operationName || typeof operationName !== 'string') {
-      return res.status(400).json({ error: 'operationName diperlukan.' });
+    if (!isValidOperationName(operationName)) {
+      return res.status(400).json({ error: 'operationName tidak valid.' });
     }
 
     const ai = getGeminiClient();
@@ -364,13 +662,13 @@ app.post('/api/video-status', async (req, res) => {
 });
 
 // Step 3: Download & Stream Video File
-app.all('/api/video-download', async (req, res) => {
+app.all('/api/video-download', aiRateLimiter, async (req, res) => {
   try {
     const operationName =
       req.body?.operationName || req.query?.operationName || req.query?.op;
 
-    if (!operationName || typeof operationName !== 'string') {
-      return res.status(400).json({ error: 'operationName diperlukan.' });
+    if (!isValidOperationName(operationName)) {
+      return res.status(400).json({ error: 'operationName tidak valid.' });
     }
 
     const ai = getGeminiClient();
@@ -440,10 +738,18 @@ app.get('/api/email-status', (req, res) => {
   });
 });
 
-// Test SMTP connection and dispatch test email
-app.post('/api/test-smtp', async (req, res) => {
+// Test SMTP connection and dispatch test email (rate limited & validated)
+app.post('/api/test-smtp', smtpTestRateLimiter, async (req, res) => {
   try {
-    const { targetEmail } = req.body;
+    const { targetEmail } = req.body || {};
+    if (targetEmail !== undefined && targetEmail !== '' && !isValidEmail(targetEmail)) {
+      return res.status(400).json({
+        success: false,
+        configured: false,
+        error: 'Format alamat email tujuan uji coba tidak valid.',
+      });
+    }
+
     const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
     const smtpPort = parseInt(process.env.SMTP_PORT || '587', 10);
     const smtpUser = process.env.SMTP_USER;
@@ -471,7 +777,17 @@ app.post('/api/test-smtp', async (req, res) => {
 
     await transporter.verify();
 
+    // Only dispatch outbound test email when caller presents a valid Super Admin Bearer token
     if (targetEmail) {
+      const adminToken = getValidAdminToken(req);
+      if (!adminToken) {
+        return res.status(401).json({
+          success: false,
+          configured: true,
+          error: 'Autentikasi Super Admin diperlukan untuk mengirim email uji coba SMTP.',
+          message: 'Koneksi SMTP terverifikasi, namun masuk ke console Super Admin terlebih dahulu untuk mengirim email tes.',
+        });
+      }
       await transporter.sendMail({
         from: smtpFrom,
         to: targetEmail,
@@ -486,9 +802,9 @@ app.post('/api/test-smtp', async (req, res) => {
               Selamat! Konfigurasi server SMTP Anda terverifikasi berfungsi normal:
             </p>
             <div style="background: #f8f9fe; padding: 14px; border-radius: 8px; font-size: 13px; color: #333; margin: 16px 0;">
-              <div><strong>Host SMTP:</strong> ${smtpHost}:${smtpPort}</div>
-              <div><strong>Pengirim Resmi:</strong> ${smtpFrom}</div>
-              <div><strong>Tujuan Uji:</strong> ${targetEmail}</div>
+              <div><strong>Host SMTP:</strong> ${escapeHtml(smtpHost)}:${escapeHtml(smtpPort)}</div>
+              <div><strong>Pengirim Resmi:</strong> ${escapeHtml(smtpFrom)}</div>
+              <div><strong>Tujuan Uji:</strong> ${escapeHtml(targetEmail)}</div>
             </div>
             <p style="font-size: 13px; color: #46464f;">
               Email verifikasi pendaftaran pengguna baru dan reset sandi dapat dikirimkan secara otomatis melalui jalur SMTP ini.
@@ -507,7 +823,7 @@ app.post('/api/test-smtp', async (req, res) => {
       message: `Koneksi ke server SMTP (${smtpHost}:${smtpPort}) berhasil diverifikasi.` + (targetEmail ? ` Email tes telah dikirim ke ${targetEmail}.` : ''),
     });
   } catch (err: any) {
-    console.error('[DelPOS] Test SMTP Error:', err);
+    console.error('[DelPOS] Test SMTP Error:', err?.message || 'Unknown SMTP error');
     return res.status(500).json({
       success: false,
       configured: false,
@@ -531,20 +847,32 @@ function cleanWhatsAppNumberServer(phone: string): string {
 }
 
 // WhatsApp OTP dispatch endpoint
-app.post('/api/send-whatsapp-otp', async (req, res) => {
+app.post('/api/send-whatsapp-otp', otpRateLimiter, async (req, res) => {
   try {
-    const { phone, code, businessName, fullName } = req.body;
-    if (!phone || !code) {
+    const { phone, code: suppliedCode, businessName, fullName } = req.body || {};
+    if (typeof phone !== 'string' || !phone.trim()) {
       return res.status(400).json({
         success: false,
-        error: 'Nomor WhatsApp dan kode OTP diperlukan.',
+        error: 'Nomor WhatsApp diperlukan.',
       });
     }
 
     const cleanPhone = cleanWhatsAppNumberServer(phone);
-    const recipientName = fullName || businessName || 'Pemilik Usaha';
-    const store = businessName ? ` (${businessName})` : '';
-    const message = `*DELPOS - KODE VERIFIKASI RESMI (OTP)*\n\nHalo *${recipientName}*${store},\n\nBerikut adalah 6-digit kode OTP Anda untuk mengaktifkan akun kasir DelPOS:\n\n👉 *${code}* 👈\n\n⏳ *Masa Berlaku:* 10 Menit\n🔒 *Penting:* Jangan berikan kode ini kepada siapapun termasuk pihak yang mengaku sebagai DelPOS.\n\nTerima kasih,\n_Tim DelPOS UMKM System_`;
+    if (!isValidPhoneDigits(cleanPhone)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Format nomor WhatsApp tidak valid.',
+      });
+    }
+
+    const code = isValidOtpCode(suppliedCode)
+      ? suppliedCode.trim()
+      : String(crypto.randomInt(100000, 1000000));
+    storeServerOtp(cleanPhone, code);
+
+    const safeRecipient = (typeof fullName === 'string' && fullName.trim() ? fullName.trim() : typeof businessName === 'string' && businessName.trim() ? businessName.trim() : 'Pemilik Usaha').slice(0, 80);
+    const store = typeof businessName === 'string' && businessName.trim() ? ` (${businessName.trim().slice(0, 80)})` : '';
+    const message = `*DELPOS - KODE VERIFIKASI RESMI (OTP)*\n\nHalo *${safeRecipient}*${store},\n\nBerikut adalah 6-digit kode OTP Anda untuk mengaktifkan akun kasir DelPOS:\n\n👉 *${code}* 👈\n\n⏳ *Masa Berlaku:* 10 Menit\n🔒 *Penting:* Jangan berikan kode ini kepada siapapun termasuk pihak yang mengaku sebagai DelPOS.\n\nTerima kasih,\n_Tim DelPOS UMKM System_`;
     const waLink = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(message)}`;
 
     let dispatchedViaApi = false;
@@ -571,24 +899,23 @@ app.post('/api/send-whatsapp-otp', async (req, res) => {
           dispatchedViaApi = true;
           apiMessage = 'Pesan WhatsApp berhasil dikirimkan via WhatsApp Gateway.';
         }
-      } catch (fErr) {
-        console.warn('[DelPOS WhatsApp] Fonnte gateway error:', fErr);
+      } catch (fErr: any) {
+        console.warn('[DelPOS WhatsApp] Fonnte gateway error:', fErr?.message || 'Unknown error');
       }
     }
 
-    console.log(`[DelPOS WhatsApp OTP] Target: ${cleanPhone}, Code: ${code}, Dispatched: ${dispatchedViaApi}`);
+    console.log(`[DelPOS WhatsApp OTP] Dispatch prepared (viaGateway: ${dispatchedViaApi})`);
 
     return res.json({
       success: true,
       phone: cleanPhone,
-      code,
       message,
       waLink,
       dispatchedViaApi,
       apiMessage,
     });
   } catch (err: any) {
-    console.error('[DelPOS WhatsApp OTP] Error:', err);
+    console.error('[DelPOS WhatsApp OTP] Error:', err?.message || 'Unknown error');
     return res.status(500).json({
       success: false,
       error: err?.message || 'Gagal menyiapkan pengiriman WhatsApp OTP.',
@@ -597,23 +924,46 @@ app.post('/api/send-whatsapp-otp', async (req, res) => {
 });
 
 // Real email dispatch endpoint for registration OTP and password reset
-app.post('/api/send-verification-email', async (req, res) => {
+app.post('/api/send-verification-email', otpRateLimiter, async (req, res) => {
   try {
-    const { email, code, businessName, fullName, type, resetLink } = req.body;
+    const { email, code: suppliedCode, businessName, fullName, type, resetLink } = req.body || {};
 
-    if (!email || (!code && !resetLink)) {
+    if (!isValidEmail(email)) {
       return res.status(400).json({
         success: false,
-        error: 'Alamat email dan kode verifikasi/tautan reset diperlukan.',
+        error: 'Format alamat email tidak valid.',
       });
     }
 
     const isReset = type === 'reset_password';
-    const recipientName = fullName || businessName || 'Pelaku Usaha UMKM';
-    const storeName = businessName ? ` - ${businessName}` : '';
+    const code = !isReset
+      ? isValidOtpCode(suppliedCode)
+        ? suppliedCode.trim()
+        : String(crypto.randomInt(100000, 1000000))
+      : undefined;
+
+    if (!isReset && code) {
+      storeServerOtp(email, code);
+    }
+
+    if (isReset && !sanitizeHttpUrl(resetLink)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Tautan reset kata sandi tidak valid.',
+      });
+    }
+
+    const recipientName = (typeof fullName === 'string' && fullName.trim() ? fullName.trim() : typeof businessName === 'string' && businessName.trim() ? businessName.trim() : 'Pelaku Usaha UMKM').slice(0, 80);
+    const storeName = typeof businessName === 'string' && businessName.trim() ? ` - ${businessName.trim().slice(0, 80)}` : '';
     const subject = isReset
       ? `[DelPOS] Atur Ulang Kata Sandi Akun${storeName}`
       : `[DelPOS] Kode Verifikasi Pendaftaran: ${code}`;
+
+    const safeResetUrl = sanitizeHttpUrl(resetLink);
+    const safeSubject = escapeHtml(subject);
+    const safeRecipientName = escapeHtml(recipientName);
+    const safeCode = escapeHtml(code);
+    const safeResetHref = escapeHtml(safeResetUrl);
 
     const htmlContent = `
 <!DOCTYPE html>
@@ -621,7 +971,7 @@ app.post('/api/send-verification-email', async (req, res) => {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${subject}</title>
+  <title>${safeSubject}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #f4f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f4f5f9; padding: 32px 16px;">
@@ -637,7 +987,7 @@ app.post('/api/send-verification-email', async (req, res) => {
           </tr>
           <tr>
             <td style="padding: 36px 32px 28px;">
-              <h2 style="margin: 0 0 12px; font-size: 18px; font-weight: 700; color: #0f172a;">Halo, ${recipientName}</h2>
+              <h2 style="margin: 0 0 12px; font-size: 18px; font-weight: 700; color: #0f172a;">Halo, ${safeRecipientName}</h2>
               <p style="margin: 0 0 24px; font-size: 14px; line-height: 1.6; color: #475569;">
                 ${isReset 
                   ? 'Kami menerima permintaan pengaturan ulang kata sandi untuk akun DelPOS Anda. Klik tombol di bawah ini untuk melanjutkan:' 
@@ -649,23 +999,23 @@ app.post('/api/send-verification-email', async (req, res) => {
                 <tr>
                   <td align="center" style="background-color: #f8fafc; border: 2px dashed #0055EE; border-radius: 16px; padding: 24px 20px;">
                     <span style="display: block; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">KODE VERIFIKASI RESMI (OTP)</span>
-                    <div style="font-size: 36px; font-weight: 900; font-family: 'Courier New', Courier, monospace; letter-spacing: 8px; color: #0055EE; padding-left: 8px;">${code}</div>
+                    <div style="font-size: 36px; font-weight: 900; font-family: 'Courier New', Courier, monospace; letter-spacing: 8px; color: #0055EE; padding-left: 8px;">${safeCode}</div>
                     <span style="display: block; font-size: 11px; color: #94a3b8; margin-top: 10px;">Berlaku selama 10 menit</span>
                   </td>
                 </tr>
               </table>
               ` : ''}
 
-              ${isReset && resetLink ? `
+              ${isReset && safeResetUrl ? `
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin: 24px 0;">
                 <tr>
                   <td align="center">
-                    <a href="${resetLink}" target="_blank" style="display: inline-block; background-color: #0055EE; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 28px; border-radius: 12px;">Atur Ulang Kata Sandi</a>
+                    <a href="${safeResetHref}" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #0055EE; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 28px; border-radius: 12px;">Atur Ulang Kata Sandi</a>
                   </td>
                 </tr>
               </table>
               <p style="font-size: 12px; color: #64748b; word-break: break-all; margin-top: 16px;">
-                Atau salin tautan ini di browser: <br><a href="${resetLink}" style="color: #0055EE;">${resetLink}</a>
+                Atau salin tautan ini di browser: <br><a href="${safeResetHref}" rel="noopener noreferrer" style="color: #0055EE;">${safeResetHref}</a>
               </p>
               ` : ''}
 
@@ -697,7 +1047,7 @@ app.post('/api/send-verification-email', async (req, res) => {
     const smtpPass = process.env.SMTP_PASS;
     const smtpFrom = process.env.SMTP_FROM || (smtpUser ? `"DelPOS Security" <${smtpUser}>` : '"DelPOS Security" <auth@delpos.id>');
 
-    console.log(`[DelPOS Real Email] Preparing dispatch to ${email} (code: ${code || 'link'})...`);
+    console.log(`[DelPOS Real Email] Preparing ${isReset ? 'password reset' : 'verification'} email dispatch...`);
 
     // 1. Resend API
     if (resendApiKey) {
@@ -718,7 +1068,7 @@ app.post('/api/send-verification-email', async (req, res) => {
 
         const data = await response.json();
         if (response.ok) {
-          console.log(`[DelPOS Real Email] Successfully dispatched via Resend to ${email}:`, data.id);
+          console.log('[DelPOS Real Email] Successfully dispatched via Resend:', data.id);
           return res.json({
             success: true,
             configured: true,
@@ -727,8 +1077,8 @@ app.post('/api/send-verification-email', async (req, res) => {
             message: `Email verifikasi berhasil dikirim ke ${email}.`,
           });
         }
-      } catch (resendErr) {
-        console.error('[DelPOS Real Email] Resend API error:', resendErr);
+      } catch (resendErr: any) {
+        console.error('[DelPOS Real Email] Resend API error:', resendErr?.message || 'Unknown error');
       }
     }
 
@@ -751,7 +1101,7 @@ app.post('/api/send-verification-email', async (req, res) => {
         html: htmlContent,
       });
 
-      console.log(`[DelPOS Real Email] Successfully dispatched via SMTP to ${email}:`, info.messageId);
+      console.log('[DelPOS Real Email] Successfully dispatched via SMTP:', info.messageId);
       return res.json({
         success: true,
         configured: true,
@@ -762,21 +1112,75 @@ app.post('/api/send-verification-email', async (req, res) => {
     }
 
     // 3. Fallback when SMTP is not yet set in .env
-    console.warn(`[DelPOS Real Email] SMTP_USER & SMTP_PASS not set in environment. Code for ${email} is ${code}`);
+    console.warn('[DelPOS Real Email] SMTP_USER & SMTP_PASS not set in environment; email dispatch skipped.');
     return res.status(200).json({
       success: false,
       configured: false,
       error: 'SMTP_NOT_CONFIGURED',
-      devCode: code,
+      devCode: process.env.NODE_ENV !== 'production' ? code : undefined,
       message: 'Kredensial email (SMTP_USER dan SMTP_PASS) belum diisi di Secrets/Settings server. Masukkan kredensial SMTP agar email langsung masuk ke inbox penerima.',
     });
   } catch (err: any) {
-    console.error('[DelPOS Real Email] Error in /api/send-verification-email:', err);
+    console.error('[DelPOS Real Email] Error in /api/send-verification-email:', err?.message || 'Unknown error');
     return res.status(500).json({
       success: false,
       error: err?.message || 'Gagal mengirim email verifikasi.',
     });
   }
+});
+
+const NO_STORE_CACHE_CONTROL = 'no-store, no-cache, must-revalidate, proxy-revalidate';
+
+function readPackageVersionFallback(): string {
+  try {
+    const configPath = path.join(process.cwd(), 'src', 'utils', 'appConfig.ts');
+    const content = fs.readFileSync(configPath, 'utf-8');
+    const match = content.match(/version:\s*['"]([^'"]+)['"]/);
+    if (match?.[1]) return match[1];
+  } catch {
+    // ignore
+  }
+  return '1.2.0';
+}
+
+const SERVER_STARTED_AT = new Date().toISOString();
+const FALLBACK_VERSION_INFO = {
+  buildId:
+    process.env.BUILD_ID ||
+    `${readPackageVersionFallback()}-srv-${SERVER_STARTED_AT.replace(/[^0-9]/g, '').slice(0, 14)}`,
+  version: readPackageVersionFallback(),
+  builtAt: SERVER_STARTED_AT,
+};
+
+function readAppVersionInfo(): { buildId: string; version: string; builtAt: string } {
+  const versionFilePath = path.join(process.cwd(), 'dist', 'version.json');
+  try {
+    if (fs.existsSync(versionFilePath)) {
+      const raw = fs.readFileSync(versionFilePath, 'utf-8');
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.buildId === 'string' && parsed.buildId.trim().length > 0) {
+        return {
+          buildId: parsed.buildId.trim(),
+          version: typeof parsed.version === 'string' ? parsed.version : FALLBACK_VERSION_INFO.version,
+          builtAt: typeof parsed.builtAt === 'string' ? parsed.builtAt : SERVER_STARTED_AT,
+        };
+      }
+    }
+  } catch {
+    // fallback below
+  }
+  return FALLBACK_VERSION_INFO;
+}
+
+function setNoStoreHeaders(res: express.Response): void {
+  res.setHeader('Cache-Control', NO_STORE_CACHE_CONTROL);
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+}
+
+app.get('/api/app-version', (_req, res) => {
+  setNoStoreHeaders(res);
+  res.json(readAppVersionInfo());
 });
 
 async function startServer() {
@@ -793,8 +1197,33 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    app.use(
+      express.static(distPath, {
+        setHeaders: (res, filePath) => {
+          const normalized = filePath.replace(/\\/g, '/');
+          const fileName = path.basename(normalized);
+          const isNeverCacheFile =
+            fileName === 'sw.js' ||
+            fileName === 'registerSW.js' ||
+            fileName === 'version.json' ||
+            fileName === 'manifest.webmanifest' ||
+            fileName === 'index.html' ||
+            /^workbox-.*\.js$/.test(fileName);
+
+          if (isNeverCacheFile) {
+            setNoStoreHeaders(res);
+          } else if (normalized.includes('/assets/')) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          }
+        },
+      })
+    );
     app.get('*', (req, res) => {
+      if (req.path === '/version.json' || req.path.startsWith('/api/')) {
+        setNoStoreHeaders(res);
+        return res.status(404).json({ error: 'Not found' });
+      }
+      setNoStoreHeaders(res);
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

@@ -116,7 +116,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
           <button
             id="add-product-btn"
             onClick={onOpenAddModal}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-semibold text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 dark:bg-orange-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-600 dark:hover:bg-orange-400 transition-colors cursor-pointer whitespace-nowrap"
           >
             <Plus className="h-4 w-4" />
             <span>Tambah Produk</span>

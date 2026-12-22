@@ -85,7 +85,7 @@ export const AboutView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCurrentTab('pos')}
-                className="rounded-lg bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="rounded-lg bg-slate-900 dark:bg-orange-500 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-600 dark:hover:bg-orange-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Buka Kasir
               </button>

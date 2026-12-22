@@ -16,6 +16,7 @@ import {
   Percent,
   ArrowLeft,
   X,
+  QrCode,
 } from 'lucide-react';
 import { Transaction, Product, StoreProfile } from '../../types';
 import { PrintSalesReportModal } from '../modals/PrintSalesReportModal';
@@ -758,6 +759,8 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                         <Banknote className="h-4 w-4 text-emerald-600" />
                       ) : method === 'Transfer Bank' ? (
                         <Building className="h-4 w-4 text-orange-700" />
+                      ) : method === 'QRIS' ? (
+                        <QrCode className="h-4 w-4 text-orange-600" />
                       ) : (
                         <CreditCard className="h-4 w-4 text-slate-600" />
                       )}
@@ -775,6 +778,8 @@ export const DetailedSalesReport: React.FC<DetailedSalesReportProps> = ({
                           ? 'bg-emerald-600'
                           : method === 'Transfer Bank'
                           ? 'bg-orange-700'
+                          : method === 'QRIS'
+                          ? 'bg-orange-500'
                           : 'bg-slate-600'
                       }`}
                       style={{ width: `${Math.min(100, share)}%` }}

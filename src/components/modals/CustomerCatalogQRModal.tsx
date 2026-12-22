@@ -74,11 +74,24 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
       return;
     }
 
+    const escapePrintHtml = (value: string): string =>
+      String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const safeStoreName = escapePrintHtml(storeProfile.name);
+    const safeStoreBranch = escapePrintHtml(storeProfile.branch || 'Katalog Pelanggan');
+    const safeTableLabel = escapePrintHtml(tableNumber.toUpperCase());
+    const safeQrSrc = qrCodeDataUrl.startsWith('data:image/') ? escapePrintHtml(qrCodeDataUrl) : '';
+
     printWindow.document.write(`
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Standee QR Menu - ${storeProfile.name}</title>
+          <title>Standee QR Menu - ${safeStoreName}</title>
           <style>
             @page { size: A5 portrait; margin: 15mm; }
             body {
@@ -107,15 +120,15 @@ export const CustomerCatalogQRModal: React.FC<CustomerCatalogQRModalProps> = ({
           </style>
         </head>
         <body>
-          <div class="store-name">${storeProfile.name}</div>
-          <div class="store-branch">${storeProfile.branch || 'Katalog Pelanggan'}</div>
+          <div class="store-name">${safeStoreName}</div>
+          <div class="store-branch">${safeStoreBranch}</div>
           <div class="badge">Pindai QR untuk melihat menu dan memesan</div>
           <div class="qr-frame">
-            <img class="qr-img" src="${qrCodeDataUrl}" alt="QR Katalog" />
+            <img class="qr-img" src="${safeQrSrc}" alt="QR Katalog" />
           </div>
           ${
             includeTableParam && tableNumber.trim()
-              ? `<div class="table-box">MEJA ${tableNumber.toUpperCase()}</div>`
+              ? `<div class="table-box">MEJA ${safeTableLabel}</div>`
               : `<div class="table-box">MENU DAN PESAN</div>`
           }
           <div class="instructions">

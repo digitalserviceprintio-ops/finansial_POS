@@ -3,7 +3,7 @@ import { APP_CONFIG } from '../utils/appConfig';
 import { useApp } from '../context/AppContext';
 
 export const Footer: React.FC = () => {
-  const { storeProfile, currentLicense } = useApp();
+  const { storeProfile } = useApp();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -22,12 +22,8 @@ export const Footer: React.FC = () => {
 
         <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
           <span>v{APP_CONFIG.version}</span>
-          {currentLicense && (
-            <>
-              <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
-              <span>{currentLicense.tier}</span>
-            </>
-          )}
+          <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+          <span>Full Version</span>
         </div>
       </div>
     </footer>

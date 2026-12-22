@@ -280,10 +280,10 @@ export const Sidebar: React.FC = () => {
         className={`fixed inset-y-0 left-0 z-50 flex flex-col justify-between shrink-0 backdrop-blur-2xl
           transition-[width,transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width,transform]
           border-r lg:relative lg:inset-auto lg:z-30 lg:h-full lg:rounded-2xl lg:border
-          bg-white/88 border-white/90 shadow-[0_18px_45px_-18px_rgba(15,23,42,0.22)]
-          lg:bg-white/80 lg:border-white/90 lg:shadow-[0_10px_30px_-16px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)]
+          bg-white/95 border-slate-200/80 shadow-[0_18px_45px_-18px_rgba(15,23,42,0.16)]
+          lg:bg-white lg:border-slate-200/80 lg:shadow-[0_1px_3px_rgba(15,23,42,0.03)]
           dark:bg-[#13151A]/94 dark:border-white/[0.08] dark:shadow-[0_18px_45px_-18px_rgba(0,0,0,0.8)]
-          lg:dark:bg-[#14161B]/88 lg:dark:border-white/[0.085] lg:dark:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.06)]
+          lg:dark:bg-[#14161B]/90 lg:dark:border-white/[0.08] lg:dark:shadow-none
           ${
             isSidebarOpen
               ? 'w-[264px] max-w-[85vw] translate-x-0 lg:w-[252px]'
@@ -356,18 +356,18 @@ export const Sidebar: React.FC = () => {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => handleNavClick('pos')}
-              className={`group flex w-full items-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-[0_8px_18px_-8px_rgba(234,88,12,0.62),inset_0_1px_0_rgba(255,255,255,0.3)] hover:brightness-105 transition-all cursor-pointer ${
+              className={`group flex w-full items-center rounded-xl bg-slate-900 dark:bg-orange-500 text-white shadow-[0_4px_14px_-4px_rgba(15,23,42,0.28)] dark:shadow-[0_8px_18px_-8px_rgba(234,88,12,0.58)] hover:bg-orange-600 dark:hover:bg-orange-400 transition-colors cursor-pointer ${
                 isCollapsed ? 'lg:justify-center lg:h-11 lg:px-0 px-3.5 py-2.5 justify-between' : 'justify-between px-3.5 py-2.5'
               }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <ShoppingCart className="h-4 w-4 shrink-0 text-orange-50" />
+                <ShoppingCart className="h-4 w-4 shrink-0 text-white/90" />
                 <span className={`text-xs font-semibold whitespace-nowrap ${isCollapsed ? 'lg:hidden' : ''}`}>
                   Buka Kasir
                 </span>
               </span>
               <ChevronRight
-                className={`h-3.5 w-3.5 shrink-0 text-orange-100 transition-transform duration-200 group-hover:translate-x-0.5 ${
+                className={`h-3.5 w-3.5 shrink-0 text-white/75 transition-transform duration-200 group-hover:translate-x-0.5 ${
                   isCollapsed ? 'lg:hidden' : ''
                 }`}
               />
@@ -411,7 +411,7 @@ export const Sidebar: React.FC = () => {
                           : 'justify-between px-3'
                       } ${
                         isChildActive
-                          ? 'text-orange-800 dark:text-orange-200 font-semibold'
+                          ? 'text-slate-900 dark:text-orange-200 font-semibold'
                           : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium'
                       }`}
                     >
@@ -421,7 +421,7 @@ export const Sidebar: React.FC = () => {
                           layoutId="sidebar-active-indicator"
                           aria-hidden="true"
                           transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                          className="hidden lg:block absolute inset-0 rounded-xl bg-orange-500/12 border border-orange-500/28 dark:bg-orange-400/18 dark:border-orange-400/32"
+                          className="hidden lg:block absolute inset-0 rounded-xl bg-slate-100 border border-slate-200/80 dark:bg-orange-400/18 dark:border-orange-400/32"
                         />
                       )}
 
@@ -490,8 +490,8 @@ export const Sidebar: React.FC = () => {
                                   onClick={() => handleNavClick(sub.id)}
                                   className={`group relative flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-[12.5px] transition-colors cursor-pointer whitespace-nowrap ${
                                     isSubActive
-                                      ? 'text-orange-800 dark:text-white font-semibold'
-                                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 font-medium'
+                                      ? 'text-slate-900 dark:text-white font-semibold'
+                                      : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 font-medium'
                                   }`}
                                 >
                                   {isSubActive ? (
@@ -499,7 +499,7 @@ export const Sidebar: React.FC = () => {
                                       layoutId={isCollapsed ? undefined : 'sidebar-active-indicator'}
                                       aria-hidden="true"
                                       transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                                      className="absolute inset-0 rounded-lg bg-white/95 border border-orange-200/90 shadow-[0_4px_12px_-6px_rgba(234,88,12,0.28)] dark:bg-orange-500/20 dark:border-orange-400/35"
+                                      className="absolute inset-0 rounded-lg bg-slate-100/90 border border-slate-200/75 dark:bg-orange-500/20 dark:border-orange-400/35"
                                     />
                                   ) : (
                                     <span className="absolute inset-0 rounded-lg bg-slate-900/0 group-hover:bg-slate-900/[0.04] dark:group-hover:bg-white/[0.06] transition-colors" />
@@ -612,8 +612,8 @@ export const Sidebar: React.FC = () => {
                         : 'justify-between px-3'
                     } ${
                       isActive
-                        ? 'text-orange-800 dark:text-white font-semibold'
-                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium'
+                        ? 'text-slate-900 dark:text-white font-semibold'
+                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white font-medium'
                     }`}
                   >
                     {isActive ? (
@@ -621,7 +621,7 @@ export const Sidebar: React.FC = () => {
                         layoutId="sidebar-active-indicator"
                         aria-hidden="true"
                         transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                        className="absolute inset-0 rounded-xl bg-white/95 border border-orange-200/90 shadow-[0_6px_16px_-8px_rgba(234,88,12,0.3)] dark:bg-orange-500/20 dark:border-orange-400/35"
+                        className="absolute inset-0 rounded-xl bg-slate-100/90 border border-slate-200/80 dark:bg-orange-500/20 dark:border-orange-400/35"
                       />
                     ) : (
                       <span className="absolute inset-0 rounded-xl bg-slate-900/0 group-hover:bg-slate-900/[0.045] dark:group-hover:bg-white/[0.06] transition-colors" />
@@ -807,8 +807,8 @@ export const Sidebar: React.FC = () => {
                     isCollapsed ? 'lg:justify-center lg:px-0 px-3' : 'px-3'
                   } ${
                     isActive
-                      ? 'text-orange-800 dark:text-white font-semibold'
-                      : 'text-slate-600 font-medium hover:bg-slate-900/[0.045] hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
+                      ? 'text-slate-900 dark:text-white font-semibold'
+                      : 'text-slate-500 font-medium hover:bg-slate-900/[0.04] hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
                   }`}
                 >
                   {isActive && (
@@ -816,7 +816,7 @@ export const Sidebar: React.FC = () => {
                       layoutId="sidebar-active-indicator"
                       aria-hidden="true"
                       transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-white/95 border border-orange-200/90 shadow-[0_6px_16px_-8px_rgba(234,88,12,0.3)] dark:bg-orange-500/20 dark:border-orange-400/35"
+                      className="absolute inset-0 rounded-xl bg-slate-100/90 border border-slate-200/80 dark:bg-orange-500/20 dark:border-orange-400/35"
                     />
                   )}
                   <Icon

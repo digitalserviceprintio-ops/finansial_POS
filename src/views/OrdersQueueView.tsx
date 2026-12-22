@@ -93,7 +93,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
           <MagneticButton
             type="button"
             onClick={onOpenQRModal}
-            className="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-orange-600 text-white hover:bg-slate-800 dark:hover:bg-orange-500 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-orange-500 text-white hover:bg-orange-600 dark:hover:bg-orange-400 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <QrCode className="h-4 w-4" />
             <span>QR Katalog Pelanggan</span>
@@ -101,55 +101,55 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
         )}
       </div>
 
-      {/* Stats Summary Strip (Matte Black / Hitam Doff) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 matte-card rounded-2xl overflow-hidden divide-x divide-y lg:divide-y-0 divide-white/10">
+      {/* Stats Summary Strip (Unified White Light / Matte Carbon Dark) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px matte-card rounded-2xl overflow-hidden bg-slate-200/70 dark:bg-white/10">
         {[
           {
             id: 'MENUNGGU',
             label: 'Menunggu',
             value: waitingCount,
             note: 'Perlu konfirmasi dapur',
-            valueClass: 'text-amber-300',
-            activeClass: 'bg-white/[0.1]',
+            valueClass: 'text-amber-600 dark:text-amber-300',
+            activeClass: 'bg-slate-50 dark:bg-[#22242C]',
           },
           {
             id: 'DIPROSES',
             label: 'Diproses',
             value: inProgressCount,
             note: 'Sedang disiapkan',
-            valueClass: 'text-orange-300',
-            activeClass: 'bg-white/[0.1]',
+            valueClass: 'text-orange-600 dark:text-orange-300',
+            activeClass: 'bg-slate-50 dark:bg-[#22242C]',
           },
           {
             id: 'SIAP',
             label: 'Siap diambil',
             value: readyCount,
             note: 'Siap diantar ke meja',
-            valueClass: 'text-emerald-300',
-            activeClass: 'bg-white/[0.1]',
+            valueClass: 'text-emerald-700 dark:text-emerald-300',
+            activeClass: 'bg-slate-50 dark:bg-[#22242C]',
           },
           {
             id: 'SELESAI',
             label: 'Selesai',
             value: completedCount,
             note: 'Riwayat hari ini',
-            valueClass: 'text-white',
-            activeClass: 'bg-white/[0.1]',
+            valueClass: 'text-slate-900 dark:text-white',
+            activeClass: 'bg-slate-50 dark:bg-[#22242C]',
           },
         ].map((stat) => (
           <button
             key={stat.id}
             type="button"
             onClick={() => setActiveFilter(stat.id)}
-            className={`p-4 text-left transition-colors duration-200 cursor-pointer hover:bg-white/[0.08] ${
-              activeFilter === stat.id ? stat.activeClass : 'bg-transparent'
+            className={`min-w-0 p-3.5 sm:p-5 text-left transition-colors duration-200 cursor-pointer hover:bg-slate-50 dark:hover:bg-[#1E2028] ${
+              activeFilter === stat.id ? stat.activeClass : 'bg-white dark:bg-[#16171C]'
             }`}
           >
-            <p className="text-xs font-medium text-zinc-200">{stat.label}</p>
-            <p className={`text-2xl font-bold font-mono tabular-nums mt-1 ${stat.valueClass}`}>
+            <p className="text-xs font-medium text-slate-500 dark:text-zinc-300 truncate">{stat.label}</p>
+            <p className={`text-xl sm:text-2xl font-semibold font-mono tabular-nums mt-1 ${stat.valueClass}`}>
               {stat.value}
             </p>
-            <p className="text-xs text-zinc-300 mt-0.5">{stat.note}</p>
+            <p className="text-[11px] sm:text-xs text-slate-400 dark:text-zinc-400 mt-0.5 truncate">{stat.note}</p>
           </button>
         ))}
       </div>
@@ -321,7 +321,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                     <button
                       type="button"
                       onClick={() => updateCustomerOrderStatus(order.id, 'DIPROSES')}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-orange-700 hover:bg-orange-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-orange-600 dark:bg-orange-500 dark:hover:bg-orange-400 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <ChefHat className="h-3.5 w-3.5" />
                       <span>Proses</span>
@@ -343,7 +343,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
                     <button
                       type="button"
                       onClick={() => updateCustomerOrderStatus(order.id, 'SIAP')}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-orange-700 hover:bg-orange-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-orange-600 dark:bg-orange-500 dark:hover:bg-orange-400 text-white py-1.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Bell className="h-3.5 w-3.5" />
                       <span>Siap saji</span>
@@ -405,7 +405,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
             <button
               type="button"
               onClick={onOpenQRModal}
-              className="mt-1 inline-flex items-center gap-2 bg-slate-900 dark:bg-orange-600 text-white px-3.5 py-2 rounded-lg text-xs font-semibold hover:bg-slate-800 dark:hover:bg-orange-500 transition-colors cursor-pointer"
+              className="mt-1 inline-flex items-center gap-2 bg-slate-900 dark:bg-orange-500 text-white px-3.5 py-2 rounded-lg text-xs font-semibold hover:bg-orange-600 dark:hover:bg-orange-400 transition-colors cursor-pointer"
             >
               <QrCode className="h-4 w-4" />
               <span>Buka QR Katalog</span>

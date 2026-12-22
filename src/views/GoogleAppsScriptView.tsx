@@ -151,7 +151,7 @@ export const GoogleAppsScriptView: React.FC = () => {
         </div>
 
         {/* Sub-navigation */}
-        <div className="mt-5 flex flex-wrap gap-1 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-900 p-1 w-fit">
+        <div className="mt-5 flex max-w-full overflow-x-auto no-scrollbar gap-1 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-900 p-1 w-fit">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -210,7 +210,7 @@ export const GoogleAppsScriptView: React.FC = () => {
                       type="button"
                       disabled={isTesting || !inputUrl.trim()}
                       onClick={handleTestConnection}
-                      className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-orange-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-600 dark:hover:bg-orange-400 disabled:opacity-50 whitespace-nowrap cursor-pointer transition-colors"
                     >
                       {isTesting ? (
                         <BrandLottieLoader size="xs" variant="white" />

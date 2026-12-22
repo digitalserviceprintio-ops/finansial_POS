@@ -12,9 +12,13 @@ import {
   ArrowRight,
   ShieldCheck,
   Zap,
+  QrCode,
+  Maximize2,
+  Settings,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PaymentMethod } from '../../types';
+import { QrisZoomModal } from './QrisZoomModal';
 
 export const PaymentModal: React.FC = () => {
   const {
@@ -28,6 +32,7 @@ export const PaymentModal: React.FC = () => {
     processPayment,
     formatCurrency,
     showToast,
+    setCurrentTab,
   } = useApp();
 
   const taxRate = Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0;
@@ -39,9 +44,16 @@ export const PaymentModal: React.FC = () => {
   const [selectedBankIdx, setSelectedBankIdx] = useState<number>(0);
   const [bankRefNumber, setBankRefNumber] = useState<string>('');
   const [cardLastDigits, setCardLastDigits] = useState<string>('');
+  const [qrisRefNumber, setQrisRefNumber] = useState<string>('');
+  const [isQrisZoomOpen, setIsQrisZoomOpen] = useState<boolean>(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [copiedBank, setCopiedBank] = useState<string | null>(null);
   const processTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const prevMethodRef = useRef<PaymentMethod | null>(null);
+
+  const qrisConfig = storeProfile.qrisConfig;
+  const isQrisEnabled = qrisConfig?.enabled !== false;
+  const shouldAutoZoomQris = qrisConfig?.autoZoomOnSelect !== false;
 
   const bankAccounts = useMemo(
     () =>
@@ -76,17 +88,34 @@ export const PaymentModal: React.FC = () => {
       setCashGiven(total);
       setBankRefNumber('');
       setCardLastDigits('');
+      setQrisRefNumber('');
       setIsProcessing(false);
       setCopiedBank(null);
-      if ((pendingPaymentMethod as string) === 'QRIS') {
-        setPendingPaymentMethod('Tunai');
+      if (pendingPaymentMethod === 'QRIS' && shouldAutoZoomQris) {
+        setIsQrisZoomOpen(true);
+      } else {
+        setIsQrisZoomOpen(false);
       }
-    } else if (processTimeoutRef.current) {
-      clearTimeout(processTimeoutRef.current);
-      processTimeoutRef.current = null;
-      setIsProcessing(false);
+      prevMethodRef.current = pendingPaymentMethod;
+    } else {
+      setIsQrisZoomOpen(false);
+      prevMethodRef.current = null;
+      if (processTimeoutRef.current) {
+        clearTimeout(processTimeoutRef.current);
+        processTimeoutRef.current = null;
+        setIsProcessing(false);
+      }
     }
   }, [isPaymentModalOpen, total]);
+
+  // Auto-open zoomed QRIS view whenever cashier switches to QRIS payment
+  useEffect(() => {
+    if (!isPaymentModalOpen) return;
+    if (pendingPaymentMethod === 'QRIS' && prevMethodRef.current !== 'QRIS' && shouldAutoZoomQris) {
+      setIsQrisZoomOpen(true);
+    }
+    prevMethodRef.current = pendingPaymentMethod;
+  }, [pendingPaymentMethod, isPaymentModalOpen, shouldAutoZoomQris]);
 
   // Sync default bank index on modal open (kept above early return to obey Rules of Hooks)
   useEffect(() => {
@@ -96,9 +125,9 @@ export const PaymentModal: React.FC = () => {
     }
   }, [isPaymentModalOpen, bankAccounts]);
 
-  // Close modal with Escape key
+  // Close modal with Escape key (let QRIS zoom modal handle Esc first when open)
   useEffect(() => {
-    if (!isPaymentModalOpen) return;
+    if (!isPaymentModalOpen || isQrisZoomOpen) return;
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !isProcessing) {
         setIsPaymentModalOpen(false);
@@ -106,7 +135,7 @@ export const PaymentModal: React.FC = () => {
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
-  }, [isPaymentModalOpen, isProcessing, setIsPaymentModalOpen]);
+  }, [isPaymentModalOpen, isQrisZoomOpen, isProcessing, setIsPaymentModalOpen]);
 
   // Clear pending timer on unmount
   useEffect(() => {
@@ -168,6 +197,10 @@ export const PaymentModal: React.FC = () => {
         ? {
             cardLastDigits: cardLastDigits.trim() || undefined,
           }
+        : pendingPaymentMethod === 'QRIS'
+        ? {
+            qrisRefNumber: qrisRefNumber.trim() || undefined,
+          }
         : undefined;
 
     processTimeoutRef.current = setTimeout(() => {
@@ -207,7 +240,7 @@ export const PaymentModal: React.FC = () => {
         </div>
 
         {/* Payment Method Segmented Control */}
-        <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-slate-100 rounded-xl">
           <button
             type="button"
             onClick={() => setPendingPaymentMethod('Tunai')}
@@ -217,7 +250,7 @@ export const PaymentModal: React.FC = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Banknote className="h-4 w-4 text-emerald-700" />
+            <Banknote className="h-4 w-4 text-emerald-700 shrink-0" />
             <span>Tunai</span>
           </button>
 
@@ -230,7 +263,7 @@ export const PaymentModal: React.FC = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Building2 className="h-4 w-4 text-orange-700" />
+            <Building2 className="h-4 w-4 text-orange-700 shrink-0" />
             <span>Transfer</span>
           </button>
 
@@ -243,8 +276,28 @@ export const PaymentModal: React.FC = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <CreditCard className="h-4 w-4 text-slate-700" />
-            <span>Kartu / EDC</span>
+            <CreditCard className="h-4 w-4 text-slate-700 shrink-0" />
+            <span>Kartu</span>
+          </button>
+
+          <button
+            id="payment-method-qris-btn"
+            type="button"
+            onClick={() => {
+              if (pendingPaymentMethod === 'QRIS') {
+                setIsQrisZoomOpen(true);
+              } else {
+                setPendingPaymentMethod('QRIS');
+              }
+            }}
+            className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+              pendingPaymentMethod === 'QRIS'
+                ? 'bg-orange-600 text-white shadow-2xs'
+                : 'text-slate-600 hover:text-orange-700'
+            }`}
+          >
+            <QrCode className={`h-4 w-4 shrink-0 ${pendingPaymentMethod === 'QRIS' ? 'text-white' : 'text-orange-600'}`} />
+            <span>QRIS</span>
           </button>
         </div>
 
@@ -436,6 +489,91 @@ export const PaymentModal: React.FC = () => {
           </div>
         )}
 
+        {/* TAB 4: QRIS */}
+        {pendingPaymentMethod === 'QRIS' && (
+          <div className="space-y-4">
+            {isQrisEnabled && qrisConfig?.imageUrl ? (
+              <div className="flex flex-col sm:flex-row items-center gap-4 rounded-xl border border-orange-200 bg-orange-50/55 p-3.5">
+                <button
+                  type="button"
+                  onClick={() => setIsQrisZoomOpen(true)}
+                  className="relative group h-28 w-24 rounded-xl border border-slate-200 bg-white p-1.5 shrink-0 overflow-hidden cursor-pointer shadow-xs"
+                  title="Klik untuk zoom out QRIS"
+                >
+                  <img
+                    src={qrisConfig.imageUrl}
+                    alt="QRIS Toko"
+                    className="h-full w-full object-contain rounded"
+                  />
+                  <span className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/35 transition-colors flex items-center justify-center">
+                    <Maximize2 className="h-4 w-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </span>
+                </button>
+
+                <div className="flex-1 min-w-0 text-center sm:text-left space-y-2">
+                  <div>
+                    <p className="text-xs font-bold text-slate-900 truncate">
+                      {qrisConfig.merchantName?.trim() || storeProfile.name}
+                    </p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      {qrisConfig.issuerName?.trim() || 'Scan dari aplikasi e-wallet atau mobile banking'}
+                      {qrisConfig.nmid?.trim() ? ` · NMID ${qrisConfig.nmid.trim()}` : ''}
+                    </p>
+                  </div>
+                  <button
+                    id="payment-qris-zoom-btn"
+                    type="button"
+                    onClick={() => setIsQrisZoomOpen(true)}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                    <span>Tampilkan Zoom Out QRIS</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-dashed border-orange-300 bg-orange-50/50 p-4 text-center space-y-2.5">
+                <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
+                  <AlertCircle className="h-4 w-4" />
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-xs font-bold text-slate-900">
+                    {!isQrisEnabled ? 'Pembayaran QRIS sedang nonaktif' : 'Gambar QRIS belum diunggah'}
+                  </p>
+                  <p className="text-[11px] text-slate-600">
+                    Atur dan unggah foto QRIS toko Anda di halaman Pengaturan terlebih dahulu.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPaymentModalOpen(false);
+                    setCurrentTab('settings');
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
+                >
+                  <Settings className="h-3.5 w-3.5" />
+                  <span>Buka Pengaturan QRIS</span>
+                </button>
+              </div>
+            )}
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                Nomor referensi / nama pengirim QRIS (opsional)
+              </label>
+              <input
+                type="text"
+                value={qrisRefNumber}
+                onChange={(e) => setQrisRefNumber(e.target.value)}
+                placeholder="Contoh: GoPay / DANA / RRN 883210"
+                maxLength={40}
+                className="w-full px-3.5 py-2 text-xs text-slate-900 rounded-lg border border-slate-300 focus:border-orange-700 focus:outline-none font-mono"
+              />
+            </div>
+          </div>
+        )}
+
         {/* Footer Confirm */}
         <div className="pt-2 border-t border-slate-100 flex gap-2">
           <button
@@ -462,6 +600,27 @@ export const PaymentModal: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Enlarged QRIS Zoom-Out Overlay */}
+      <QrisZoomModal
+        isOpen={isQrisZoomOpen}
+        onClose={() => setIsQrisZoomOpen(false)}
+        qrisConfig={qrisConfig}
+        storeName={storeProfile.name}
+        amount={total}
+        formatCurrency={formatCurrency}
+        customerName={selectedCustomer?.name || 'Pelanggan Umum'}
+        onConfirmPaid={() => {
+          setIsQrisZoomOpen(false);
+          handleConfirmPayment();
+        }}
+        confirmLabel={`Lunas (${formatCurrency(total)})`}
+        onOpenSettings={() => {
+          setIsPaymentModalOpen(false);
+          setCurrentTab('settings');
+        }}
+        isProcessing={isProcessing}
+      />
     </div>
   );
 };

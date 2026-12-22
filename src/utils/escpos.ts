@@ -225,6 +225,12 @@ export function buildReceiptEscPos(
       encoder.row('Ref/Kartu EDC', trx.cardLastDigits, maxCols);
     }
     encoder.row('Status Bayar', 'LUNAS (EDC SETTLED)', maxCols);
+  } else if (trx.paymentMethod === 'QRIS') {
+    encoder.row('Jenis Transaksi', 'QRIS', maxCols);
+    if (trx.qrisRefNumber) {
+      encoder.row('Ref QRIS', trx.qrisRefNumber, maxCols);
+    }
+    encoder.row('Status Bayar', 'LUNAS (QRIS/ASPI)', maxCols);
   }
 
   encoder.divider('=', maxCols);

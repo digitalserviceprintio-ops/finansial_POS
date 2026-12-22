@@ -253,16 +253,16 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-2 sm:p-4 overflow-y-auto">
       <div className="relative flex flex-col w-full max-w-5xl max-h-[92vh] rounded-xl bg-white border border-slate-200 overflow-hidden">
         {/* Header Modal */}
-        <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 sm:px-6 py-3.5 sm:py-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 border border-orange-200 text-orange-700">
               <FileText className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-base font-semibold text-slate-900 truncate">
+              <h3 className="text-sm sm:text-base font-semibold text-slate-900 truncate">
                 Unduh dan Cetak Laporan PDF
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">
                 Lengkap dengan kop toko, nomor dokumen, dan kolom tanda tangan.
               </p>
             </div>
@@ -282,7 +282,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
         {/* Content Layout: 2 Columns (Left: Filters, Right: Interactive Live Preview) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 flex-1 overflow-y-auto divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
           {/* Left Column: Filter Controls */}
-          <div className="lg:col-span-5 p-5 sm:p-6 bg-slate-50/70 space-y-5 overflow-y-auto">
+          <div className="lg:col-span-5 p-4 sm:p-6 bg-slate-50/70 space-y-5 overflow-y-auto">
             <div className="flex items-center gap-2 pb-2 border-b border-slate-200 text-xs font-semibold text-slate-700">
               <SlidersHorizontal className="h-3.5 w-3.5 text-slate-500" />
               <span>Pengaturan laporan</span>
@@ -433,7 +433,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
           </div>
 
           {/* Right Column: Live Interactive Document Preview */}
-          <div className="lg:col-span-7 p-5 sm:p-6 bg-slate-100 flex flex-col justify-between overflow-y-auto">
+          <div className="lg:col-span-7 p-3.5 sm:p-6 bg-slate-100 flex flex-col justify-between overflow-y-auto">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-slate-700 flex items-center gap-1.5">
@@ -448,10 +448,10 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
               {/* Printable Document Paper Card */}
               <div
                 id="printable-pdf-document"
-                className="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 text-slate-900 font-sans space-y-4 max-h-[520px] overflow-y-auto"
+                className="bg-white rounded-xl p-3.5 sm:p-6 border border-slate-200 text-slate-900 font-sans space-y-4 max-h-[520px] overflow-y-auto"
               >
                 {/* Kop Surat */}
-                <div className="border-b-2 border-slate-800 pb-3 flex justify-between items-start">
+                <div className="border-b-2 border-slate-800 pb-3 flex flex-col sm:flex-row justify-between items-start gap-2">
                   <div>
                     <h2 className="text-base font-black tracking-tight text-slate-900">
                       {storeProfile.name.toUpperCase()}

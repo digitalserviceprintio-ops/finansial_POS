@@ -243,7 +243,7 @@ export const BackupView: React.FC = () => {
         <button
           type="button"
           onClick={handleDownloadFullBackup}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 dark:bg-orange-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-600 dark:hover:bg-orange-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Unduh Cadangan</span>
@@ -251,44 +251,44 @@ export const BackupView: React.FC = () => {
       </div>
 
       {/* Stored Data Summary */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-4">
-          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Transaksi</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
+        <div className="min-w-0 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-3.5 sm:p-4">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Transaksi</p>
+          <p className="mt-1.5 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
             {transactions.length}
           </p>
-          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums truncate">
             {formatCurrency(totalRevenue)}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-4">
-          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Produk</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+        <div className="min-w-0 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-3.5 sm:p-4">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Produk</p>
+          <p className="mt-1.5 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
             {products.length}
           </p>
-          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums truncate">
             {categories.length} kategori · {customers.length} pelanggan
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-4">
-          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Pengeluaran</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+        <div className="min-w-0 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-3.5 sm:p-4">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Pengeluaran</p>
+          <p className="mt-1.5 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
             {expenses.length}
           </p>
-          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums truncate">
             {formatCurrency(totalExpenseAmount)}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-4">
-          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Penyimpanan</p>
-          <p className="mt-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+        <div className="min-w-0 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] p-3.5 sm:p-4">
+          <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Penyimpanan</p>
+          <p className="mt-1.5 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 min-w-0">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
-            <span>Tersimpan di perangkat</span>
+            <span className="truncate">Tersimpan di perangkat</span>
           </p>
-          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">Format file JSON</p>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">Format file JSON</p>
         </div>
       </div>
 

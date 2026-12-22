@@ -168,7 +168,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
               setEditingCategory(null);
               setIsAddModalOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-orange-700 dark:bg-orange-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 dark:hover:bg-orange-500 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 dark:bg-orange-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-600 dark:hover:bg-orange-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Tambah Kategori</span>
@@ -176,40 +176,40 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
         </div>
       </div>
 
-      {/* Summary Metrics (Matte Black / Hitam Doff) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="rounded-2xl matte-card p-4">
-          <p className="text-xs font-medium text-zinc-200">Jumlah kategori</p>
-          <p className="mt-1.5 text-2xl font-bold text-white tabular-nums">
+      {/* Summary Metrics (Unified White Light / Matte Carbon Dark) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="min-w-0 rounded-2xl matte-card p-3.5 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-zinc-300 truncate">Jumlah kategori</p>
+          <p className="mt-1.5 text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
             {totalCategoriesCount}
           </p>
-          <p className="mt-0.5 text-[11px] text-zinc-300">Kelompok aktif di kasir</p>
+          <p className="mt-0.5 text-[11px] text-slate-400 dark:text-zinc-400 truncate">Kelompok aktif di kasir</p>
         </div>
 
-        <div className="rounded-2xl matte-card p-4">
-          <p className="text-xs font-medium text-zinc-200">Total produk</p>
-          <p className="mt-1.5 text-2xl font-bold text-white tabular-nums">
+        <div className="min-w-0 rounded-2xl matte-card p-3.5 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-zinc-300 truncate">Total produk</p>
+          <p className="mt-1.5 text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
             {totalProductsCount}
           </p>
-          <p className="mt-0.5 text-[11px] text-zinc-300">Terhubung ke etalase POS</p>
+          <p className="mt-0.5 text-[11px] text-slate-400 dark:text-zinc-400 truncate">Terhubung ke etalase POS</p>
         </div>
 
-        <div className="rounded-2xl matte-card p-4">
-          <p className="text-xs font-medium text-zinc-200">Paling laris</p>
-          <p className="mt-1.5 text-lg font-bold text-white truncate">
+        <div className="min-w-0 rounded-2xl matte-card p-3.5 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-zinc-300 truncate">Paling laris</p>
+          <p className="mt-1.5 text-base sm:text-lg font-semibold text-slate-900 dark:text-white truncate">
             {topCategory ? topCategory.name : '-'}
           </p>
-          <p className="mt-0.5 text-[11px] text-zinc-300 tabular-nums">
+          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums truncate">
             {topCategory ? formatCurrency(getCategoryStats(topCategory.name).totalRevenue) : 'Rp 0'}
           </p>
         </div>
 
-        <div className="rounded-2xl matte-card p-4">
-          <p className="text-xs font-medium text-zinc-200">Total penjualan</p>
-          <p className="mt-1.5 text-lg font-bold text-white truncate tabular-nums">
+        <div className="min-w-0 rounded-2xl matte-card p-3.5 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-zinc-300 truncate">Total penjualan</p>
+          <p className="mt-1.5 text-base sm:text-lg font-semibold text-slate-900 dark:text-white truncate tabular-nums">
             {formatCurrency(totalAllRevenue)}
           </p>
-          <p className="mt-0.5 text-[11px] text-zinc-300">Dari seluruh transaksi</p>
+          <p className="mt-0.5 text-[11px] text-slate-400 dark:text-zinc-400 truncate">Dari seluruh transaksi</p>
         </div>
       </div>
 
@@ -349,7 +349,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                               onClick={() => setSelectedCategoryDetail(isSelected ? null : category)}
                               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                                 isSelected
-                                  ? 'bg-orange-700 text-white'
+                                  ? 'bg-slate-900 dark:bg-orange-500 text-white'
                                   : 'bg-slate-100 dark:bg-white/[0.08] text-slate-700 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-white/[0.14]'
                               }`}
                               title="Lihat daftar produk"
@@ -426,7 +426,7 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                                       setCurrentTab('products');
                                     }
                                   }}
-                                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 dark:bg-orange-600 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-slate-800 dark:hover:bg-orange-500 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 dark:bg-orange-500 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-orange-600 dark:hover:bg-orange-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                                 >
                                   <Plus className="h-3 w-3" />
                                   <span>Tambah Produk</span>

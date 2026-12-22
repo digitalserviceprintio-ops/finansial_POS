@@ -371,7 +371,7 @@ export const TransactionsView: React.FC = () => {
       case 'Kartu Debit':
         return <CreditCard className="h-3.5 w-3.5 text-slate-600 shrink-0" />;
       case 'QRIS':
-        return <QrCode className="h-3.5 w-3.5 text-slate-700 shrink-0" />;
+        return <QrCode className="h-3.5 w-3.5 text-orange-600 shrink-0" />;
       default:
         return <Banknote className="h-3.5 w-3.5 text-slate-500 shrink-0" />;
     }
@@ -477,7 +477,7 @@ Terima kasih atas kunjungan Anda!`;
 
           <button
             onClick={() => setCurrentTab('pos')}
-            className="flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-white px-3.5 py-2 text-xs font-medium text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-orange-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-600 dark:hover:bg-orange-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <PlusCircle className="h-3.5 w-3.5" />
             <span>Transaksi Baru</span>
@@ -538,40 +538,40 @@ Terima kasih atas kunjungan Anda!`;
       ) : (
         <>
           {/* KPI Summary Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-zinc-800 overflow-hidden">
-            <div className="p-4 sm:px-5 space-y-1">
-              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Total omset selesai</p>
-              <p className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+            <div className="min-w-0 bg-white dark:bg-[#15171C] p-3.5 sm:px-5 sm:py-4 space-y-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Total omset selesai</p>
+              <p className="text-base sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums truncate">
                 {formatCurrency(stats.totalRev)}
               </p>
-              <p className="text-xs text-slate-500 dark:text-zinc-400 truncate" title={activePeriodLabel}>
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 truncate" title={activePeriodLabel}>
                 {activePeriodLabel}
               </p>
             </div>
 
-            <div className="p-4 sm:px-5 space-y-1 border-l border-slate-200 dark:border-zinc-800 lg:border-l-0">
-              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Transaksi selesai</p>
-              <p className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums">
+            <div className="min-w-0 bg-white dark:bg-[#15171C] p-3.5 sm:px-5 sm:py-4 space-y-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Transaksi selesai</p>
+              <p className="text-base sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums truncate">
                 {stats.count}
                 <span className="text-xs font-sans font-normal text-slate-500 dark:text-zinc-400 ml-1">nota</span>
               </p>
-              <p className="text-xs text-emerald-700 dark:text-emerald-400">Tercatat otomatis</p>
+              <p className="text-[11px] sm:text-xs text-emerald-700 dark:text-emerald-400 truncate">Tercatat otomatis</p>
             </div>
 
-            <div className="p-4 sm:px-5 space-y-1">
-              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Rata-rata per nota</p>
-              <p className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums">
+            <div className="min-w-0 bg-white dark:bg-[#15171C] p-3.5 sm:px-5 sm:py-4 space-y-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Rata-rata per nota</p>
+              <p className="text-base sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums truncate">
                 {formatCurrency(Math.round(stats.aov))}
               </p>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">Average order value</p>
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 truncate">Average order value</p>
             </div>
 
-            <div className="p-4 sm:px-5 space-y-1 border-l border-slate-200 dark:border-zinc-800 lg:border-l-0">
-              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Metode terbanyak</p>
-              <p className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white truncate">
+            <div className="min-w-0 bg-white dark:bg-[#15171C] p-3.5 sm:px-5 sm:py-4 space-y-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Metode terbanyak</p>
+              <p className="text-base sm:text-xl font-semibold text-slate-900 dark:text-white truncate">
                 {stats.topMethod}
               </p>
-              <p className="text-xs text-slate-500 dark:text-zinc-400 font-mono tabular-nums">
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 font-mono tabular-nums truncate">
                 {stats.topMethodCount} transaksi
               </p>
             </div>
@@ -632,7 +632,7 @@ Terima kasih atas kunjungan Anda!`;
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 {/* Date Range Inputs */}
-                <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
+                <div className="flex flex-1 sm:flex-none min-w-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
                   <Calendar className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                   <label htmlFor="filter-start-date" className="text-slate-500 whitespace-nowrap cursor-pointer">
                     Mulai
@@ -643,14 +643,14 @@ Terima kasih atas kunjungan Anda!`;
                     value={startDate}
                     max={endDate || undefined}
                     onChange={(e) => handleStartDateChange(e.target.value)}
-                    className="text-xs font-medium text-slate-900 bg-transparent focus:outline-hidden cursor-pointer font-mono"
+                    className="w-full min-w-0 text-xs font-medium text-slate-900 bg-transparent focus:outline-hidden cursor-pointer font-mono"
                     title="Pilih Tanggal Mulai"
                   />
                 </div>
 
                 <span className="text-slate-300 text-xs hidden sm:inline">–</span>
 
-                <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
+                <div className="flex flex-1 sm:flex-none min-w-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5">
                   <label htmlFor="filter-end-date" className="text-slate-500 whitespace-nowrap cursor-pointer">
                     Akhir
                   </label>
@@ -660,7 +660,7 @@ Terima kasih atas kunjungan Anda!`;
                     value={endDate}
                     min={startDate || undefined}
                     onChange={(e) => handleEndDateChange(e.target.value)}
-                    className="text-xs font-medium text-slate-900 bg-transparent focus:outline-hidden cursor-pointer font-mono"
+                    className="w-full min-w-0 text-xs font-medium text-slate-900 bg-transparent focus:outline-hidden cursor-pointer font-mono"
                     title="Pilih Tanggal Akhir"
                   />
                 </div>
@@ -1007,21 +1007,21 @@ Terima kasih atas kunjungan Anda!`;
             </div>
 
             {/* Metadata Strip */}
-            <div className="grid grid-cols-3 gap-3 py-3 border-b border-slate-100 text-xs">
-              <div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 py-3 border-b border-slate-100 text-xs">
+              <div className="min-w-0">
                 <span className="text-slate-500 block">Kasir</span>
-                <span className="font-medium text-slate-900">
+                <span className="font-medium text-slate-900 truncate block">
                   {detailTransaction.cashierName || storeProfile.owner}
                 </span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-slate-500 block">Metode bayar</span>
-                <span className="inline-flex items-center gap-1 font-medium text-slate-900">
+                <span className="inline-flex items-center gap-1 font-medium text-slate-900 max-w-full">
                   {getPaymentIcon(detailTransaction.paymentMethod)}
-                  <span>{detailTransaction.paymentMethod}</span>
+                  <span className="truncate">{detailTransaction.paymentMethod}</span>
                 </span>
               </div>
-              <div>
+              <div className="col-span-2 sm:col-span-1 min-w-0">
                 <span className="text-slate-500 block">Status</span>
                 <span
                   className={`inline-block font-semibold ${
@@ -1161,10 +1161,16 @@ Terima kasih atas kunjungan Anda!`;
                   <span className="font-mono text-slate-900">{detailTransaction.cardLastDigits}</span>
                 </div>
               )}
+              {detailTransaction.paymentMethod === 'QRIS' && detailTransaction.qrisRefNumber && (
+                <div className="flex justify-between text-[11px] text-slate-500">
+                  <span>Ref QRIS</span>
+                  <span className="font-mono text-slate-900">{detailTransaction.qrisRefNumber}</span>
+                </div>
+              )}
             </div>
 
             {/* Modal Bottom Actions */}
-            <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-100">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-2 border-t border-slate-100">
               <button
                 onClick={() => {
                   reprintReceipt(detailTransaction);

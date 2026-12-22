@@ -36,7 +36,7 @@ export const BottomNav: React.FC = () => {
       <nav
         id="mobile-bottom-nav"
         aria-label="Navigasi utama"
-        className="pointer-events-auto relative mx-auto flex h-[60px] max-w-md sm:max-w-lg items-center justify-around rounded-2xl border border-white/85 bg-white/85 px-1 sm:px-2 backdrop-blur-xl shadow-[0_14px_38px_-14px_rgba(15,23,42,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] dark:border-white/[0.1] dark:bg-[#14161B]/92 dark:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)]"
+        className="pointer-events-auto relative mx-auto flex h-[60px] max-w-md sm:max-w-lg items-center justify-around rounded-2xl border border-slate-200/85 bg-white/95 px-1 sm:px-2 backdrop-blur-xl shadow-[0_14px_36px_-14px_rgba(15,23,42,0.16)] dark:border-white/[0.1] dark:bg-[#14161B]/94 dark:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)]"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -51,7 +51,7 @@ export const BottomNav: React.FC = () => {
               whileTap={{ scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 520, damping: 26 }}
               aria-current={isActive ? 'page' : undefined}
-              className="relative flex flex-1 flex-col items-center justify-end h-full pb-1.5 min-h-[44px] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-xl"
+              className="relative flex flex-1 flex-col items-center justify-end h-full pb-1.5 min-h-[44px] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-orange-500 rounded-xl"
             >
               {/* Lifted Spring Indicator & Icon Container */}
               <motion.div
@@ -79,7 +79,7 @@ export const BottomNav: React.FC = () => {
                       damping: 28,
                       mass: 0.9,
                     }}
-                    className="absolute inset-0 rounded-2xl border-4 border-[#F1EDE7] dark:border-[#0B0C0F] bg-gradient-to-br from-orange-500 to-orange-600 shadow-[0_10px_22px_-6px_rgba(234,88,12,0.58),inset_0_1px_0_rgba(255,255,255,0.34)] -m-1"
+                    className="absolute inset-0 rounded-2xl border-4 border-[#F6F7F9] dark:border-[#0B0C0F] bg-slate-900 dark:bg-orange-500 shadow-[0_10px_22px_-8px_rgba(15,23,42,0.34)] dark:shadow-[0_10px_22px_-6px_rgba(234,88,12,0.52)] -m-1"
                   />
                 )}
 
@@ -87,7 +87,7 @@ export const BottomNav: React.FC = () => {
                   className={`relative z-10 h-5 w-5 transition-colors duration-200 ${
                     isActive
                       ? 'text-white stroke-[2.2px]'
-                      : 'text-slate-600 dark:text-zinc-300 stroke-[1.8px]'
+                      : 'text-slate-500 dark:text-zinc-400 stroke-[1.8px]'
                   }`}
                 />
 
@@ -101,7 +101,7 @@ export const BottomNav: React.FC = () => {
                       exit={{ scale: 0.4, opacity: 0 }}
                       transition={{ type: 'spring', stiffness: 520, damping: 22 }}
                       className={`absolute z-20 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white tabular-nums shadow-sm ${
-                        isActive ? '-top-1.5 -right-1.5 ring-2 ring-[#EFF2F7] dark:ring-[#0B0C0F]' : 'top-0.5 right-0.5'
+                        isActive ? '-top-1.5 -right-1.5 ring-2 ring-[#F6F7F9] dark:ring-[#0B0C0F]' : 'top-0.5 right-0.5'
                       }`}
                     >
                       {item.badgeCount}
@@ -124,8 +124,8 @@ export const BottomNav: React.FC = () => {
                 }}
                 className={`text-[10.5px] sm:text-[11px] leading-none whitespace-nowrap transition-colors duration-200 -mt-1.5 ${
                   isActive
-                    ? 'font-semibold text-orange-700 dark:text-orange-300'
-                    : 'font-medium text-slate-600 dark:text-zinc-300'
+                    ? 'font-semibold text-slate-900 dark:text-orange-300'
+                    : 'font-medium text-slate-500 dark:text-zinc-400'
                 }`}
               >
                 {item.label}

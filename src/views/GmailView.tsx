@@ -352,7 +352,7 @@ export const GmailView: React.FC = () => {
                   setComposeBody('');
                   setIsComposeOpen(true);
                 }}
-                className="flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-800 whitespace-nowrap cursor-pointer"
+                className="flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-orange-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-600 dark:hover:bg-orange-400 whitespace-nowrap cursor-pointer transition-colors"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>Tulis email</span>
@@ -957,10 +957,9 @@ export const GmailView: React.FC = () => {
                   />
                 ) : (
                   <div className="max-h-56 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-3">
-                    <div
-                      className="rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-700"
-                      dangerouslySetInnerHTML={{ __html: composeBody }}
-                    />
+                    <div className="rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-700 whitespace-pre-wrap break-words">
+                      {composeBody || 'Pratinjau pesan masih kosong.'}
+                    </div>
                   </div>
                 )}
               </div>

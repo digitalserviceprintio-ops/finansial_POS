@@ -63,18 +63,36 @@ interface SuperAdminViewProps {
 export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin }) => {
   const { formatCurrency, showToast } = useApp();
 
-  // Super Admin Auth State
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return sessionStorage.getItem('fpro_superadmin_session') === 'true';
-  });
+  // Super Admin Auth State (server-verified Bearer token kept strictly in memory)
+  const [adminToken, setAdminToken] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [adminConfigState, setAdminConfigState] = useState<'loading' | 'needs_setup' | 'ready'>('loading');
   const [masterPassword, setMasterPassword] = useState('');
+  const [confirmSetupPin, setConfirmSetupPin] = useState('');
+  const [isSubmittingAuth, setIsSubmittingAuth] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [sessionTimeLeft, setSessionTimeLeft] = useState(1800); // 30 minutes timeout
 
-  // Active Sub-Tab
+  useEffect(() => {
+    let active = true;
+    fetch('/api/superadmin/status')
+      .then((res) => res.json())
+      .then((data) => {
+        if (!active) return;
+        setAdminConfigState(data.configured ? 'ready' : 'needs_setup');
+      })
+      .catch(() => {
+        if (active) setAdminConfigState('ready');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Active Sub-Tab (Full Version: license management removed)
   const [adminTab, setAdminTab] = useState<
     'overview' | 'licenses' | 'generator' | 'tenants' | 'mass_backup' | 'audit_logs' | 'security'
-  >('overview');
+  >('tenants');
 
   // Master Licenses State
   const [licenses, setLicenses] = useState<AppLicense[]>(() => {
@@ -211,32 +229,79 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
     }
   }, [adminTab]);
 
-  const handleAdminLogin = (e: React.FormEvent) => {
+  const handleAdminLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Default PIN: admin888 or finansialpro2026 or superadmin
-    if (masterPassword === 'admin888' || masterPassword === 'finansialpro2026' || masterPassword === 'superadmin') {
+    setLoginError('');
+    const pin = masterPassword.trim();
+
+    if (adminConfigState === 'needs_setup') {
+      if (pin.length < 8) {
+        setLoginError('Master PIN baru minimal 8 karakter.');
+        return;
+      }
+      if (pin !== confirmSetupPin.trim()) {
+        setLoginError('Konfirmasi Master PIN tidak cocok.');
+        return;
+      }
+    } else if (!pin) {
+      setLoginError('Master PIN wajib diisi.');
+      return;
+    }
+
+    setIsSubmittingAuth(true);
+    try {
+      const endpoint =
+        adminConfigState === 'needs_setup' ? '/api/superadmin/setup' : '/api/superadmin/login';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin }),
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.success || !data.token) {
+        if (data.needsSetup) setAdminConfigState('needs_setup');
+        setLoginError(data.error || 'PIN Kunci Master Super Admin tidak valid!');
+        showToast(data.error || 'Gagal masuk: PIN Kunci Master salah.', 'error');
+        return;
+      }
+
+      setAdminToken(data.token);
       setIsAuthenticated(true);
-      sessionStorage.setItem('fpro_superadmin_session', 'true');
-      setLoginError('');
-      
-      // Audit log
+      setAdminConfigState('ready');
+      setSessionTimeLeft(1800);
+      setMasterPassword('');
+      setConfirmSetupPin('');
+
       AuditLogger.log({
         category: 'AUTH',
         action: 'SUPERADMIN_LOGIN',
         actionLabel: 'Super Admin Berhasil Masuk',
         actor: 'Super Admin Console',
-        details: 'Autentikasi PIN Master diverifikasi. Sesi aktif selama 30 menit.',
+        details: 'Autentikasi PIN Master diverifikasi di server. Sesi aktif selama 30 menit.',
       });
       setAuditLogs(AuditLogger.getLogs());
 
-      showToast('Autentikasi Super Admin Berhasil! Sesi aktif 30 menit.', 'success');
-    } else {
-      setLoginError('PIN Kunci Master Super Admin tidak valid!');
-      showToast('Gagal masuk: PIN Kunci Master salah.', 'error');
+      showToast(
+        data.message || 'Autentikasi Super Admin berhasil! Sesi aktif 30 menit.',
+        'success'
+      );
+    } catch {
+      setLoginError('Gagal menghubungi server autentikasi Super Admin.');
+      showToast('Gagal menghubungi server autentikasi.', 'error');
+    } finally {
+      setIsSubmittingAuth(false);
     }
   };
 
   const handleAdminLogout = () => {
+    if (adminToken) {
+      fetch('/api/superadmin/logout', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adminToken}` },
+      }).catch(() => {});
+    }
+
     AuditLogger.log({
       category: 'AUTH',
       action: 'SUPERADMIN_LOGOUT',
@@ -246,9 +311,10 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
     });
     setAuditLogs(AuditLogger.getLogs());
 
+    setAdminToken(null);
     setIsAuthenticated(false);
-    sessionStorage.removeItem('fpro_superadmin_session');
     setMasterPassword('');
+    setConfirmSetupPin('');
     showToast('Sesi Super Admin telah ditutup dengan aman.', 'info');
   };
 
@@ -347,7 +413,8 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       notes: genNotes.trim() || `Lisensi ${genTier} Resmi`,
     });
 
-    // Log Audit Event
+    // Log Audit Event (without exposing raw serial key or personal customer details)
+    const maskedSerial = newLic.licenseKey ? `****${newLic.licenseKey.slice(-4)}` : '****';
     AuditLogger.log({
       category: 'LICENSE',
       action: 'LICENSE_GENERATED',
@@ -355,9 +422,8 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       actor: 'Super Admin',
       targetId: newLic.id,
       targetName: newLic.businessName,
-      details: `Menerbitkan lisensi ${newLic.tier} (${newLic.licenseKey}) seharga ${formatCurrency(newLic.price)} untuk ${newLic.clientName}.`,
+      details: `Menerbitkan lisensi ${newLic.tier} (${maskedSerial}) seharga ${formatCurrency(newLic.price)}.`,
       metadata: {
-        serial: newLic.licenseKey,
         tier: newLic.tier,
         price: newLic.price,
         duration: genDuration === null ? 'Lifetime' : `${genDuration} Hari`,
@@ -398,7 +464,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
         actor: 'Super Admin',
         targetId: priceEditLicense.id,
         targetName: priceEditLicense.businessName,
-        details: `Mengubah harga lisensi ${priceEditLicense.licenseKey} (${priceEditLicense.businessName}) dari ${formatCurrency(oldPrice)} menjadi ${formatCurrency(newLicensePrice)}.`,
+        details: `Mengubah harga lisensi ${priceEditLicense.licenseKey ? `****${priceEditLicense.licenseKey.slice(-4)}` : priceEditLicense.id} (${priceEditLicense.businessName}) dari ${formatCurrency(oldPrice)} menjadi ${formatCurrency(newLicensePrice)}.`,
         metadata: {
           licenseId: priceEditLicense.id,
           oldPrice,
@@ -460,7 +526,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       actor: 'Super Admin',
       targetId: id,
       targetName: targetLic?.businessName || id,
-      details: `Mengubah status lisensi ${targetLic?.licenseKey || id} (${targetLic?.businessName}) menjadi ${newStatus}.`,
+      details: `Mengubah status lisensi ${targetLic?.licenseKey ? `****${targetLic.licenseKey.slice(-4)}` : id} (${targetLic?.businessName}) menjadi ${newStatus}.`,
       metadata: {
         licenseId: id,
         previousStatus: currentStatus,
@@ -491,7 +557,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       actor: 'Super Admin',
       targetId: id,
       targetName: targetLic?.businessName || id,
-      details: `Memperpanjang masa aktif lisensi ${targetLic?.licenseKey || id} (${targetLic?.businessName}): ${daysToAdd === null ? 'Menjadi Seumur Hidup (Lifetime)' : `+${daysToAdd} Hari`}.`,
+      details: `Memperpanjang masa aktif lisensi ${targetLic?.licenseKey ? `****${targetLic.licenseKey.slice(-4)}` : id} (${targetLic?.businessName}): ${daysToAdd === null ? 'Menjadi Seumur Hidup (Lifetime)' : `+${daysToAdd} Hari`}.`,
       metadata: {
         licenseId: id,
         daysAdded: daysToAdd,
@@ -581,11 +647,10 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       actionLabel: 'Pembuatan PIN Pemulihan Klien',
       actor: 'Super Admin',
       targetId: user.id,
-      targetName: user.fullName,
-      details: `Membuat PIN pemulihan sementara (${tempPin}) untuk klien ${user.fullName} (${user.email}).`,
+      targetName: user.businessName || 'Akun Klien',
+      details: `Membuat PIN pemulihan sementara untuk akun ${user.id} (nilai PIN dan email disembunyikan demi keamanan).`,
       metadata: {
         userId: user.id,
-        userEmail: user.email,
       },
     });
     setAuditLogs(AuditLogger.getLogs());
@@ -682,40 +747,79 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               Panel Admin DelPOS
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Kelola lisensi dan akun toko terdaftar
+              Kelola akun toko, backup massal, dan keamanan
             </p>
           </div>
 
           <form onSubmit={handleAdminLogin} className="space-y-4">
+            {adminConfigState === 'needs_setup' && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                <p className="font-semibold">Pengaturan awal Super Admin</p>
+                <p className="mt-0.5 text-amber-800">
+                  Belum ada Master PIN di server. Buat PIN minimal 8 karakter untuk mengaktifkan akses admin.
+                </p>
+              </div>
+            )}
+
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
-                Master Security PIN
+                {adminConfigState === 'needs_setup' ? 'Buat Master Security PIN' : 'Master Security PIN'}
               </label>
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
                 <input
                   type="password"
-                  placeholder="Masukkan Master PIN (default: admin888)"
+                  placeholder={
+                    adminConfigState === 'needs_setup'
+                      ? 'Minimal 8 karakter'
+                      : 'Masukkan Master PIN'
+                  }
                   value={masterPassword}
                   onChange={(e) => setMasterPassword(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-3 pl-11 pr-4 text-sm font-medium text-slate-900 placeholder-slate-400 transition-all focus:border-orange-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-600/10"
                   autoFocus
                 />
               </div>
-              {loginError && (
-                <p className="text-xs font-semibold text-rose-600 mt-2 flex items-center gap-1.5">
-                  <AlertTriangle className="h-4 w-4 shrink-0" />
-                  <span>{loginError}</span>
-                </p>
-              )}
             </div>
+
+            {adminConfigState === 'needs_setup' && (
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+                  Konfirmasi Master PIN
+                </label>
+                <div className="relative">
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+                  <input
+                    type="password"
+                    placeholder="Ulangi Master PIN baru"
+                    value={confirmSetupPin}
+                    onChange={(e) => setConfirmSetupPin(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-3 pl-11 pr-4 text-sm font-medium text-slate-900 placeholder-slate-400 transition-all focus:border-orange-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-600/10"
+                  />
+                </div>
+              </div>
+            )}
+
+            {loginError && (
+              <p className="text-xs font-semibold text-rose-600 flex items-center gap-1.5">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+                <span>{loginError}</span>
+              </p>
+            )}
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-orange-600 py-3 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-700 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+              disabled={isSubmittingAuth || adminConfigState === 'loading'}
+              className="w-full rounded-xl bg-orange-600 py-3 px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-700 active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <Unlock className="h-4 w-4" />
-              <span>Buka Portal Super Admin</span>
+              <span>
+                {isSubmittingAuth
+                  ? 'Memverifikasi...'
+                  : adminConfigState === 'needs_setup'
+                    ? 'Simpan & Buka Portal Admin'
+                    : 'Buka Portal Super Admin'}
+              </span>
             </button>
           </form>
 
@@ -739,43 +843,44 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col font-sans">
       {/* Top Super Admin Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200/90 shadow-xs px-4 sm:px-6 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-orange-600 text-white flex items-center justify-center shadow-xs">
-            <Shield className="h-5 w-5" />
+      <header className="sticky top-0 z-40 bg-white border-b border-slate-200/90 shadow-xs px-3 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-orange-600 text-white flex items-center justify-center shadow-xs shrink-0">
+            <Shield className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <h1 className="text-sm sm:text-lg font-bold tracking-tight text-slate-900 truncate">
                 Super Admin Center
               </h1>
-              <span className="bg-orange-50 border border-orange-200/70 text-orange-700 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              <span className="hidden sm:inline-flex shrink-0 bg-orange-50 border border-orange-200/70 text-orange-700 text-[10px] font-bold px-2 py-0.5 rounded-full">
                 FLEET & AUDIT PRO
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 font-medium hidden sm:block">
-              Manajemen Lisensi, Audit Trail, Backup Massal & Harga Multi-Tenant
+            <p className="text-[11px] text-slate-500 font-medium hidden sm:block truncate">
+              Kelola Klien Toko, Backup Massal, Audit Log & Keamanan
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden md:flex items-center gap-1.5 bg-slate-100/90 text-slate-700 text-xs px-3 py-1.5 rounded-full border border-slate-200 font-medium">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="hidden md:flex items-center gap-1.5 bg-slate-100/90 text-slate-700 text-xs px-3 py-1.5 rounded-full border border-slate-200 font-medium whitespace-nowrap">
             <Clock className="h-3.5 w-3.5 text-orange-600" />
             <span>Sesi: {Math.floor(sessionTimeLeft / 60)}m {sessionTimeLeft % 60}s</span>
           </div>
 
           <button
             onClick={onExitSuperAdmin}
-            className="rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-3.5 py-1.5 text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5"
+            className="rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
-            <span>Buka Kasir POS</span>
+            <span className="hidden sm:inline">Buka Kasir POS</span>
+            <span className="sm:hidden">POS</span>
             <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
           </button>
 
           <button
             onClick={handleAdminLogout}
-            className="rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3.5 py-1.5 text-xs font-semibold transition-all flex items-center gap-1.5"
+            className="rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             title="Keluar dari Super Admin"
           >
             <LogOut className="h-3.5 w-3.5" />
@@ -785,15 +890,12 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       </header>
 
       {/* Main Body with Sub-Tabs Navigation */}
-      <div className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
+      <div className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-5 sm:space-y-6">
         {/* Navigation Tabs */}
-        <div className="bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-1 overflow-x-auto">
+        <div className="bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar">
           {[
-            { id: 'overview', label: 'Ringkasan Fleet', icon: TrendingUp },
-            { id: 'licenses', label: 'Daftar Lisensi', icon: Key, badge: licenses.length },
-            { id: 'generator', label: 'Terbitkan Lisensi', icon: PlusCircle },
-            { id: 'mass_backup', label: 'Master Backup Massal', icon: Database, highlight: true },
             { id: 'tenants', label: 'Kelola Klien Toko', icon: Building, badge: registeredClients.length },
+            { id: 'mass_backup', label: 'Master Backup Massal', icon: Database, highlight: true },
             { id: 'audit_logs', label: 'Audit Log & Keamanan', icon: Activity, badge: auditLogs.length },
             { id: 'security', label: 'Protokol Sandi', icon: ShieldCheck },
           ].map((tab) => {
@@ -1973,7 +2075,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   <span>Protokol Keamanan Master PIN Super Admin</span>
                 </p>
                 <p className="text-orange-800/80 text-[11px] leading-relaxed">
-                  PIN Master default: <code className="font-mono bg-white px-1.5 py-0.5 rounded text-orange-700 font-bold border border-orange-200">admin888</code>. Sesi aktif dilindungi dengan auto-logout timeout 30 menit.
+                  Jaga kerahasiaan Master PIN dan jangan dibagikan kepada pihak lain. Sesi aktif dilindungi dengan auto-logout timeout 30 menit.
                 </p>
               </div>
             </div>

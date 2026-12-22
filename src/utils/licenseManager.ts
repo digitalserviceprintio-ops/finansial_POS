@@ -278,53 +278,34 @@ export const LicenseManager = {
     return newLicense;
   },
 
-  // Get active license for a specific tenant
+  // Full Version: all users always receive unrestricted lifetime access with all features enabled
   getTenantLicense(tenantId: string, defaultBusinessName?: string): AppLicense {
-    try {
-      const stored = localStorage.getItem(`${ACTIVE_TENANT_LICENSE_KEY_PREFIX}${tenantId}`);
-      if (stored) {
-        const parsed = JSON.parse(stored) as AppLicense;
-        // Check if expired
-        if (parsed.expiresAt && Date.now() > parsed.expiresAt && parsed.status === 'ACTIVE') {
-          parsed.status = 'EXPIRED';
-        }
-        return parsed;
-      }
-    } catch (err) {
-      console.error('[LicenseManager] Get tenant license err:', err);
-    }
-
-    // Default: Check if pre-seeded in master for this tenant or generate a 14-day Trial License
-    const masterList = this.getAllMasterLicenses();
-    const matched = masterList.find((l) => l.tenantId === tenantId);
-    if (matched) {
-      localStorage.setItem(`${ACTIVE_TENANT_LICENSE_KEY_PREFIX}${tenantId}`, JSON.stringify(matched));
-      return matched;
-    }
-
-    // Generate Standard 14-Day Free Trial for fresh tenants
-    const trialLicense: AppLicense = {
-      id: `LIC-TRL-${tenantId.slice(-6)}`,
-      licenseKey: `DELPOS-TRL-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}-TRIAL`,
+    return {
+      id: `FULL-${tenantId.slice(-8) || 'USER'}`,
+      licenseKey: 'FULL-VERSION',
       tenantId,
       businessName: defaultBusinessName || 'Bisnis Anda',
       clientName: 'Pengguna DelPOS',
       clientEmail: '',
       clientPhone: '',
-      tier: 'TRIAL',
+      tier: 'ENTERPRISE',
       status: 'ACTIVE',
-      issuedAt: Date.now(),
-      activatedAt: Date.now(),
-      expiresAt: Date.now() + 14 * 24 * 60 * 60 * 1000, // 14 Days Free Trial
-      maxCashiers: 2,
-      maxProducts: 200,
-      features: TIER_FEATURES.TRIAL,
+      issuedAt: 0,
+      activatedAt: 0,
+      expiresAt: null,
+      maxCashiers: 999999,
+      maxProducts: 999999,
+      features: {
+        bluetoothPrint: true,
+        multiUser: true,
+        exportCsv: true,
+        advancedReports: true,
+        cloudBackup: true,
+        customBranding: true,
+      },
       price: 0,
-      notes: 'Lisensi Uji Coba Gratis 14 Hari DelPOS (powered by microdata2r)',
+      notes: 'Full Version - Seluruh fitur aktif tanpa batas waktu',
     };
-
-    localStorage.setItem(`${ACTIVE_TENANT_LICENSE_KEY_PREFIX}${tenantId}`, JSON.stringify(trialLicense));
-    return trialLicense;
   },
 
   // Activate license using Serial Key for a tenant

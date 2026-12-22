@@ -31,6 +31,7 @@ import {
   AlertCircle,
   Landmark,
   FileSpreadsheet,
+  QrCode,
 } from 'lucide-react';
 import { BrandLottieLoader } from '../components/brand/BrandLottieLoader';
 import { useApp } from '../context/AppContext';
@@ -43,7 +44,8 @@ import { BluetoothPrinterModal } from '../components/modals/BluetoothPrinterModa
 import { soundManager, requestNativeNotificationPermission, sendBrowserNotification } from '../utils/soundAlert';
 import { DEFAULT_AVATAR_PRESETS, processAvatarImageFile } from '../utils/avatarUtils';
 import { StoreBankAccountSettings } from '../components/settings/StoreBankAccountSettings';
-import { StoreBankAccount } from '../types';
+import { StoreQrisSettings } from '../components/settings/StoreQrisSettings';
+import { StoreBankAccount, StoreQrisConfig } from '../types';
 
 export const SettingsView: React.FC = () => {
   const {
@@ -125,6 +127,37 @@ export const SettingsView: React.FC = () => {
     setBankAccounts(updatedAccounts);
     updateStoreProfile({
       bankAccounts: updatedAccounts,
+    });
+  };
+
+  const [qrisConfig, setQrisConfig] = useState<StoreQrisConfig>(() => ({
+    enabled: storeProfile.qrisConfig?.enabled ?? true,
+    merchantName: storeProfile.qrisConfig?.merchantName || storeProfile.name,
+    nmid: storeProfile.qrisConfig?.nmid || '',
+    issuerName: storeProfile.qrisConfig?.issuerName || '',
+    imageUrl: storeProfile.qrisConfig?.imageUrl,
+    instructions: storeProfile.qrisConfig?.instructions || '',
+    autoZoomOnSelect: storeProfile.qrisConfig?.autoZoomOnSelect ?? true,
+  }));
+
+  useEffect(() => {
+    if (storeProfile.qrisConfig) {
+      setQrisConfig({
+        enabled: storeProfile.qrisConfig.enabled,
+        merchantName: storeProfile.qrisConfig.merchantName || storeProfile.name,
+        nmid: storeProfile.qrisConfig.nmid || '',
+        issuerName: storeProfile.qrisConfig.issuerName || '',
+        imageUrl: storeProfile.qrisConfig.imageUrl,
+        instructions: storeProfile.qrisConfig.instructions || '',
+        autoZoomOnSelect: storeProfile.qrisConfig.autoZoomOnSelect ?? true,
+      });
+    }
+  }, [storeProfile.qrisConfig, storeProfile.name]);
+
+  const handleQrisConfigChange = (updated: StoreQrisConfig) => {
+    setQrisConfig(updated);
+    updateStoreProfile({
+      qrisConfig: updated,
     });
   };
 
@@ -238,6 +271,7 @@ export const SettingsView: React.FC = () => {
       taxRate: formData.taxRate / 100,
       avatarUrl: formData.avatarUrl,
       bankAccounts,
+      qrisConfig,
     });
     setCashierName(currentCashier);
     showToast('Pengaturan toko dan kasir sudah disimpan.', 'success');
@@ -265,7 +299,7 @@ export const SettingsView: React.FC = () => {
       </div>
 
       {/* Quick Jump Links */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 text-xs">
         <a
           href="#settings-store-identity"
           className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-orange-300 dark:hover:border-orange-500/60 hover:text-orange-700 dark:hover:text-orange-300 whitespace-nowrap shrink-0"
@@ -279,6 +313,13 @@ export const SettingsView: React.FC = () => {
         >
           <Landmark className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
           <span>Rekening bank ({bankAccounts.length})</span>
+        </a>
+        <a
+          href="#settings-qris-payment"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] px-3 py-1.5 font-medium text-slate-800 dark:text-zinc-200 hover:border-orange-300 dark:hover:border-orange-500/60 hover:text-orange-700 dark:hover:text-orange-300 whitespace-nowrap shrink-0"
+        >
+          <QrCode className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
+          <span>QRIS pembayaran</span>
         </a>
         <a
           href="#settings-cashier-tax"
@@ -729,6 +770,14 @@ export const SettingsView: React.FC = () => {
           showToast={showToast}
         />
 
+        {/* QRIS Payment Configuration */}
+        <StoreQrisSettings
+          qrisConfig={qrisConfig}
+          onChange={handleQrisConfigChange}
+          storeName={formData.name}
+          showToast={showToast}
+        />
+
         {/* Cashier & Tax */}
         <div id="settings-cashier-tax" className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
@@ -1109,7 +1158,7 @@ export const SettingsView: React.FC = () => {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="flex items-center gap-2 rounded-lg bg-orange-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-800 whitespace-nowrap cursor-pointer"
+            className="flex items-center gap-2 rounded-lg bg-slate-900 dark:bg-orange-500 px-5 py-2.5 text-xs font-semibold text-white hover:bg-orange-600 dark:hover:bg-orange-400 whitespace-nowrap cursor-pointer transition-colors"
           >
             <Save className="h-4 w-4" />
             <span>Simpan pengaturan</span>

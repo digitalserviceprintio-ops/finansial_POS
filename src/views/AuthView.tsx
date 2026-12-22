@@ -46,10 +46,12 @@ export const AuthView: React.FC = () => {
     resendWhatsAppOtp,
     verifyOtpCode,
     loginWithCredentials,
+    loginWithGoogle,
     sendPasswordResetLink,
     resetUserPassword,
     showToast,
   } = useApp();
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   const [mode, setMode] = useState<'register' | 'verify' | 'login' | 'forgot_password' | 'reset_password'>('login');
   const [displayedMode, setDisplayedMode] = useState<'register' | 'verify' | 'login' | 'forgot_password' | 'reset_password'>('login');
@@ -1010,6 +1012,42 @@ export const AuthView: React.FC = () => {
                       </>
                     )}
                   </MagneticButton>
+
+                  <div className="relative py-1">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-slate-200/80 dark:border-white/10" />
+                    </div>
+                    <div className="relative flex justify-center text-[11px]">
+                      <span className="bg-white/80 dark:bg-zinc-900/80 px-2.5 text-slate-400 dark:text-zinc-500">
+                        atau sinkronisasi cloud
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={isGoogleLoading || isSubmittingLogin}
+                    onClick={async () => {
+                      setErrorMessage('');
+                      setIsGoogleLoading(true);
+                      const res = await loginWithGoogle();
+                      setIsGoogleLoading(false);
+                      if (res.success) {
+                        showToast(res.message, 'success');
+                      } else if (res.message) {
+                        setErrorMessage(res.message);
+                      }
+                    }}
+                    className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-white/5 py-2.5 px-4 text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-zinc-100 hover:bg-orange-50/60 dark:hover:bg-white/10 hover:border-orange-300 dark:hover:border-orange-500/40 transition-all cursor-pointer disabled:opacity-60"
+                  >
+                    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.95 2.31-2.02 3.02l3.27 2.54c1.9-1.76 3-4.35 3-7.43 0-.72-.06-1.41-.19-2.03H12z" />
+                      <path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.44l-3.27-2.54c-.9.6-2.06.96-3.35.96-2.58 0-4.76-1.74-5.54-4.08H3.08v2.62A10 10 0 0 0 12 22z" />
+                      <path fill="#FBBC05" d="M6.46 13.9a5.98 5.98 0 0 1 0-3.8V7.48H3.08a10 10 0 0 0 0 9.04l3.38-2.62z" />
+                      <path fill="#4285F4" d="M12 6.02c1.47 0 2.79.5 3.83 1.5l2.87-2.87C16.95 3 14.7 2 12 2A10 10 0 0 0 3.08 7.48l3.38 2.62C7.24 7.76 9.42 6.02 12 6.02z" />
+                    </svg>
+                    <span>{isGoogleLoading ? 'Menghubungkan Google...' : 'Masuk dengan Google'}</span>
+                  </button>
                 </motion.form>
               )}
 

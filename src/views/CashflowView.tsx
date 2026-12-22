@@ -127,34 +127,34 @@ export const CashflowView: React.FC<CashflowViewProps> = ({ onOpenAddExpenseModa
         </div>
       </div>
 
-      {/* 3 Metric Strip (Matte Black / Hitam Doff) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 matte-card rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-medium text-zinc-200">Total kas masuk</p>
-          <p className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-emerald-300 mt-1">
+      {/* 3 Metric Strip (Unified White Light / Matte Carbon Dark) */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 matte-card rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-white/10">
+        <div className="min-w-0 p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-zinc-300 truncate">Total kas masuk</p>
+          <p className="text-lg sm:text-xl lg:text-2xl font-semibold font-mono tabular-nums text-emerald-700 dark:text-emerald-300 mt-1 truncate">
             +{formatCurrency(totalCashIn)}
           </p>
-          <p className="text-xs text-zinc-300 mt-0.5 tabular-nums">{completedTrx.length} transaksi penjualan</p>
+          <p className="text-xs text-slate-400 dark:text-zinc-400 mt-0.5 tabular-nums truncate">{completedTrx.length} transaksi penjualan</p>
         </div>
 
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-medium text-zinc-200">Total kas keluar</p>
-          <p className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-rose-300 mt-1">
+        <div className="min-w-0 p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-zinc-300 truncate">Total kas keluar</p>
+          <p className="text-lg sm:text-xl lg:text-2xl font-semibold font-mono tabular-nums text-rose-600 dark:text-rose-300 mt-1 truncate">
             -{formatCurrency(totalCashOut)}
           </p>
-          <p className="text-xs text-zinc-300 mt-0.5 tabular-nums">{expenses.length} catatan beban</p>
+          <p className="text-xs text-slate-400 dark:text-zinc-400 mt-0.5 tabular-nums truncate">{expenses.length} catatan beban</p>
         </div>
 
-        <div className="p-4 sm:p-5">
-          <p className="text-xs font-medium text-zinc-200">Saldo akhir kas</p>
+        <div className="min-w-0 p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-zinc-300 truncate">Saldo akhir kas</p>
           <p
-            className={`text-xl sm:text-2xl font-bold font-mono tabular-nums mt-1 ${
-              netCashBalance >= 0 ? 'text-white' : 'text-rose-300'
+            className={`text-lg sm:text-xl lg:text-2xl font-semibold font-mono tabular-nums mt-1 truncate ${
+              netCashBalance >= 0 ? 'text-slate-900 dark:text-white' : 'text-rose-600 dark:text-rose-300'
             }`}
           >
             {formatCurrency(netCashBalance)}
           </p>
-          <p className={`text-xs font-medium mt-0.5 ${netCashBalance >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+          <p className={`text-xs font-medium mt-0.5 truncate ${netCashBalance >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}`}>
             {netCashBalance >= 0 ? 'Likuiditas aman' : 'Defisit kas'}
           </p>
         </div>

@@ -93,8 +93,9 @@ export const ReceiptModal: React.FC = () => {
       if (trx.bankRefNumber) paymentDetails += `\nRef Transfer  : ${trx.bankRefNumber}`;
     } else if (trx.paymentMethod === 'Kartu Debit') {
       if (trx.cardLastDigits) paymentDetails += `\nRef/Kartu EDC : ${trx.cardLastDigits}`;
-    } else if ((trx.paymentMethod as string) === 'QRIS') {
+    } else if (trx.paymentMethod === 'QRIS') {
       paymentDetails = `\nStatus Bayar  : LUNAS (QRIS/ASPI)`;
+      if (trx.qrisRefNumber) paymentDetails += `\nRef QRIS      : ${trx.qrisRefNumber}`;
     }
 
     const taxPercent = Math.round((Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0) * 100);
@@ -217,6 +218,11 @@ DelPOS • powered by microdata2r system`;
         }
       } else if (trx.paymentMethod === 'Kartu Debit' && trx.cardLastDigits) {
         cashHtml += `<div style="display: flex; justify-content: space-between; margin-top: 3px;"><span>Ref/Kartu EDC</span><span>${escapeHtml(trx.cardLastDigits)}</span></div>`;
+      } else if (trx.paymentMethod === 'QRIS') {
+        cashHtml += `<div style="display: flex; justify-content: space-between; margin-top: 3px;"><span>Status Bayar</span><span>LUNAS (QRIS)</span></div>`;
+        if (trx.qrisRefNumber) {
+          cashHtml += `<div style="display: flex; justify-content: space-between; margin-top: 3px;"><span>Ref QRIS</span><span>${escapeHtml(trx.qrisRefNumber)}</span></div>`;
+        }
       }
 
       const printContent = `
@@ -547,6 +553,12 @@ DelPOS • powered by microdata2r system`;
                 <div className="flex justify-between text-slate-600">
                   <span>Ref / Kartu EDC</span>
                   <span className="font-mono text-[10px]">{trx.cardLastDigits}</span>
+                </div>
+              )}
+              {trx.paymentMethod === 'QRIS' && trx.qrisRefNumber && (
+                <div className="flex justify-between text-slate-600">
+                  <span>Ref QRIS</span>
+                  <span className="font-mono text-[10px]">{trx.qrisRefNumber}</span>
                 </div>
               )}
             </div>

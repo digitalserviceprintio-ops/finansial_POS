@@ -387,7 +387,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
             id="print-pdf-report-btn"
             type="button"
             onClick={() => setIsPdfModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-orange-600 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:bg-orange-500 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-orange-500 px-3 py-2 text-xs font-semibold text-white hover:bg-orange-600 dark:hover:bg-orange-400 transition-colors cursor-pointer whitespace-nowrap"
             title={`Cetak & Unduh Laporan PDF Resmi Periode ${monthLabel}`}
           >
             <FileText className="h-3.5 w-3.5" />
@@ -582,18 +582,18 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
         </div>
 
         {/* 5 Key Metric Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-white/[0.08]">
-          <div className="p-4 flex flex-col justify-between">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-px bg-slate-100 dark:bg-white/[0.08]">
+          <div className="min-w-0 bg-white dark:bg-[#16171C] p-3.5 sm:p-4 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Omzet penjualan</p>
-              <p className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Omzet penjualan</p>
+              <p className="text-base sm:text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1 truncate">
                 {formatCurrency(totalRevenue)}
               </p>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
+            <div className="mt-2 flex items-center justify-between gap-2 text-[11px] tabular-nums">
               <span className="text-slate-500 dark:text-zinc-300">{completedTrx.length} trx</span>
               {momStats && momStats.revDiffPercent !== null && (
-                <span className={`font-medium ${momStats.revDiffPercent >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`}>
+                <span className={`font-medium truncate ${momStats.revDiffPercent >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`}>
                   {momStats.revDiffPercent >= 0 ? '+' : ''}
                   {momStats.revDiffPercent}% MoM
                 </span>
@@ -601,31 +601,31 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
             </div>
           </div>
 
-          <div className="p-4 flex flex-col justify-between">
+          <div className="min-w-0 bg-white dark:bg-[#16171C] p-3.5 sm:p-4 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Beban pokok (HPP)</p>
-              <p className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Beban pokok (HPP)</p>
+              <p className="text-base sm:text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1 truncate">
                 {formatCurrency(totalHPP)}
               </p>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-slate-500 dark:text-zinc-300">Laba kotor</span>
-              <span className="font-mono font-medium text-slate-700 dark:text-zinc-100">{formatCurrency(grossProfit)}</span>
+            <div className="mt-2 flex items-center justify-between gap-2 text-[11px] tabular-nums">
+              <span className="text-slate-500 dark:text-zinc-300 shrink-0">Laba kotor</span>
+              <span className="font-mono font-medium text-slate-700 dark:text-zinc-100 truncate">{formatCurrency(grossProfit)}</span>
             </div>
           </div>
 
-          <div className="p-4 flex flex-col justify-between">
+          <div className="min-w-0 bg-white dark:bg-[#16171C] p-3.5 sm:p-4 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Beban operasional</p>
-              <p className="text-lg font-bold font-mono tabular-nums text-rose-700 dark:text-rose-300 mt-1">
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Beban operasional</p>
+              <p className="text-base sm:text-lg font-bold font-mono tabular-nums text-rose-700 dark:text-rose-300 mt-1 truncate">
                 {formatCurrency(totalCashOut)}
               </p>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
+            <div className="mt-2 flex items-center justify-between gap-2 text-[11px] tabular-nums">
               <span className="text-slate-500 dark:text-zinc-300">{filteredExpenses.length} pos</span>
               {momStats && momStats.expenseDiffPercent !== null && (
                 <span
-                  className={`font-medium ${momStats.expenseDiffPercent <= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}`}
+                  className={`font-medium truncate ${momStats.expenseDiffPercent <= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}`}
                   title="Perubahan pengeluaran dibanding bulan lalu"
                 >
                   {momStats.expenseDiffPercent > 0 ? '+' : ''}
@@ -635,37 +635,37 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
             </div>
           </div>
 
-          <div className="p-4 flex flex-col justify-between">
+          <div className="min-w-0 bg-white dark:bg-[#16171C] p-3.5 sm:p-4 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Laba bersih</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Laba bersih</p>
               <p
-                className={`text-lg font-bold font-mono tabular-nums mt-1 ${
+                className={`text-base sm:text-lg font-bold font-mono tabular-nums mt-1 truncate ${
                   netProfit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                 }`}
               >
                 {formatCurrency(netProfit)}
               </p>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
+            <div className="mt-2 flex items-center justify-between gap-2 text-[11px] tabular-nums">
               <span className="text-slate-500 dark:text-zinc-300">Net margin</span>
               <span className="font-mono font-semibold text-slate-900 dark:text-white">{netMarginPercent}%</span>
             </div>
           </div>
 
-          <div className="p-4 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+          <div className="min-w-0 bg-white dark:bg-[#16171C] p-3.5 sm:p-4 flex flex-col justify-between sm:col-span-2 md:col-span-2 xl:col-span-1">
             <div>
-              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300">Arus kas bersih</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-zinc-300 truncate">Arus kas bersih</p>
               <p
-                className={`text-lg font-bold font-mono tabular-nums mt-1 ${
+                className={`text-base sm:text-lg font-bold font-mono tabular-nums mt-1 truncate ${
                   netCashFlow >= 0 ? 'text-orange-700 dark:text-orange-300' : 'text-rose-700 dark:text-rose-300'
                 }`}
               >
                 {formatCurrency(netCashFlow)}
               </p>
             </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-slate-500 dark:text-zinc-300">Kas masuk</span>
-              <span className="font-mono font-medium text-emerald-700 dark:text-emerald-300">{formatCurrency(totalCashIn)}</span>
+            <div className="mt-2 flex items-center justify-between gap-2 text-[11px] tabular-nums">
+              <span className="text-slate-500 dark:text-zinc-300 shrink-0">Kas masuk</span>
+              <span className="font-mono font-medium text-emerald-700 dark:text-emerald-300 truncate">{formatCurrency(totalCashIn)}</span>
             </div>
           </div>
         </div>
@@ -735,38 +735,38 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
       {/* TAB 1: LAPORAN ARUS KAS (CASH FLOW) */}
       {reportSubTab === 'cashflow' && (
         <div className="space-y-5">
-          {/* Top 3 Summary Strip (Matte Black / Hitam Doff) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 matte-card rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-            <div className="p-4 sm:p-5">
-              <p className="text-xs font-medium text-zinc-200">Kas masuk · {monthLabel}</p>
-              <p className="text-xl font-bold font-mono tabular-nums text-emerald-300 mt-1">
+          {/* Top 3 Summary Strip (Unified White Light / Matte Carbon Dark) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 matte-card rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-white/10">
+            <div className="p-5">
+              <p className="text-xs font-medium text-slate-500 dark:text-zinc-300">Kas masuk · {monthLabel}</p>
+              <p className="text-xl font-semibold font-mono tabular-nums text-emerald-700 dark:text-emerald-300 mt-1">
                 {formatCurrency(totalCashIn)}
               </p>
-              <p className="text-xs text-zinc-300 mt-0.5 tabular-nums">
+              <p className="text-xs text-slate-400 dark:text-zinc-400 mt-0.5 tabular-nums">
                 {completedTrx.length} transaksi selesai
               </p>
             </div>
 
-            <div className="p-4 sm:p-5">
-              <p className="text-xs font-medium text-zinc-200">Kas keluar · {monthLabel}</p>
-              <p className="text-xl font-bold font-mono tabular-nums text-rose-300 mt-1">
+            <div className="p-5">
+              <p className="text-xs font-medium text-slate-500 dark:text-zinc-300">Kas keluar · {monthLabel}</p>
+              <p className="text-xl font-semibold font-mono tabular-nums text-rose-600 dark:text-rose-300 mt-1">
                 {formatCurrency(totalCashOut)}
               </p>
-              <p className="text-xs text-zinc-300 mt-0.5 tabular-nums">
+              <p className="text-xs text-slate-400 dark:text-zinc-400 mt-0.5 tabular-nums">
                 {filteredExpenses.length} catatan pengeluaran
               </p>
             </div>
 
-            <div className="p-4 sm:p-5">
-              <p className="text-xs font-medium text-zinc-200">Arus kas bersih · {monthLabel}</p>
+            <div className="p-5">
+              <p className="text-xs font-medium text-slate-500 dark:text-zinc-300">Arus kas bersih · {monthLabel}</p>
               <p
-                className={`text-xl font-bold font-mono tabular-nums mt-1 ${
-                  netCashFlow >= 0 ? 'text-white' : 'text-rose-300'
+                className={`text-xl font-semibold font-mono tabular-nums mt-1 ${
+                  netCashFlow >= 0 ? 'text-slate-900 dark:text-white' : 'text-rose-600 dark:text-rose-300'
                 }`}
               >
                 {formatCurrency(netCashFlow)}
               </p>
-              <p className={`text-xs mt-0.5 ${netCashFlow >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+              <p className={`text-xs font-medium mt-0.5 ${netCashFlow >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}`}>
                 {netCashFlow >= 0 ? 'Surplus operasional' : 'Defisit operasional'}
               </p>
             </div>
@@ -889,30 +889,30 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
           {/* Top KPI Bar */}
           <div className="rounded-2xl matte-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-zinc-200">
+              <p className="text-xs font-medium text-slate-500 dark:text-zinc-300">
                 Laba bersih · {monthLabel}
               </p>
               <h2
-                className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums tracking-tight mt-1 ${
-                  netProfit >= 0 ? 'text-white' : 'text-rose-300'
+                className={`text-2xl sm:text-3xl font-semibold font-mono tabular-nums tracking-tight mt-1 ${
+                  netProfit >= 0 ? 'text-slate-900 dark:text-white' : 'text-rose-600 dark:text-rose-300'
                 }`}
               >
                 {formatCurrency(netProfit)}
               </h2>
-              <p className="text-xs text-zinc-300 mt-1 tabular-nums">
-                Margin bersih <span className="font-semibold text-white">{netMarginPercent}%</span> dari total omzet periode ini
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 tabular-nums">
+                Margin bersih <span className="font-semibold text-slate-900 dark:text-white">{netMarginPercent}%</span> dari total omzet periode ini
               </p>
             </div>
 
-            <div className="flex items-center gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10 tabular-nums">
+            <div className="flex items-center gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-white/10 tabular-nums">
               <div>
-                <p className="text-xs text-zinc-300">Gross margin</p>
-                <p className="text-lg font-bold font-mono text-white">{grossMarginPercent}%</p>
+                <p className="text-xs text-slate-500 dark:text-zinc-400">Gross margin</p>
+                <p className="text-lg font-semibold font-mono text-slate-900 dark:text-white">{grossMarginPercent}%</p>
               </div>
-              <div className="h-8 w-px bg-white/15" />
+              <div className="h-8 w-px bg-slate-200 dark:bg-white/15" />
               <div>
-                <p className="text-xs text-zinc-300">Net margin</p>
-                <p className={`text-lg font-bold font-mono ${netMarginPercent >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                <p className="text-xs text-slate-500 dark:text-zinc-400">Net margin</p>
+                <p className={`text-lg font-semibold font-mono ${netMarginPercent >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}`}>
                   {netMarginPercent}%
                 </p>
               </div>

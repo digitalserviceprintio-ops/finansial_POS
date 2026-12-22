@@ -448,8 +448,8 @@ DelPOS • powered by microdata2r system`;
 
             {/* REALISTIC THERMAL PAPER CONTAINER */}
             <div
-              className={`relative bg-[#fcfcfb] text-[#111111] shadow-lg transition-all duration-300 ${
-                paperWidth === '58mm' ? 'w-[280px] sm:w-[310px]' : 'w-[320px] sm:w-[380px]'
+              className={`relative bg-[#fcfcfb] text-[#111111] shadow-lg transition-all duration-300 w-full ${
+                paperWidth === '58mm' ? 'max-w-[290px] sm:max-w-[310px]' : 'max-w-[360px] sm:max-w-[380px]'
               }`}
               style={{
                 fontFamily: `'Courier New', Courier, 'Lucida Console', Monaco, monospace`,

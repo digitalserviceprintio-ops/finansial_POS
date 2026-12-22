@@ -36,7 +36,7 @@ import { PwaInstallModal } from './components/modals/PwaInstallModal';
 import { EditProfilePhotoModal } from './components/modals/EditProfilePhotoModal';
 import { AppLockModal } from './components/modals/AppLockModal';
 import { NotificationPopupManager } from './components/NotificationPopupManager';
-import { LicenseExpirationAlert } from './components/LicenseExpirationAlert';
+import { PwaAutoUpdateManager } from './components/PwaAutoUpdateManager';
 import { Footer } from './components/Footer';
 import { useGlobalCardSpotlight } from './components/ui/SpotlightCard';
 import { Product } from './types';
@@ -55,7 +55,6 @@ const MainAppContent: React.FC = () => {
     setIsPwaInstallModalOpen,
     isEditProfilePhotoModalOpen,
     setIsEditProfilePhotoModalOpen,
-    currentLicense,
   } = useApp();
 
   // Modals state
@@ -228,7 +227,7 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen lg:h-[100dvh] lg:overflow-hidden flex-col bg-[#F1EDE7] text-[#141210] dark:bg-[#0B0C0F] dark:text-[#F4F5F7] font-sans antialiased transition-colors duration-300">
+    <div className="flex min-h-screen lg:h-[100dvh] lg:overflow-hidden flex-col bg-[#F6F7F9] text-slate-900 dark:bg-[#0B0C0F] dark:text-[#F4F5F7] font-sans antialiased transition-colors duration-300">
       {/* Top Header (strictly z-40 shrink-0 above sidebar and content) */}
       <TopHeader />
 
@@ -238,10 +237,9 @@ const MainAppContent: React.FC = () => {
 
         <main
           ref={mainScrollRef}
-          className="relative z-10 flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar lg:rounded-2xl lg:border lg:border-[#E5DFD6] lg:bg-[#FAF8F5]/95 lg:dark:border-white/[0.07] lg:dark:bg-[#111216]/95 lg:shadow-[0_1px_4px_rgba(20,18,16,0.04)] p-3.5 sm:p-5 md:p-7 lg:p-8 xl:p-9 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:pb-10 flex flex-col justify-between transition-colors duration-300"
+          className="relative z-10 flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar lg:rounded-2xl lg:border lg:border-slate-200/80 lg:bg-white lg:dark:border-white/[0.07] lg:dark:bg-[#111216]/95 lg:shadow-[0_1px_3px_rgba(15,23,42,0.03)] p-3 sm:p-5 md:p-6 lg:p-8 xl:p-9 pb-[calc(6.75rem+env(safe-area-inset-bottom))] lg:pb-10 flex flex-col justify-between transition-colors duration-300"
         >
           <div className="mx-auto w-full max-w-[1380px] min-w-0">
-            <LicenseExpirationAlert />
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentTab}
@@ -309,6 +307,7 @@ export default function App() {
   return (
     <AppProvider>
       <MainAppContent />
+      <PwaAutoUpdateManager />
     </AppProvider>
   );
 }

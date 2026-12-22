@@ -265,11 +265,11 @@ export const SecureVault = {
         const parsed = JSON.parse(rawUsers);
         if (Array.isArray(parsed)) {
           registeredUsers = parsed.map((u: any) => {
-            const { password, ...safeUser } = u;
+            const { password, passwordHash, pinCode, ...safeUser } = u;
             return {
               ...safeUser,
-              isPasswordProtected: true,
-              securityProtocol: 'SHA-256 Hashed with Salt (Protected)',
+              isPasswordProtected: Boolean(password || passwordHash || pinCode),
+              securityProtocol: 'Hashed (Protected)',
             };
           });
         }

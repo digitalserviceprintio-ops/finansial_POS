@@ -158,8 +158,7 @@ export interface Customer {
   lastOrderDate?: string;
 }
 
-// Payment method without QRIS
-export type PaymentMethod = 'Tunai' | 'Transfer Bank' | 'Kartu Debit';
+export type PaymentMethod = 'Tunai' | 'Transfer Bank' | 'Kartu Debit' | 'QRIS';
 
 export interface Transaction {
   id: string;
@@ -186,6 +185,7 @@ export interface Transaction {
   bankName?: string;
   bankRefNumber?: string;
   cardLastDigits?: string;
+  qrisRefNumber?: string;
   status: 'Selesai' | 'Dibatalkan' | 'Tertunda';
   type: 'Penjualan' | 'Penjualan B2B';
   queueNumber?: string;
@@ -244,6 +244,16 @@ export interface StoreBankAccount {
   notes?: string;
 }
 
+export interface StoreQrisConfig {
+  enabled: boolean;
+  merchantName?: string;
+  nmid?: string;
+  issuerName?: string;
+  imageUrl?: string;
+  instructions?: string;
+  autoZoomOnSelect?: boolean;
+}
+
 export interface StoreProfile {
   name: string;
   branch: string;
@@ -254,6 +264,7 @@ export interface StoreProfile {
   currencySymbol: string;
   avatarUrl: string;
   bankAccounts?: StoreBankAccount[];
+  qrisConfig?: StoreQrisConfig;
   catalogHeadline?: string;
   catalogAnnouncement?: string;
 }

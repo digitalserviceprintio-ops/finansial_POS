@@ -113,7 +113,10 @@ export async function checkEmailServiceStatus(): Promise<EmailServiceStatus> {
 /**
  * Test SMTP configuration and optionally send a test message
  */
-export async function testSmtpConnection(targetEmail?: string): Promise<{
+export async function testSmtpConnection(
+  targetEmail?: string,
+  adminToken?: string
+): Promise<{
   success: boolean;
   configured: boolean;
   smtpHost?: string;
@@ -123,9 +126,15 @@ export async function testSmtpConnection(targetEmail?: string): Promise<{
   error?: string;
 }> {
   try {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+    if (adminToken) {
+      headers.Authorization = `Bearer ${adminToken}`;
+    }
     const res = await fetch('/api/test-smtp', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ targetEmail }),
     });
     return await res.json();
@@ -139,3 +148,20 @@ export async function testSmtpConnection(targetEmail?: string): Promise<{
     };
   }
 }
+
+export async function verifyOtpOnServer(
+  identifier: string,
+  code: string
+): Promise<{ success: boolean; message?: string; error?: string }> {
+  try {
+    const res = await fetch('/api/otp/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier, code }),
+    });
+    return await res.json();
+  } catch {
+    return { success: false, error: 'Gagal menghubungi server untuk memverifikasi kode OTP.' };
+  }
+}
+

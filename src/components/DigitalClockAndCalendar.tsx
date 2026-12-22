@@ -137,16 +137,16 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
       <button
         id="btn-open-clock-calendar"
         onClick={() => setShowCalendarPopover(!showCalendarPopover)}
-        className={`flex items-center gap-1.5 sm:gap-2 rounded-lg border px-2 sm:px-2.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+        className={`flex items-center gap-1 sm:gap-2 rounded-lg border px-1.5 sm:px-2.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
           showCalendarPopover
             ? 'border-slate-400 dark:border-white/[0.25] bg-slate-100 dark:bg-white/[0.12] text-slate-900 dark:text-white'
             : 'border-slate-200 dark:border-white/[0.12] bg-white dark:bg-white/[0.06] text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.1]'
         }`}
         title="Klik untuk membuka Kalender & Rekap Transaksi"
       >
-        <div className="flex items-center gap-1.5 font-mono tabular-nums">
+        <div className="flex items-center gap-1 sm:gap-1.5 font-mono tabular-nums">
           <Clock className="h-3.5 w-3.5 text-slate-400 dark:text-zinc-300 shrink-0" />
-          <span className="text-xs font-semibold text-slate-900 dark:text-white">
+          <span className="hidden min-[360px]:inline text-[11px] sm:text-xs font-semibold text-slate-900 dark:text-white">
             {hours}:{minutes}
             <span className="text-[11px] text-slate-500 dark:text-zinc-300 font-normal hidden md:inline">:{seconds}</span>
           </span>
@@ -174,7 +174,7 @@ export const DigitalClockAndCalendar: React.FC<{ compact?: boolean }> = ({ compa
             onClick={() => setShowCalendarPopover(false)}
           />
 
-          <div className="fixed left-3 right-3 sm:left-auto sm:absolute sm:right-0 top-16 sm:top-full mt-2 z-50 sm:w-80 sm:max-w-sm max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-slate-200 dark:border-white/[0.12] bg-white dark:bg-[#17191F] p-4 shadow-xl animate-in fade-in slide-in-from-top-1 duration-150">
+          <div className="fixed left-3 right-3 sm:left-auto sm:absolute sm:right-0 top-16 sm:top-full mt-2 z-50 sm:w-80 sm:max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-slate-200 dark:border-white/[0.12] bg-white dark:bg-[#17191F] p-4 shadow-xl animate-in fade-in slide-in-from-top-1 duration-150">
             {/* Popover Header */}
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.08] pb-3">
               <div>

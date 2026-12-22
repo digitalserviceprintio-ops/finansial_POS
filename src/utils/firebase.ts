@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 import { getStorage } from 'firebase/storage';
 import {
   getFirestore,
@@ -10,8 +10,9 @@ import {
   getDocFromServer,
   getDocs,
   setDoc,
-  updateDoc,
   collection,
+  query,
+  where,
   onSnapshot,
   Unsubscribe,
 } from 'firebase/firestore';
@@ -46,8 +47,29 @@ export const auth = getAuth(app);
 export const storage = getStorage(app);
 export { firebaseConfig };
 
-// Validate Connection to Firestore on boot conforming to Firebase Skill
+export const ADMIN_EMAIL = 'digitalserviceprint.io@gmail.com';
+
+export function isCurrentUserFirebaseAdmin(): boolean {
+  return Boolean(
+    auth.currentUser &&
+      auth.currentUser.emailVerified &&
+      auth.currentUser.email?.toLowerCase() === ADMIN_EMAIL
+  );
+}
+
+export async function signInWithGoogleFirebase() {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  return signInWithPopup(auth, provider);
+}
+
+export async function signOutFirebase() {
+  await signOut(auth);
+}
+
+// Validate Connection to Firestore on boot when authenticated
 export async function testConnection() {
+  if (!auth.currentUser) return;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
@@ -56,7 +78,6 @@ export async function testConnection() {
     }
   }
 }
-testConnection();
 
 // Safe connectivity check without forcing disruptive server probes
 export async function testFirestoreConnection(): Promise<boolean> {
@@ -114,23 +135,13 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
     return;
   }
 
-  const errInfo: FirestoreErrorInfo = {
+  const errInfo = {
     error: errMsg,
-    authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
-      providerInfo: auth.currentUser?.providerData?.map(provider => ({
-        providerId: provider.providerId,
-        email: provider.email,
-      })) || [],
-    },
     operationType,
     path,
+    isAuthenticated: Boolean(auth.currentUser),
   };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  console.error('Firestore Error:', JSON.stringify(errInfo));
 }
 
 // Sanitize doc ID from email/id
@@ -139,12 +150,17 @@ export function getUserDocId(userOrEmail: string): string {
 }
 
 /**
- * Fetch all registered users from Firestore cloud database
+ * Fetch registered users scoped to the authenticated owner (or all for verified admin)
  */
 export async function fetchRegisteredUsersFromFirestore(): Promise<AuthUser[] | null> {
+  if (!auth.currentUser) return null;
   const path = 'registered_users';
   try {
-    const snap = await getDocs(collection(db, path));
+    const colRef = collection(db, path);
+    const q = isCurrentUserFirebaseAdmin()
+      ? colRef
+      : query(colRef, where('ownerUid', '==', auth.currentUser.uid));
+    const snap = await getDocs(q);
     const users: AuthUser[] = [];
     snap.forEach((d) => {
       const data = d.data() as AuthUser;
@@ -160,23 +176,21 @@ export async function fetchRegisteredUsersFromFirestore(): Promise<AuthUser[] | 
 }
 
 /**
- * Save / Update a registered user in Firestore
+ * Save / Update a registered user in Firestore (requires authenticated Firebase session)
  */
 export async function saveUserToFirestore(user: AuthUser): Promise<boolean> {
+  if (!auth.currentUser) return false;
   const docId = getUserDocId(user.email || user.id);
   const path = `registered_users/${docId}`;
   try {
+    const { password: _dropPlain, ...safeUser } = user;
     const payload = {
-      ...user,
+      ...safeUser,
+      ownerUid: auth.currentUser.uid,
+      email: (user.email || auth.currentUser.email || '').toLowerCase().trim(),
       updatedAt: new Date().toISOString(),
     };
     await setDoc(doc(db, 'registered_users', docId), payload, { merge: true });
-
-    // Also index under clean phone number if available for fast multi-device phone login
-    const cleanPhone = (user.phone || '').replace(/[^0-9]/g, '');
-    if (cleanPhone && cleanPhone.length >= 8 && cleanPhone !== docId) {
-      await setDoc(doc(db, 'registered_users', cleanPhone), payload, { merge: true });
-    }
     return true;
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
@@ -188,6 +202,7 @@ export async function saveUserToFirestore(user: AuthUser): Promise<boolean> {
  * Get specific user from Firestore by email
  */
 export async function getUserFromFirestoreByEmail(email: string): Promise<AuthUser | null> {
+  if (!auth.currentUser) return null;
   const docId = getUserDocId(email);
   const path = `registered_users/${docId}`;
   try {
@@ -206,6 +221,7 @@ export async function getUserFromFirestoreByEmail(email: string): Promise<AuthUs
  * Get specific user from Firestore by phone or email
  */
 export async function getUserFromFirestoreByPhoneOrEmail(identifier: string): Promise<AuthUser | null> {
+  if (!auth.currentUser) return null;
   const cleanPhone = (identifier || '').replace(/[^0-9]/g, '');
   const emailMatch = await getUserFromFirestoreByEmail(identifier);
   if (emailMatch) return emailMatch;
@@ -245,14 +261,17 @@ export async function setUserActiveSessionInFirestore(
   identifier: string,
   session: DeviceSession
 ): Promise<boolean> {
+  if (!auth.currentUser) return false;
   const docId = getUserDocId(identifier);
   const path = `registered_users/${docId}`;
   try {
     await setDoc(
       doc(db, 'registered_users', docId),
       {
+        ownerUid: auth.currentUser.uid,
         activeSession: session,
         lastLoginAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
       },
       { merge: true }
     );
@@ -265,9 +284,9 @@ export async function setUserActiveSessionInFirestore(
 
 /**
  * Clear active session on logout
- * Uses setDoc with merge: true to avoid "No document to update" error
  */
 export async function clearUserActiveSessionInFirestore(identifier: string): Promise<boolean> {
+  if (!auth.currentUser) return false;
   const docId = getUserDocId(identifier);
   const path = `registered_users/${docId}`;
   try {
@@ -275,6 +294,7 @@ export async function clearUserActiveSessionInFirestore(identifier: string): Pro
       doc(db, 'registered_users', docId),
       {
         activeSession: null,
+        updatedAt: new Date().toISOString(),
       },
       { merge: true }
     );
@@ -292,6 +312,9 @@ export function subscribeToUserSession(
   email: string,
   onSessionChange: (session: DeviceSession | null) => void
 ): Unsubscribe {
+  if (!auth.currentUser) {
+    return () => {};
+  }
   const docId = getUserDocId(email);
   const path = `registered_users/${docId}`;
   return onSnapshot(
@@ -309,15 +332,27 @@ export function subscribeToUserSession(
 }
 
 /**
- * Save scheduled cloud backup snapshot to Firestore
+ * Save scheduled cloud backup snapshot to Firestore (scoped to ownerUid)
  */
 export async function saveBackupToFirestore(backupId: string, backupData: Record<string, unknown>): Promise<boolean> {
+  if (!auth.currentUser) return false;
   const path = `scheduled_backups/${backupId}`;
   try {
-    await setDoc(doc(db, 'scheduled_backups', backupId), {
-      ...backupData,
+    const payload: Record<string, unknown> = {
+      id: backupId,
+      ownerUid: auth.currentUser.uid,
+      createdAt: String(backupData.createdAt || new Date().toISOString()),
       savedAt: new Date().toISOString(),
-    });
+      backupType: String(backupData.backupType || 'SCHEDULED'),
+      recordCount: typeof backupData.recordCount === 'number' ? backupData.recordCount : 0,
+    };
+    if (typeof backupData.storeName === 'string') {
+      payload.storeName = backupData.storeName.slice(0, 150);
+    }
+    if (typeof backupData.sizeBytes === 'number') {
+      payload.sizeBytes = backupData.sizeBytes;
+    }
+    await setDoc(doc(db, 'scheduled_backups', backupId), payload);
     return true;
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
@@ -326,12 +361,17 @@ export async function saveBackupToFirestore(backupId: string, backupData: Record
 }
 
 /**
- * Fetch scheduled backups list from Firestore
+ * Fetch scheduled backups list scoped to authenticated owner (or all for verified admin)
  */
 export async function fetchBackupsFromFirestore(): Promise<Record<string, unknown>[] | null> {
+  if (!auth.currentUser) return null;
   const path = 'scheduled_backups';
   try {
-    const snap = await getDocs(collection(db, path));
+    const colRef = collection(db, path);
+    const q = isCurrentUserFirebaseAdmin()
+      ? colRef
+      : query(colRef, where('ownerUid', '==', auth.currentUser.uid));
+    const snap = await getDocs(q);
     const backups: Record<string, unknown>[] = [];
     snap.forEach((d) => {
       backups.push({ id: d.id, ...d.data() });

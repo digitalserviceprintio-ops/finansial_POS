@@ -35,6 +35,10 @@ import { SecureVault, generateTenantId, validatePassword, validateEmailAddress, 
 import { LicenseManager } from '../utils/licenseManager';
 import { sendPayloadToGoogleAppsScript } from '../utils/googleAppsScript';
 import {
+  auth,
+  signInWithGoogleFirebase,
+  signOutFirebase,
+  testConnection,
   fetchRegisteredUsersFromFirestore,
   saveUserToFirestore,
   getUserFromFirestoreByEmail,
@@ -159,6 +163,7 @@ interface AppContextType {
     conflictSession?: DeviceSession;
     userEmail?: string;
   }>;
+  loginWithGoogle: () => Promise<{ success: boolean; message: string }>;
   currentDeviceInfo: CurrentDeviceInfo;
   logoutUser: () => Promise<void>;
 
@@ -168,7 +173,7 @@ interface AppContextType {
   lockDurationMinutes: number;
   setLockDurationMinutes: (minutes: number) => void;
   lockAppNow: () => void;
-  unlockApp: (passwordOrPin: string) => { success: boolean; message: string };
+  unlockApp: (passwordOrPin: string) => Promise<{ success: boolean; message: string }>;
   lastActiveTimestamp: number;
   updateActivity: () => void;
 
@@ -237,6 +242,7 @@ interface AppContextType {
       bankName?: string;
       bankRefNumber?: string;
       cardLastDigits?: string;
+      qrisRefNumber?: string;
     }
   ) => Transaction;
 
@@ -678,28 +684,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let isMounted = true;
 
     async function syncFirestoreAccounts() {
+      if (!auth.currentUser) return;
       try {
+        await testConnection();
         const cloudUsers = await fetchRegisteredUsersFromFirestore();
         if (!isMounted) return;
 
         if (cloudUsers && cloudUsers.length > 0) {
           setRegisteredUsers((prevLocal) => {
             const userMap = new Map<string, AuthUser>();
-            // 1. Initial demo users
             initialAuthUsers.forEach((u) => userMap.set(u.email.toLowerCase(), u));
-            // 2. Local saved users
             prevLocal.forEach((u) => userMap.set(u.email.toLowerCase(), u));
-            // 3. Firestore registered accounts (primary source across devices)
             cloudUsers.forEach((u) => userMap.set(u.email.toLowerCase(), u));
             const merged = Array.from(userMap.values());
             localStorage.setItem('finansialpro_registered_users', JSON.stringify(merged));
             return merged;
           });
-        } else if (cloudUsers !== null && cloudUsers.length === 0) {
-          // Initialize Firestore with default initial users only if the cloud query was successful and empty
-          for (const u of initialAuthUsers) {
-            await saveUserToFirestore(u);
-          }
         }
       } catch (err) {
         console.warn('Firestore initial sync notice:', err);
@@ -792,85 +792,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       .replace('IDR', 'Rp');
   };
 
-  // =========================================================
-  // AUTOMATIC LICENSE EXPIRATION & H-1 TRIAL NOTIFICATION ENGINE
-  // Integrates with Super Admin Catalog Pricing
-  // =========================================================
+  // Full Version: clear any legacy trial/license notifications if cached
   useEffect(() => {
-    if (!currentLicense) return;
-
-    const now = Date.now();
-    const isLifetime = currentLicense.expiresAt === null;
-    if (isLifetime && currentLicense.status === 'ACTIVE') {
-      setNotifications((prev) => prev.filter((n) => !n.id.startsWith('notif-license-')));
-      return;
-    }
-
-    const isExpired =
-      currentLicense.status === 'EXPIRED' ||
-      (currentLicense.expiresAt !== null && now > currentLicense.expiresAt);
-
-    const daysLeft = currentLicense.expiresAt
-      ? Math.max(0, Math.ceil((currentLicense.expiresAt - now) / (1000 * 60 * 60 * 24)))
-      : null;
-
-    const isTrial = currentLicense.tier === 'TRIAL';
-
-    // Revisi spesifik: untuk TRIAL hanya tampil pada H-1 (daysLeft <= 1) atau saat expired
-    const shouldNotify = isTrial
-      ? isExpired || (daysLeft !== null && daysLeft <= 1)
-      : isExpired || (daysLeft !== null && daysLeft <= 7);
-
-    if (!shouldNotify) {
-      setNotifications((prev) => prev.filter((n) => !n.id.startsWith('notif-license-')));
-      return;
-    }
-
-    const tierPricing = LicenseManager.getTierPricing();
-    const starterPrice = formatCurrency(tierPricing.STARTER);
-    const proPrice = formatCurrency(tierPricing.PRO);
-    const entPrice = formatCurrency(tierPricing.ENTERPRISE);
-
-    const notifId = isTrial
-      ? isExpired
-        ? 'notif-license-trial-expired'
-        : 'notif-license-trial-h1'
-      : isExpired
-      ? 'notif-license-paid-expired'
-      : 'notif-license-paid-expiring';
-
-    const title = isTrial
-      ? isExpired
-        ? 'Masa Uji Coba (Trial) Telah Berakhir'
-        : 'Peringatan H-1: Masa Trial Berakhir Besok!'
-      : isExpired
-      ? `Lisensi ${currentLicense.tier} Telah Kadaluarsa`
-      : `Peringatan Lisensi: Tersisa ${daysLeft} Hari Lagi`;
-
-    const message = isTrial
-      ? isExpired
-        ? `Masa trial gratis telah habis. Paket resmi dari Super Admin: Starter (${starterPrice}), Pro (${proPrice}), Enterprise (${entPrice}). Klik untuk aktivasi.`
-        : `Masa trial gratis tersisa 1 hari lagi (H-1). Pilihan lisensi terdaftar di Super Admin: Starter (${starterPrice}), Pro (${proPrice}), Enterprise (${entPrice}). Klik untuk aktivasi.`
-      : `Masa aktif lisensi ${currentLicense.tier} ${isExpired ? 'telah berakhir' : `tersisa ${daysLeft} hari lagi`}. Segera perpanjang lisensi Anda.`;
-
     setNotifications((prev) => {
-      const filtered = prev.filter((n) => !n.id.startsWith('notif-license-'));
-      const existing = prev.find((n) => n.id === notifId);
-
-      const licenseNotif: InAppNotification = {
-        id: notifId,
-        type: 'license',
-        title,
-        message,
-        timestamp: existing?.timestamp || Date.now(),
-        isRead: existing?.isRead || false,
-        actionTab: 'settings',
-        urgency: isExpired ? 'critical' : 'warning',
-      };
-
-      return [licenseNotif, ...filtered];
+      const cleaned = prev.filter((n) => n.type !== 'license' && !n.id.startsWith('notif-license-'));
+      return cleaned.length === prev.length ? prev : cleaned;
     });
-  }, [currentLicense]);
+  }, []);
 
   // =========================================================
   // AUTHENTICATION & EMAIL VERIFICATION FLOW
@@ -1182,7 +1110,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       isEmailVerified: true,
       avatarUrl:
         'https://lh3.googleusercontent.com/aida-public/AB6AXuBJ_UeVtMqix0sJCZHs2TtKM5-d72Pea84EAktZj50a8963OhMvLReqs1NHQ5_GHU31yQIOvnrJgSfVJ_GeiKlPatJEFijCOybVvFFiMGK5NOxgk9QrAVW_iXOt0iW_JoPaZYQPCnyP7yXiRGmSsKfKm7wGSICkKlm5wlq8E4GuzgUAsgAUa1swPQ-m8CDYgnJ9jjXFUt_9CTSEQH_yEVGaOFNO6eA39ylX7lz2CTC7oAh5YPsc0Mc',
-      password: userPass,
       passwordHash: userPassHash,
       createdAt: new Date().toISOString(),
       lastLoginAt: new Date().toISOString(),
@@ -1525,7 +1452,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       isEmailVerified: false,
       avatarUrl:
         'https://lh3.googleusercontent.com/aida-public/AB6AXuBJ_UeVtMqix0sJCZHs2TtKM5-d72Pea84EAktZj50a8963OhMvLReqs1NHQ5_GHU31yQIOvnrJgSfVJ_GeiKlPatJEFijCOybVvFFiMGK5NOxgk9QrAVW_iXOt0iW_JoPaZYQPCnyP7yXiRGmSsKfKm7wGSICkKlm5wlq8E4GuzgUAsgAUa1swPQ-m8CDYgnJ9jjXFUt_9CTSEQH_yEVGaOFNO6eA39ylX7lz2CTC7oAh5YPsc0Mc',
-      password: rawPass,
       passwordHash: passHash,
       createdAt: new Date().toISOString(),
       lastLoginAt: new Date().toISOString(),
@@ -1726,14 +1652,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
     }
 
-    // Update in registered users
+    // Update in registered users (store hash only, clear legacy plaintext password)
+    const newPassHash = await hashPassword(newPassword);
     let updatedTargetUser: AuthUser | null = null;
     setRegisteredUsers((prev) => {
       const updated = prev.map((u) => {
         if (u.email.toLowerCase() === emailKey) {
+          const { password: _removedPlain, ...safeUser } = u;
           updatedTargetUser = {
-            ...u,
-            password: newPassword,
+            ...safeUser,
+            passwordHash: newPassHash,
           };
           return updatedTargetUser;
         }
@@ -1899,6 +1827,76 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   };
 
+  const loginWithGoogle = async (): Promise<{ success: boolean; message: string }> => {
+    try {
+      const cred = await signInWithGoogleFirebase();
+      const fbUser = cred.user;
+      if (!fbUser || !fbUser.email) {
+        return { success: false, message: 'Gagal mendapatkan alamat email dari akun Google.' };
+      }
+      const emailKey = fbUser.email.toLowerCase().trim();
+      const currentDev = getCurrentDeviceInfo();
+      const newSession: DeviceSession = {
+        deviceId: currentDev.deviceId,
+        deviceName: currentDev.deviceName,
+        loggedInAt: new Date().toISOString(),
+        lastActiveAt: new Date().toISOString(),
+        isActive: true,
+      };
+
+      let existingCloud: AuthUser | null = null;
+      try {
+        existingCloud = await getUserFromFirestoreByEmail(emailKey);
+      } catch {
+        // fallback to local
+      }
+
+      const existingLocal = registeredUsers.find((u) => u.email.toLowerCase() === emailKey);
+      const baseUser = existingCloud || existingLocal;
+      const safeUser: AuthUser = {
+        id: baseUser?.id || `USR-${fbUser.uid.slice(0, 8).toUpperCase()}`,
+        fullName: baseUser?.fullName || fbUser.displayName || 'Pemilik Usaha',
+        email: emailKey,
+        phone: baseUser?.phone || '',
+        businessName: baseUser?.businessName || storeProfile.name || 'Toko UMKM',
+        role: baseUser?.role === 'cashier' ? 'cashier' : 'owner',
+        isEmailVerified: Boolean(fbUser.emailVerified),
+        avatarUrl: baseUser?.avatarUrl || fbUser.photoURL || undefined,
+        passwordHash: baseUser?.passwordHash,
+        createdAt: baseUser?.createdAt || new Date().toISOString(),
+        lastLoginAt: new Date().toISOString(),
+        activeSession: newSession,
+      };
+
+      await saveUserToFirestore(safeUser);
+      await testConnection();
+
+      setRegisteredUsers((prev) => [
+        safeUser,
+        ...prev.filter((u) => u.email.toLowerCase() !== emailKey),
+      ]);
+      try {
+        localStorage.removeItem('finansialpro_logged_out');
+        localStorage.setItem('finansialpro_current_user', JSON.stringify(safeUser));
+      } catch {
+        // ignore
+      }
+      setCurrentUser(safeUser);
+      setCashierName(safeUser.fullName);
+      setCurrentTab('dashboard');
+      return { success: true, message: 'Berhasil masuk dengan Google. Sinkronisasi cloud aktif!' };
+    } catch (err: any) {
+      const code = err?.code || '';
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        return { success: false, message: 'Login Google dibatalkan.' };
+      }
+      return {
+        success: false,
+        message: 'Tidak dapat masuk dengan Google saat ini. Coba lagi atau gunakan login lokal.',
+      };
+    }
+  };
+
   const logoutUser = async () => {
     const userEmail = currentUser?.email;
 
@@ -1917,11 +1915,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCurrentTab('login');
     showToast('Anda telah keluar dari akun. Sesi di perangkat ini telah ditutup.', 'info');
 
-    // 3. Clear cloud session in Firestore asynchronously in background without blocking or hanging UI
+    // 3. Clear cloud session & sign out Firebase Auth asynchronously in background
     if (userEmail) {
       clearUserActiveSessionInFirestore(userEmail).catch((err) => {
         console.warn('Notice: Firestore active session clearing on logout:', err);
       });
+    }
+    if (auth.currentUser) {
+      signOutFirebase().catch(() => {});
     }
   };
 
@@ -1934,23 +1935,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsAppLocked(true);
   };
 
-  const unlockApp = (
+  const unlockApp = async (
     accountPassword: string
-  ): { success: boolean; message: string } => {
+  ): Promise<{ success: boolean; message: string }> => {
     const input = accountPassword.trim();
     if (!input) {
       return { success: false, message: 'Password akun login tidak boleh kosong.' };
     }
 
-    const checkMatch = (u?: AuthUser | null): boolean => {
+    const checkMatch = async (u?: AuthUser | null): Promise<boolean> => {
       if (!u) return false;
+      if (u.passwordHash && (await verifyPasswordHash(input, u.passwordHash))) return true;
       if (u.password && u.password === input) return true;
       if (u.pinCode && u.pinCode === input) return true;
       return false;
     };
 
     // 1. Cek apakah cocok dengan password/PIN akun kasir/admin yang sedang aktif
-    if (checkMatch(currentUser)) {
+    if (await checkMatch(currentUser)) {
       setIsAppLocked(false);
       setLastActiveTimestamp(Date.now());
       return {
@@ -1960,7 +1962,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     // 2. Cek apakah cocok dengan password akun kasir atau admin terdaftar lainnya di sistem
-    const matchedUser = registeredUsers.find((u) => checkMatch(u));
+    let matchedUser: AuthUser | undefined;
+    for (const u of registeredUsers) {
+      if (await checkMatch(u)) {
+        matchedUser = u;
+        break;
+      }
+    }
 
     if (matchedUser) {
       setIsAppLocked(false);
@@ -2419,6 +2427,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       bankName?: string;
       bankRefNumber?: string;
       cardLastDigits?: string;
+      qrisRefNumber?: string;
     }
   ): Transaction => {
     const taxRate = Number.isFinite(storeProfile.taxRate) ? storeProfile.taxRate : 0;
@@ -2499,6 +2508,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       bankName: method === 'Transfer Bank' ? paymentDetails?.bankName : undefined,
       bankRefNumber: method === 'Transfer Bank' ? paymentDetails?.bankRefNumber : undefined,
       cardLastDigits: method === 'Kartu Debit' ? paymentDetails?.cardLastDigits : undefined,
+      qrisRefNumber: method === 'QRIS' ? paymentDetails?.qrisRefNumber : undefined,
       status: 'Selesai',
       type: 'Penjualan',
       queueNumber: linkedOrder?.queueNumber,
@@ -3157,6 +3167,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setLockDurationMinutes,
         lockAppNow,
         unlockApp,
+        loginWithGoogle,
         lastActiveTimestamp,
         updateActivity,
       }}

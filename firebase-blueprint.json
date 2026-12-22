@@ -2,27 +2,38 @@
   "entities": {
     "RegisteredUser": {
       "title": "RegisteredUser",
-      "description": "Registered user accounts for DelPOS UMKM application with device session tracking",
+      "description": "Registered user accounts for DelPOS UMKM application with ownerUid isolation and device session tracking",
       "type": "object",
       "properties": {
         "id": {
           "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
           "description": "Unique identifier of the user"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the account owner"
         },
         "fullName": {
           "type": "string",
+          "maxLength": 120,
           "description": "Full name of the user"
         },
         "email": {
           "type": "string",
+          "maxLength": 254,
           "description": "Email address of the user"
         },
         "phone": {
           "type": "string",
+          "maxLength": 32,
           "description": "Phone number"
         },
         "businessName": {
           "type": "string",
+          "maxLength": 150,
           "description": "Registered UMKM business name"
         },
         "role": {
@@ -32,40 +43,62 @@
         "isEmailVerified": {
           "type": "boolean"
         },
-        "password": {
-          "type": "string"
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 2048
         },
-        "pinCode": {
-          "type": "string"
+        "passwordHash": {
+          "type": "string",
+          "maxLength": 256
         },
         "createdAt": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 64
         },
         "lastLoginAt": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
         },
         "activeSession": {
           "type": "object",
           "description": "Single active device session tracking object"
         }
       },
-      "required": ["id", "fullName", "email"]
+      "required": ["id", "email", "ownerUid"]
     },
     "ScheduledBackup": {
       "title": "ScheduledBackup",
-      "description": "Cloud backup snapshot metadata and transaction records",
+      "description": "Cloud backup snapshot metadata scoped strictly to the authenticated owner",
       "type": "object",
       "properties": {
         "id": {
           "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
           "description": "Backup ID"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the backup owner"
         },
         "createdAt": {
           "type": "string",
+          "maxLength": 64,
           "description": "ISO timestamp of backup creation"
+        },
+        "savedAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp when saved to Firestore"
         },
         "backupType": {
           "type": "string",
+          "maxLength": 64,
           "description": "Type of backup"
         },
         "recordCount": {
@@ -73,17 +106,21 @@
           "description": "Number of records in backup"
         }
       },
-      "required": ["id", "createdAt"]
+      "required": ["id", "ownerUid", "createdAt"]
     }
   },
   "firestore": {
     "/registered_users/{userId}": {
       "schema": "RegisteredUser",
-      "description": "Collection of registered users and their single active login device session"
+      "description": "Per-user registered account profile and single active login device session"
     },
     "/scheduled_backups/{backupId}": {
       "schema": "ScheduledBackup",
-      "description": "Cloud backup snapshots for POS transactions and catalog data"
+      "description": "Per-owner cloud backup snapshots for POS transactions and catalog data"
+    },
+    "/admins/{adminUid}": {
+      "schema": "RegisteredUser",
+      "description": "Admin role marker documents (managed server-side / Firebase Console)"
     }
   }
 }

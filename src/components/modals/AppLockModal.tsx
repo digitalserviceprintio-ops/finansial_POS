@@ -48,14 +48,14 @@ export const AppLockModal: React.FC = () => {
     return null;
   }
 
-  const handleUnlock = (pwdToTest?: string) => {
+  const handleUnlock = async (pwdToTest?: string) => {
     const password = pwdToTest !== undefined ? pwdToTest : passwordInput;
     if (!password.trim()) {
       setErrorMsg('Masukkan kata sandi akun Anda.');
       return;
     }
 
-    const result = unlockApp(password);
+    const result = await unlockApp(password);
     if (result.success) {
       setIsSuccess(true);
       soundManager.playSuccessChime();
