@@ -259,6 +259,15 @@ export async function uploadBackupToCloudStorage(
   sizeFormatted: string;
   error?: string;
 }> {
+  if (!auth.currentUser) {
+    return {
+      success: false,
+      filename: '',
+      sizeFormatted: '0 B',
+      error: 'Silakan masuk dengan akun Google terlebih dahulu untuk menyimpan cadangan cloud.',
+    };
+  }
+
   const now = new Date();
   const timestampStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
   const cleanStoreName = (backupData.store?.name || 'Toko').replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -268,19 +277,28 @@ export async function uploadBackupToCloudStorage(
   const sizeBytes = new Blob([jsonStr]).size;
   const sizeFormatted = formatBytes(sizeBytes);
 
-  const docId = `${tenantId}_${Date.now()}`;
+  const safeTenant = String(tenantId || auth.currentUser.uid).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
+  const docId = `${safeTenant}_${Date.now()}`.slice(0, 128);
   const path = `scheduled_backups/${docId}`;
+  const recordCount =
+    (backupData.data?.products?.length || 0) +
+    (backupData.data?.categories?.length || 0) +
+    (backupData.data?.transactions?.length || 0) +
+    (backupData.data?.expenses?.length || 0) +
+    (backupData.data?.customers?.length || 0);
+  const isoNow = now.toISOString();
 
   try {
     await setDoc(doc(db, 'scheduled_backups', docId), {
       id: docId,
-      tenantId,
-      filename,
-      timestamp: Date.now(),
-      sizeFormatted,
-      summary: backupData.summary,
-      backupPayload: jsonStr,
-      createdAt: new Date().toISOString(),
+      ownerUid: auth.currentUser.uid,
+      createdAt: isoNow,
+      savedAt: isoNow,
+      backupType: 'CLOUD_METADATA',
+      storeName: (backupData.store?.name || 'Toko').slice(0, 150),
+      recordCount,
+      sizeBytes,
+      summary: backupData.summary || null,
     });
 
     return {
@@ -294,7 +312,7 @@ export async function uploadBackupToCloudStorage(
       success: false,
       filename,
       sizeFormatted,
-      error: err?.message || 'Gagal menyimpan cadangan ke cloud Firestore.',
+      error: err?.message || 'Gagal menyimpan catatan cadangan ke cloud Firestore.',
     };
   }
 }

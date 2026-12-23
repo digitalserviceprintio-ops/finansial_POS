@@ -104,6 +104,19 @@
         "recordCount": {
           "type": "number",
           "description": "Number of records in backup"
+        },
+        "storeName": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Name of the store for this backup"
+        },
+        "sizeBytes": {
+          "type": "number",
+          "description": "Estimated size of backup JSON in bytes"
+        },
+        "summary": {
+          "type": "object",
+          "description": "Compact summary counts and totals"
         }
       },
       "required": ["id", "ownerUid", "createdAt"]
