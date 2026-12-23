@@ -560,9 +560,6 @@ export const AuthView: React.FC = () => {
     await handleLoginSubmit(undefined, true);
   };
 
-  const isLoginTabActive =
-    mode === 'login' || mode === 'forgot_password' || mode === 'reset_password';
-
   return (
     <div
       id="auth-gateway"
@@ -740,8 +737,8 @@ export const AuthView: React.FC = () => {
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/95 dark:via-white/30 to-transparent z-10"
                 />
 
-                {/* Header: Brand Logo + Theme Switch + Clean Mode Tabs */}
-                <div className="relative z-10 px-6 sm:px-8 pt-6 sm:pt-7 pb-5 border-b border-slate-200/70 dark:border-white/[0.08] space-y-5">
+                {/* Header: Brand Logo + Theme Switch */}
+                <div className="relative z-10 px-6 sm:px-8 pt-6 sm:pt-7 pb-4 border-b border-slate-200/70 dark:border-white/[0.08]">
                   <div className="flex items-center justify-between gap-3">
                     <div className="group/logo inline-flex items-center">
                       <DelPOSLogo variant="compact" size="md" showPoweredBy={true} />
@@ -773,51 +770,6 @@ export const AuthView: React.FC = () => {
                       </AnimatePresence>
                     </button>
                   </div>
-
-                  {displayedMode !== 'verify' &&
-                    displayedMode !== 'forgot_password' &&
-                    displayedMode !== 'reset_password' && (
-                      <div className="relative grid grid-cols-2 p-1 rounded-[14px] bg-slate-100/95 dark:bg-white/[0.05] border border-slate-200/75 dark:border-white/[0.08] shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]">
-                        <button
-                          id="tab-login-btn"
-                          type="button"
-                          onClick={() => handleSwitchAuthTab('login')}
-                          className={`relative z-10 py-2.5 text-center text-xs font-semibold tracking-[0.01em] rounded-[10px] transition-colors duration-200 cursor-pointer whitespace-nowrap ${
-                            isLoginTabActive
-                              ? 'text-slate-900 dark:text-white'
-                              : 'text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200'
-                          }`}
-                        >
-                          {isLoginTabActive && (
-                            <motion.span
-                              layoutId="auth-mode-pill"
-                              transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                              className="absolute inset-0 rounded-[10px] bg-white dark:bg-[#1E2330] border border-slate-200/80 dark:border-white/[0.12] shadow-[0_6px_16px_-8px_rgba(15,23,42,0.2)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_18px_-8px_rgba(0,0,0,0.72)] -z-10"
-                            />
-                          )}
-                          Masuk
-                        </button>
-                        <button
-                          id="tab-register-btn"
-                          type="button"
-                          onClick={() => handleSwitchAuthTab('register')}
-                          className={`relative z-10 py-2.5 text-center text-xs font-semibold tracking-[0.01em] rounded-[10px] transition-colors duration-200 cursor-pointer whitespace-nowrap ${
-                            mode === 'register'
-                              ? 'text-slate-900 dark:text-white'
-                              : 'text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200'
-                          }`}
-                        >
-                          {mode === 'register' && (
-                            <motion.span
-                              layoutId="auth-mode-pill"
-                              transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                              className="absolute inset-0 rounded-[10px] bg-white dark:bg-[#1E2330] border border-slate-200/80 dark:border-white/[0.12] shadow-[0_6px_16px_-8px_rgba(15,23,42,0.2)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_18px_-8px_rgba(0,0,0,0.72)] -z-10"
-                            />
-                          )}
-                          Daftar
-                        </button>
-                      </div>
-                    )}
                 </div>
 
                 {/* Form Area */}
@@ -1012,6 +964,18 @@ export const AuthView: React.FC = () => {
                       </>
                     )}
                   </MagneticButton>
+
+                  <p className="text-center text-xs text-slate-600 dark:text-zinc-400 pt-0.5">
+                    Belum punya akun?{' '}
+                    <button
+                      id="tab-register-btn"
+                      type="button"
+                      onClick={() => handleSwitchAuthTab('register')}
+                      className="font-semibold text-orange-700 dark:text-orange-400 hover:text-orange-900 dark:hover:text-orange-300 hover:underline transition-colors cursor-pointer"
+                    >
+                      Daftar
+                    </button>
+                  </p>
 
                   <div className="relative py-1">
                     <div className="absolute inset-0 flex items-center">
@@ -1255,6 +1219,18 @@ export const AuthView: React.FC = () => {
                       </>
                     )}
                   </MagneticButton>
+
+                  <p className="text-center text-xs text-slate-600 dark:text-zinc-400 pt-0.5">
+                    Sudah punya akun?{' '}
+                    <button
+                      id="tab-login-btn"
+                      type="button"
+                      onClick={() => handleSwitchAuthTab('login')}
+                      className="font-semibold text-orange-700 dark:text-orange-400 hover:text-orange-900 dark:hover:text-orange-300 hover:underline transition-colors cursor-pointer"
+                    >
+                      Masuk
+                    </button>
+                  </p>
                 </motion.form>
               )}
 
