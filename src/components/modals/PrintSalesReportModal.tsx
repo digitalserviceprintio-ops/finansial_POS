@@ -369,7 +369,7 @@ export const PrintSalesReportModal: React.FC<PrintSalesReportModalProps> = ({
 
             {/* Footer note */}
             <div className="text-center pt-4 text-[9px] text-slate-400">
-              Dokumen ini dihasilkan secara otomatis oleh DelPOS Kasir & Akuntansi Cloud • Simpan sebagai arsip toko
+              Dicetak dari DelPos untuk arsip toko
             </div>
           </div>
         </div>

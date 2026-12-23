@@ -81,10 +81,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'DelPos - Sistem Kasir Pintar & Manajemen Finansial UMKM',
+          name: 'DelPos - Kasir & Pembukuan Usaha',
           short_name: 'DelPos',
           description:
-            'Aplikasi Kasir POS & Pembukuan Finansial UMKM mandiri, modern, dan profesional.',
+            'Aplikasi kasir dan pembukuan harian untuk warung, kafe, dan toko kecil.',
           theme_color: '#0F172A',
           background_color: '#F6F7F9',
           display: 'standalone',

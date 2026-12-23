@@ -271,18 +271,18 @@ class BluetoothPrinterService {
       let errCode: BluetoothPrinterState['errorCode'] = 'OTHER';
 
       if (err.name === 'SecurityError' || String(err).includes('Permissions policy') || String(err).includes('disallowed')) {
-        userMsg = 'Akses Bluetooth dibatasi oleh izin browser (Iframe). Silakan buka aplikasi di Tab Baru.';
+        userMsg = 'Bluetooth diblokir di tampilan pratinjau. Buka aplikasi di Tab Baru biar bisa nyambung.';
         errCode = 'IFRAME_BLOCKED';
       } else if (err.name === 'NotFoundError' || String(err).includes('User cancelled') || String(err).includes('cancelled')) {
-        userMsg = 'Pencarian dibatalkan atau tidak ada printer yang dipilih.';
+        userMsg = 'Pencarian dibatalkan atau belum ada printer yang dipilih.';
         errCode = 'USER_CANCELLED';
       } else if (err.name === 'NetworkError' || String(err).includes('GATT')) {
         userMsg =
-          'Gagal menyambung ke GATT Server printer. Pastikan printer menyala, baterai cukup, dan tidak sedang terhubung ke perangkat/HP lain. Coba matikan lalu nyalakan kembali printer.';
+          'Belum bisa tersambung ke printer. Pastikan printer nyala, baterai cukup, dan tidak sedang dipakai HP lain.';
         errCode = 'GATT_ERROR';
       } else if (String(err).includes('characteristic')) {
         userMsg =
-          'Printer terhubung tetapi protokol komunikasi tidak cocok (kemungkinan Bluetooth Classic 2.0 / SPP). Gunakan opsi Cetak RawBT atau Dialog Driver Sistem.';
+          'Printer nyambung, tapi jenis Bluetooth-nya belum cocok (biasanya Bluetooth Classic 2.0). Pakai opsi RawBT atau Dialog Cetak.';
         errCode = 'NO_CHARACTERISTIC';
       }
 
@@ -405,7 +405,7 @@ class BluetoothPrinterService {
     if (!this.state.isConnected || !this.writeCharacteristic) {
       return {
         success: false,
-        message: 'Printer Bluetooth belum terhubung. Silakan hubungkan perangkat terlebih dahulu.',
+        message: 'Printer Bluetooth belum tersambung. Sambungkan dulu ya.',
       };
     }
 
@@ -442,7 +442,7 @@ class BluetoothPrinterService {
     if (!this.state.isConnected || !this.writeCharacteristic) {
       return {
         success: false,
-        message: 'Printer Bluetooth belum terhubung. Silakan hubungkan perangkat terlebih dahulu.',
+        message: 'Printer Bluetooth belum tersambung. Sambungkan dulu ya.',
       };
     }
 
@@ -502,7 +502,7 @@ class BluetoothPrinterService {
     if (!this.state.isConnected || !this.writeCharacteristic) {
       return {
         success: false,
-        message: 'Printer Bluetooth belum terhubung. Silakan hubungkan perangkat terlebih dahulu.',
+        message: 'Printer Bluetooth belum tersambung. Sambungkan dulu ya.',
       };
     }
 

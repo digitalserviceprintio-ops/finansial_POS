@@ -13,8 +13,16 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
 const PORT = 3000;
+
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), payment=()');
+  next();
+});
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
@@ -1197,8 +1205,32 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
+    app.use((req, res, next) => {
+      let decodedPath = req.path || '';
+      try {
+        decodedPath = decodeURIComponent(decodedPath);
+      } catch {
+        setNoStoreHeaders(res);
+        return res.status(400).json({ error: 'Invalid path' });
+      }
+      const normalizedPath = decodedPath.toLowerCase();
+      const baseName = path.basename(normalizedPath);
+      const isBlockedServerAsset =
+        normalizedPath === '/server.cjs' ||
+        normalizedPath === '/server.cjs.map' ||
+        normalizedPath.endsWith('.map') ||
+        normalizedPath.endsWith('.cjs') ||
+        baseName.startsWith('.');
+
+      if (isBlockedServerAsset) {
+        setNoStoreHeaders(res);
+        return res.status(404).json({ error: 'Not found' });
+      }
+      return next();
+    });
     app.use(
       express.static(distPath, {
+        dotfiles: 'ignore',
         setHeaders: (res, filePath) => {
           const normalized = filePath.replace(/\\/g, '/');
           const fileName = path.basename(normalized);

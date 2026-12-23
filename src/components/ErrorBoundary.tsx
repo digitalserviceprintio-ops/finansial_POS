@@ -48,10 +48,10 @@ export class ErrorBoundary extends BaseComponent {
             </div>
             <div className="space-y-1.5">
               <h1 className="text-base font-bold text-slate-900 dark:text-white">
-                Tampilan mengalami kendala sementara
+                Halaman sempat bermasalah
               </h1>
               <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                Data toko Anda tetap aman dan tidak berubah. Silakan muat ulang halaman untuk melanjutkan.
+                Tenang, data toko tetap aman. Muat ulang halaman untuk lanjut pakai aplikasi.
               </p>
             </div>
             <button

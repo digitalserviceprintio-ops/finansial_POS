@@ -220,7 +220,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
             <div className="min-w-0">
               <h1 className="text-sm font-bold text-slate-900 truncate">{storeProfile.name}</h1>
               <p className="text-[11px] text-slate-500 truncate">
-                {storeProfile.branch || 'Pemesanan mandiri'} ·{' '}
+                {storeProfile.branch || 'Pesan dari meja'} ·{' '}
                 <span className="font-medium text-slate-700">
                   {orderType === 'DINE_IN' ? `Meja ${tableNumber}` : 'Bawa pulang'}
                 </span>
@@ -511,7 +511,7 @@ export const CustomerCatalogView: React.FC<CustomerCatalogViewProps> = ({ onBack
                 <div className="text-center py-16 space-y-1.5 text-slate-500">
                   <ShoppingBag className="h-8 w-8 mx-auto text-slate-300" />
                   <p className="text-sm font-semibold text-slate-700">Belum ada menu dipilih</p>
-                  <p className="text-xs">Silakan tambah menu dari katalog.</p>
+                  <p className="text-xs">Pilih dulu menu dari daftar di belakang.</p>
                 </div>
               ) : (
                 customerCart.map((item) => (

@@ -441,7 +441,7 @@ export const SettingsView: React.FC = () => {
               onClick={() => setIsBtModalOpen(true)}
               className="text-xs font-semibold text-red-700 underline shrink-0 hover:text-red-900 cursor-pointer"
             >
-              Lihat solusi
+              Cara perbaiki
             </button>
           </div>
         )}
@@ -503,7 +503,7 @@ export const SettingsView: React.FC = () => {
             <div>
               <h3 className="text-sm font-bold text-slate-900">Google Spreadsheet</h3>
               <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                Catat transaksi, produk, dan biaya secara otomatis ke Google Sheets.
+                Simpan catatan transaksi, produk, dan biaya langsung ke Google Sheets.
               </p>
             </div>
           </div>
@@ -947,7 +947,7 @@ export const SettingsView: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Layar otomatis terkunci jika tidak dipakai agar data kasir tetap aman.
+                  Layar terkunci sendiri kalau lama tidak dipakai.
                 </p>
               </div>
             </div>

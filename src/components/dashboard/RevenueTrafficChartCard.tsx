@@ -244,7 +244,7 @@ export const RevenueTrafficChartCard: React.FC<RevenueTrafficChartCardProps> = (
             Pendapatan &amp; Trafik Penjualan
           </h2>
           <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
-            Ringkasan performa {range} hari terakhir
+            Penjualan dan pengeluaran {range} hari terakhir
           </p>
         </div>
 
@@ -393,7 +393,7 @@ export const RevenueTrafficChartCard: React.FC<RevenueTrafficChartCardProps> = (
                   Belum ada aktivitas {range} hari terakhir
                 </p>
                 <p className="mt-1">
-                  Transaksi penjualan dan pengeluaran baru akan tampil otomatis di sini.
+                  Begitu ada transaksi atau catatan biaya, grafiknya muncul di sini.
                 </p>
               </div>
             ) : mode === 'revenue' ? (

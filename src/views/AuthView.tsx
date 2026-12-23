@@ -401,7 +401,7 @@ export const AuthView: React.FC = () => {
         triggerError(res.message || 'Pendaftaran belum berhasil.');
       }
     } catch (err: any) {
-      triggerError(err.message || 'Pendaftaran belum berhasil. Silakan coba lagi.');
+      triggerError(err.message || 'Belum bisa daftar sekarang. Coba lagi sebentar.');
     } finally {
       setIsSubmittingRegister(false);
     }
@@ -470,7 +470,7 @@ export const AuthView: React.FC = () => {
         triggerError(res.message);
       }
     } catch (err: any) {
-      triggerError(err.message || 'Belum berhasil masuk. Silakan coba lagi.');
+      triggerError(err.message || 'Belum bisa masuk. Coba lagi sebentar.');
     } finally {
       setIsSubmittingLogin(false);
     }

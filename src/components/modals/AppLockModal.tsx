@@ -66,7 +66,7 @@ export const AppLockModal: React.FC = () => {
         setIsSuccess(false);
       }, 350);
     } else {
-      setErrorMsg(result.message || 'Kata sandi salah. Silakan coba lagi.');
+      setErrorMsg(result.message || 'Kata sandi salah. Coba lagi.');
       inputRef.current?.focus();
     }
   };

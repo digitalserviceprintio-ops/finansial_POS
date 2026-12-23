@@ -91,7 +91,7 @@ export const CashflowView: React.FC<CashflowViewProps> = ({ onOpenAddExpenseModa
             Arus Kas
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 mt-0.5">
-            Buku kas harian dan posisi likuiditas usaha.
+            Catatan uang masuk dan keluar setiap hari.
           </p>
         </div>
 
@@ -155,7 +155,7 @@ export const CashflowView: React.FC<CashflowViewProps> = ({ onOpenAddExpenseModa
             {formatCurrency(netCashBalance)}
           </p>
           <p className={`text-xs font-medium mt-0.5 truncate ${netCashBalance >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}`}>
-            {netCashBalance >= 0 ? 'Likuiditas aman' : 'Defisit kas'}
+            {netCashBalance >= 0 ? 'Kas cukup' : 'Kas kurang'}
           </p>
         </div>
       </div>

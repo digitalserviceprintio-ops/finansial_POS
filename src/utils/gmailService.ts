@@ -321,7 +321,7 @@ export async function connectGmail(): Promise<{
       return {
         success: false,
         error:
-          'Koneksi Google terhalang oleh proteksi keamanan browser di dalam pratinjau (cookie pihak ketiga diblokir). Silakan buka aplikasi di Tab Baru untuk menghubungkan akun Gmail dengan lancar.',
+          'Login Google ketahan di tampilan pratinjau karena cookie diblokir browser. Buka aplikasi di Tab Baru biar bisa nyambung ke Gmail.',
       };
     }
 
@@ -348,7 +348,7 @@ export async function disconnectGmail(): Promise<void> {
 export async function getGmailProfile(): Promise<GmailProfileStats | null> {
   const token = cachedGmailAccessToken;
   if (!token) {
-    throw new Error('Token akses Gmail tidak ditemukan. Silakan hubungkan akun Google terlebih dahulu.');
+    throw new Error('Belum tersambung ke Gmail. Hubungkan akun Google dulu ya.');
   }
 
   const res = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/profile', {
@@ -508,7 +508,7 @@ export async function sendGmailMessage(params: SendGmailParams): Promise<{
   if (!token) {
     return {
       success: false,
-      error: 'Akun Gmail belum terhubung. Silakan login ke Google terlebih dahulu.',
+      error: 'Gmail belum tersambung. Masuk ke akun Google dulu ya.',
     };
   }
 
@@ -516,7 +516,7 @@ export async function sendGmailMessage(params: SendGmailParams): Promise<{
   const encodedRaw = encodeRFC2822Email({
     to: params.to,
     fromEmail: senderEmail,
-    fromName: params.fromName || currentGmailUser?.displayName || 'DelPOS Kasir Pintar',
+    fromName: params.fromName || currentGmailUser?.displayName || 'DelPos',
     subject: params.subject,
     htmlBody: params.htmlBody,
   });
@@ -746,8 +746,8 @@ export function buildReceiptHtml(
 
       <!-- Footer Message -->
       <div style="background: #f8fafc; padding: 18px 24px; text-align: center; border-top: 1px solid #e2e8f0;">
-        <p style="margin: 0; font-size: 13px; font-weight: 600; color: #1e293b;">Terima kasih atas kunjungan dan kepercayaan Anda!</p>
-        <p style="margin: 6px 0 0 0; font-size: 11px; color: #94a3b8;">Struk digital resmi diterbitkan oleh DelPOS Kasir Pintar via Gmail</p>
+        <p style="margin: 0; font-size: 13px; font-weight: 600; color: #1e293b;">Terima kasih sudah mampir!</p>
+        <p style="margin: 6px 0 0 0; font-size: 11px; color: #94a3b8;">Struk digital dikirim dari DelPos lewat Gmail</p>
       </div>
     </div>
   </body>

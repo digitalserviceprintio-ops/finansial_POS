@@ -114,7 +114,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
               </div>
               <div className="flex items-center gap-2">
                 <RefreshCw className="h-3.5 w-3.5 text-slate-500 shrink-0" />
-                <span>Pembaruan otomatis di semua perangkat</span>
+                <span>Ikut terbarui di semua perangkat</span>
               </div>
               <div className="flex items-center gap-2">
                 <Bell className="h-3.5 w-3.5 text-slate-500 shrink-0" />
@@ -122,7 +122,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-3.5 w-3.5 text-slate-500 shrink-0" />
-                <span>Data tersimpan aman &amp; terpisah</span>
+                <span>Data toko tersimpan aman</span>
               </div>
             </div>
           </div>
@@ -209,7 +209,7 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({ isOpen, onClos
               <div>
                 <p className="text-xs font-semibold text-slate-900">Notifikasi browser</p>
                 <p className="text-[11px] text-slate-500">
-                  Dapatkan pemberitahuan saat ada transaksi atau pesanan baru.
+                  Kabar langsung kalau ada transaksi atau pesanan masuk.
                 </p>
               </div>
             </div>

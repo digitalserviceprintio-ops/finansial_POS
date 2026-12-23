@@ -170,7 +170,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
       }
     } catch (err) {
       console.error('SKU generation error:', err);
-      showToast('Gagal membuat kode SKU otomatis. Silakan coba lagi.', 'error');
+      showToast('Belum bisa bikin kode SKU otomatis. Coba lagi.', 'error');
     } finally {
       setIsGeneratingSku(false);
     }

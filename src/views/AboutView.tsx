@@ -30,7 +30,7 @@ export const AboutView: React.FC = () => {
     },
     {
       q: 'Bagaimana laporan laba rugi dihitung?',
-      a: 'Laporan keuangan menghitung penjualan bersih, modal barang (HPP), laba kotor, dan pengeluaran operasional secara otomatis dari transaksi dan catatan biaya yang Anda masukkan.',
+      a: 'Laporan menghitung penjualan bersih, modal barang (HPP), laba kotor, dan biaya harian langsung dari transaksi serta pengeluaran yang kamu catat.',
     },
     {
       q: 'Bagaimana cara menambah produk baru?',
@@ -51,7 +51,7 @@ export const AboutView: React.FC = () => {
     {
       icon: PackageCheck,
       title: 'Kontrol stok otomatis',
-      desc: 'Stok barang langsung berkurang setiap transaksi selesai, dilengkapi pengingat saat persediaan mulai menipis.',
+      desc: 'Stok barang langsung berkurang tiap kali ada penjualan, lengkap dengan pengingat waktu barang mulai habis.',
     },
     {
       icon: PieChart,
@@ -78,8 +78,8 @@ export const AboutView: React.FC = () => {
               Kasir dan pembukuan harian untuk usaha kecil
             </h1>
             <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
-              Membantu Anda melayani pembeli lebih cepat, merapikan antrian pesanan, memantau stok,
-              dan membaca laporan keuangan usaha setiap bulan dari satu tempat.
+              Bantu layani pembeli lebih cepat, rapikan antrian pesanan, pantau stok,
+              dan cek hasil usaha tiap bulan dari satu layar.
             </p>
             <div className="flex flex-wrap gap-2.5 pt-2">
               <button
@@ -137,9 +137,9 @@ export const AboutView: React.FC = () => {
         <div className="space-y-1">
           <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Penyimpanan dan privasi data</h3>
           <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
-            Data transaksi, harga barang, dan pembukuan Anda dikelola oleh sistem{' '}
-            <strong className="font-semibold text-slate-900 dark:text-white">microdata2r</strong> dan dapat dicadangkan
-            secara rutin agar riwayat usaha tetap aman saat berpindah perangkat.
+            Data transaksi, harga barang, dan catatan kas dikelola di sistem{' '}
+            <strong className="font-semibold text-slate-900 dark:text-white">microdata2r</strong> dan bisa kamu cadangkan
+            kapan saja supaya tetap aman waktu ganti HP atau laptop.
           </p>
         </div>
       </section>

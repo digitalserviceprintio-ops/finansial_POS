@@ -493,7 +493,7 @@ export const DashboardView: React.FC = () => {
           </div>
 
           <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-zinc-400">
-            <span className="truncate">Total member aktif toko</span>
+            <span className="truncate">Jumlah pelanggan tersimpan</span>
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-300 dark:text-zinc-500 group-hover:text-slate-900 dark:group-hover:text-white transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </motion.button>
@@ -559,7 +559,7 @@ export const DashboardView: React.FC = () => {
                   : 'text-emerald-700 dark:text-emerald-400'
               }`}
             >
-              {lowStockProducts.length > 0 ? 'Perlu restok segera' : 'Seluruh stok aman'}
+              {lowStockProducts.length > 0 ? 'Perlu tambah stok' : 'Semua stok aman'}
             </span>
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-300 dark:text-zinc-500 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
@@ -618,7 +618,7 @@ export const DashboardView: React.FC = () => {
                 Produk Terlaris
               </h2>
               <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
-                Peringkat penjualan tertinggi
+                Paling sering terjual
               </p>
             </div>
             <button
@@ -750,7 +750,7 @@ export const DashboardView: React.FC = () => {
               Transaksi Terakhir
             </h2>
             <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
-              Klik baris nota untuk melihat rincian item secara langsung
+              Ketuk salah satu nota untuk lihat daftar barangnya
             </p>
           </div>
 

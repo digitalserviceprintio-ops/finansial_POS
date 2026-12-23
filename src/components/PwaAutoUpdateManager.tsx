@@ -95,8 +95,8 @@ export const PwaAutoUpdateManager: React.FC = () => {
 
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                   {isApplying
-                    ? 'Menerapkan pembaruan terbaru. Data toko Anda tetap aman.'
-                    : `Memperbarui otomatis dalam ${countdown} detik agar semua fitur terbaru aktif.`}
+                    ? 'Sedang memperbarui aplikasi. Data toko tetap aman.'
+                    : `Aplikasi akan dimuat ulang dalam ${countdown} detik untuk memakai versi terbaru.`}
                 </p>
 
                 {!isApplying && (

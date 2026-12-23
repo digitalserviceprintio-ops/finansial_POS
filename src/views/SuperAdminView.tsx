@@ -373,16 +373,16 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
       : 'Hari Ini';
 
     const msg = isExpired
-      ? `*PEMBERITAHUAN MASA LISENSI DELPOS BERAKHIR*\n\n` +
-        `Yth. *${lic.clientName}* (${lic.businessName}),\n` +
-        `Lisensi DelPOS (${lic.tier}) untuk toko Anda telah *berakhir pada ${expiryDateStr}*.\n\n` +
-        `Silakan hubungi kami untuk perpanjangan agar transaksi kasir tetap berjalan lancar.\n` +
+      ? `*INFO MASA PAKAI DELPOS*\n\n` +
+        `Halo *${lic.clientName}* (${lic.businessName}),\n` +
+        `Masa pakai DelPOS (${lic.tier}) untuk toko ini sudah *habis per ${expiryDateStr}*.\n\n` +
+        `Kabari kami kalau mau diperpanjang supaya kasir tetap jalan lancar.\n` +
         `Serial: \`${lic.licenseKey}\`\n\n` +
         `Terima kasih.`
-      : `*PENGINGAT MASA LISENSI DELPOS*\n\n` +
-        `Yth. *${lic.clientName}* (${lic.businessName}),\n` +
-        `Lisensi DelPOS (${lic.tier}) untuk toko Anda akan *berakhir dalam ${daysLeft} hari* (${expiryDateStr}).\n\n` +
-        `Silakan hubungi kami jika ingin memperpanjang lebih awal.\n` +
+      : `*PENGINGAT MASA PAKAI DELPOS*\n\n` +
+        `Halo *${lic.clientName}* (${lic.businessName}),\n` +
+        `Masa pakai DelPOS (${lic.tier}) untuk toko ini tinggal *${daysLeft} hari lagi* (${expiryDateStr}).\n\n` +
+        `Kabari kami kalau mau diperpanjang lebih awal.\n` +
         `Serial: \`${lic.licenseKey}\`\n\n` +
         `Terima kasih.`;
 
@@ -854,11 +854,11 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                 Super Admin Center
               </h1>
               <span className="hidden sm:inline-flex shrink-0 bg-orange-50 border border-orange-200/70 text-orange-700 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                FLEET & AUDIT PRO
+                Kelola Klien
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-medium hidden sm:block truncate">
-              Kelola Klien Toko, Backup Massal, Audit Log & Keamanan
+              Daftar toko, cadangan data, dan riwayat aktivitas
             </p>
           </div>
         </div>
@@ -897,7 +897,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
             { id: 'tenants', label: 'Kelola Klien Toko', icon: Building, badge: registeredClients.length },
             { id: 'mass_backup', label: 'Master Backup Massal', icon: Database, highlight: true },
             { id: 'audit_logs', label: 'Audit Log & Keamanan', icon: Activity, badge: auditLogs.length },
-            { id: 'security', label: 'Protokol Sandi', icon: ShieldCheck },
+            { id: 'security', label: 'Kata Sandi', icon: ShieldCheck },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = adminTab === tab.id;
@@ -1603,7 +1603,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
               </div>
 
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-500">
-                Kunci lisensi diverifikasi otomatis menggunakan checksum SHA-256.
+                Kode serial dicek dengan checksum SHA-256 supaya tidak salah ketik.
               </div>
             </div>
           </div>
@@ -1826,10 +1826,10 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   <div className="h-8 w-8 rounded-lg bg-orange-600 text-white flex items-center justify-center shadow-xs">
                     <Activity className="h-4 w-4" />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">Pusat Audit Log & Keamanan Sistem</h3>
+                  <h3 className="text-base font-bold text-slate-900">Riwayat Aktivitas &amp; Keamanan</h3>
                 </div>
                 <p className="text-xs text-slate-500 mt-1 max-w-2xl leading-relaxed">
-                  Pencatatan real-time terhadap seluruh aktivitas administratif, perubahan harga, penerbitan lisensi, login, dan operasi backup massal.
+                  Catatan aktivitas admin, login, perubahan harga, dan cadangan data toko.
                 </p>
               </div>
 
@@ -1905,7 +1905,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
                   <div className="py-12 text-center text-slate-400">
                     <Activity className="h-10 w-10 mx-auto text-slate-300 mb-2" />
                     <p className="text-xs font-bold text-slate-700">Tidak ada entri audit log</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Semua aktivitas baru akan otomatis tercatat di sini.</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Aktivitas baru akan langsung muncul di sini.</p>
                   </div>
                 ) : (
                   filteredAuditLogs.map((log) => {
@@ -2449,7 +2449,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onExitSuperAdmin
 
               <button
                 onClick={() => {
-                  const msg = `*PIN PEMULIHAN AKUN FINANSIALPRO POS*\n\nHalo ${resetPinModalUser.fullName},\nPIN Masuk Sementara akun Anda adalah: *${generatedTempPin}*.\nSilakan gunakan PIN ini untuk masuk ke aplikasi kasir.`;
+                  const msg = `*PIN SEMENTARA AKUN DELPOS*\n\nHalo ${resetPinModalUser.fullName},\nPIN masuk sementara untuk akun ini: *${generatedTempPin}*.\nPakai PIN ini untuk masuk ke aplikasi kasir, lalu ganti di Pengaturan ya.`;
                   const phoneClean = (resetPinModalUser.phone || '').replace(/[^0-9]/g, '');
                   const waUrl = phoneClean
                     ? `https://wa.me/${phoneClean.startsWith('0') ? '62' + phoneClean.slice(1) : phoneClean}?text=${encodeURIComponent(msg)}`

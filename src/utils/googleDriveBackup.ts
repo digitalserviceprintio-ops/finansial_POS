@@ -111,7 +111,7 @@ export async function connectGoogleDrive(): Promise<{
       return {
         success: false,
         cancelled: true,
-        error: 'Jendela login Google ditutup sebelum otorisasi selesai. Silakan coba hubungkan kembali saat siap.',
+        error: 'Jendela login Google keburu ditutup sebelum selesai. Coba sambungkan lagi kalau sudah siap.',
       };
     }
 
@@ -126,7 +126,7 @@ export async function connectGoogleDrive(): Promise<{
     console.error('Failed to connect Google Drive:', err);
     return {
       success: false,
-      error: errorMessage || 'Gagal menghubungkan Google Drive. Silakan coba lagi.',
+      error: errorMessage || 'Belum bisa terhubung ke Google Drive. Coba lagi.',
     };
   }
 }
@@ -166,7 +166,7 @@ export async function uploadBackupToGoogleDrive(
   if (!cachedDriveAccessToken) {
     return {
       success: false,
-      error: 'Google Drive belum terhubung. Silakan hubungkan akun Google Drive Anda terlebih dahulu.',
+      error: 'Google Drive belum tersambung. Hubungkan akunnya dulu ya.',
     };
   }
 
@@ -224,7 +224,7 @@ export async function uploadBackupToGoogleDrive(
         notifyListeners();
         return {
           success: false,
-          error: 'Sesi Google Drive telah berakhir. Silakan klik Hubungkan Google Drive kembali.',
+          error: 'Sesi Google Drive sudah habis. Klik Hubungkan Google Drive lagi.',
         };
       }
       throw new Error(errJson?.error?.message || `Google Drive API error (${response.status})`);

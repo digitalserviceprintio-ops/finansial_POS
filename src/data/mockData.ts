@@ -89,7 +89,7 @@ export const initialStoreProfile: StoreProfile = {
     },
   ],
   catalogHeadline: 'Katalog Menu & Produk Segar Pilihan',
-  catalogAnnouncement: 'Selamat datang! Scan barcode untuk memesan mandiri, nomor antrian otomatis tercatat di kasir.',
+  catalogAnnouncement: 'Selamat datang! Scan barcode meja untuk pesan langsung, nomor antrian masuk ke kasir.',
 };
 
 export const initialCustomers: Customer[] = [

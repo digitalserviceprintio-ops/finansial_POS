@@ -955,7 +955,7 @@ export const FinanceReportView: React.FC<FinanceReportViewProps> = ({ onOpenAddE
                 </div>
                 <div className="pl-4 mt-2 space-y-1.5 text-slate-600 dark:text-zinc-300">
                   <div className="flex justify-between">
-                    <span>Beban pokok persediaan / modal barang terjual</span>
+                    <span>Modal barang terjual</span>
                     <span className="font-mono">{formatCurrency(totalHPP)}</span>
                   </div>
                 </div>

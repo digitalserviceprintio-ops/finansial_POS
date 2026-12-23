@@ -198,10 +198,18 @@ export const GmailView: React.FC = () => {
     );
     setComposeTo(currentUser?.email || '');
 
+    const escapeEmailText = (value: string) =>
+      String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    const safeStoreName = escapeEmailText(storeProfile.name || 'DelPOS');
     const reportHtml = `
       <div style="font-family: sans-serif; max-width: 500px; margin: 0 auto; padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
         <h2 style="color: #0f172a; margin-top: 0;">Laporan Penjualan Harian</h2>
-        <p style="color: #475569; font-size: 14px;">Toko: <strong>${storeProfile.name}</strong><br/>Tanggal: <strong>${new Date().toLocaleDateString('id-ID')}</strong></p>
+        <p style="color: #475569; font-size: 14px;">Toko: <strong>${safeStoreName}</strong><br/>Tanggal: <strong>${new Date().toLocaleDateString('id-ID')}</strong></p>
         <hr style="border: 0; border-top: 1px solid #e2e8f0;" />
         <table style="width: 100%; font-size: 14px; margin: 16px 0;">
           <tr><td>Total Transaksi</td><td style="text-align: right; font-weight: bold;">${todayTxs.length} transaksi</td></tr>
@@ -210,7 +218,7 @@ export const GmailView: React.FC = () => {
           <tr><td>Transfer Bank</td><td style="text-align: right;">${formatCurrency(transferSales)}</td></tr>
           <tr><td>Kartu Debit</td><td style="text-align: right;">${formatCurrency(debitSales)}</td></tr>
         </table>
-        <p style="font-size: 12px; color: #64748b; text-align: center;">Dikirim dari aplikasi ${storeProfile.name || 'DelPOS'} melalui Gmail.</p>
+        <p style="font-size: 12px; color: #64748b; text-align: center;">Dikirim dari aplikasi ${safeStoreName} melalui Gmail.</p>
       </div>
     `;
     setComposeBody(reportHtml);

@@ -518,7 +518,7 @@ export async function sendPayloadToGoogleAppsScript(
       const jsonRes = await response.json();
       return {
         success: jsonRes.status !== 'error',
-        message: jsonRes.message || 'Sinkronisasi berhasil diproses.',
+        message: jsonRes.message || 'Data sudah masuk ke Google Sheets.',
         response: jsonRes,
       };
     } catch {

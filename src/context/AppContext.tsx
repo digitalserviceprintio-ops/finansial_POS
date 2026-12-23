@@ -1077,11 +1077,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // Check code matches
     if (!pending || pending.code !== code.trim()) {
-      return { success: false, message: 'Kode OTP tidak cocok. Silakan periksa kembali pesan WhatsApp Anda.' };
+      return { success: false, message: 'Kode OTP belum cocok. Cek lagi pesan WhatsApp masuk.' };
     }
 
     if (Date.now() > pending.expiresAt) {
-      return { success: false, message: 'Kode OTP telah kadaluarsa. Silakan kirim ulang kode baru.' };
+      return { success: false, message: 'Kode OTP sudah habis masa berlakunya. Minta kode baru lagi.' };
     }
 
     // Register current device session
@@ -1195,14 +1195,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!pending || pending.code !== trimmedCode) {
       return {
         success: false,
-        message: 'Kode verifikasi tidak sesuai. Silakan periksa kembali pesan di kotak masuk email Anda.',
+        message: 'Kode verifikasi belum cocok. Cek lagi kotak masuk email kamu.',
       };
     }
 
     if (Date.now() > pending.expiresAt) {
       return {
         success: false,
-        message: 'Kode verifikasi telah kadaluarsa (melebihi 10 menit). Silakan klik "Kirim Ulang Kode".',
+        message: 'Kode verifikasi sudah lewat 10 menit. Klik "Kirim Ulang Kode" ya.',
       };
     }
 
@@ -1420,7 +1420,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         (u.email && u.email.toLowerCase() === userEmail)
     );
     if (existingUser) {
-      throw new Error('Nomor WhatsApp atau Email sudah terdaftar. Silakan masuk (login) ke akun Anda.');
+      throw new Error('Nomor WhatsApp atau email ini sudah dipakai. Langsung masuk saja ke akunnya.');
     }
 
     // 6. Generate 6-digit verification code & set 10 minutes expiry
@@ -1517,24 +1517,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     if (emailResult.success) {
       showToast(
-        `📧 Kode verifikasi email berhasil dikirim via server SMTP ke ${userEmail}. Silakan konfirmasi untuk membuka akses fitur POS.`,
+        `Kode verifikasi sudah dikirim ke ${userEmail}. Cek email untuk mulai pakai kasir.`,
         'success'
       );
     } else if (emailResult.configured === false) {
       showToast(
-        `📧 Pendaftaran berhasil! Silakan masukkan kode verifikasi email untuk membuka akses fitur POS.`,
+        `Akun berhasil dibuat. Masukkan kode verifikasi email untuk membuka kasir.`,
         'info'
       );
     } else {
       showToast(
-        `Pendaftaran selesai, tetapi email gagal dikirim: ${emailResult.error || 'periksa pengaturan SMTP'}. Anda bisa kirim ulang kode nanti.`,
+        `Akun sudah dibuat, tapi email gagal terkirim: ${emailResult.error || 'cek pengaturan SMTP'}. Bisa kirim ulang kode nanti.`,
         'warning'
       );
     }
 
     return {
       success: true,
-      message: 'Pendaftaran berhasil. Silakan konfirmasi email Anda.',
+      message: 'Akun sudah dibuat. Tinggal konfirmasi email.',
       user: newUser,
       code,
     };
@@ -1640,7 +1640,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (Date.now() > pending.expiresAt) {
       return {
         success: false,
-        message: 'Tautan perubahan kata sandi telah kadaluarsa (berlaku 15 menit). Silakan ajukan ulang.',
+        message: 'Link ganti kata sandi sudah lewat 15 menit. Ajukan ulang ya.',
       };
     }
 
@@ -1681,7 +1681,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return copy;
     });
 
-    showToast('Kata sandi berhasil diubah. Silakan masuk dengan sandi baru.', 'success');
+    showToast('Kata sandi sudah diganti. Masuk dengan sandi barunya.', 'success');
     return { success: true, message: 'Kata sandi berhasil diubah!' };
   };
 
@@ -1719,7 +1719,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!targetUser) {
       return {
         success: false,
-        message: 'Akun dengan email atau nomor WhatsApp ini belum terdaftar. Silakan lakukan pendaftaran terlebih dahulu.',
+        message: 'Email atau nomor WhatsApp ini belum terdaftar. Daftar akun dulu ya.',
       };
     }
 
@@ -1739,7 +1739,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (!isPassValid && !isHashValid && !isPinValid) {
         return {
           success: false,
-          message: 'Kata sandi atau PIN salah. Silakan periksa kembali.',
+          message: 'Kata sandi atau PIN belum benar. Cek lagi.',
         };
       }
     }
@@ -1994,7 +1994,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setLastActiveTimestamp(Date.now());
       return {
         success: true,
-        message: 'Kunci POS dibuka. Silakan atur kata sandi akun di Pengaturan untuk proteksi maksimal.',
+        message: 'Layar kasir terbuka. Atur kata sandi di Pengaturan biar lebih aman.',
       };
     }
 
@@ -2894,7 +2894,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         enabled: true,
         lastSyncTimestamp: Date.now(),
         lastSyncStatus: 'success',
-        lastSyncMessage: 'Koneksi terhubung optimal',
+        lastSyncMessage: 'Terhubung',
       }));
       return { success: true, message: 'Koneksi Google Apps Script berhasil. Spreadsheet siap menerima data.' };
     } else {
@@ -3002,7 +3002,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return { success: false, message: summaryMsg };
       }
     } catch (err: any) {
-      const msg = err?.message || 'Terjadi kesalahan sistem saat pencadangan otomatis.';
+      const msg = err?.message || 'Gagal mencadangkan data. Coba lagi sebentar.';
       showToast(`❌ ${msg}`, 'error');
       return { success: false, message: msg };
     } finally {

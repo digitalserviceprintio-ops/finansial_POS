@@ -493,7 +493,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
                     <div>
                       <p className="font-bold">Tidak ada catatan data pada periode ini</p>
                       <p className="text-[11px] text-amber-700 mt-0.5">
-                        Silakan klik tombol <strong>"Semua"</strong> pada pilihan periode tanggal di sebelah kiri untuk melihat seluruh data riwayat penjualan dan pengeluaran Anda.
+                        Pilih periode <strong>"Semua"</strong> di sebelah kiri kalau mau lihat seluruh riwayat penjualan dan pengeluaran.
                       </p>
                     </div>
                   </div>

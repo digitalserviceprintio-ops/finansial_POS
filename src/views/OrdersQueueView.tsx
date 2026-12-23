@@ -85,7 +85,7 @@ export const OrdersQueueView: React.FC<OrdersQueueViewProps> = ({ onOpenQRModal 
             Antrian Pesanan
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 mt-0.5">
-            Pesanan mandiri dari QR katalog masuk otomatis ke antrian dapur dan kasir.
+            Pesanan dari QR katalog langsung masuk ke antrian dapur dan kasir.
           </p>
         </div>
 

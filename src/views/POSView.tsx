@@ -139,7 +139,7 @@ export const POSView: React.FC = () => {
         if (event.error === 'not-allowed') {
           showToast('Izin mikrofon ditolak. Izinkan akses mikrofon di browser.', 'warning');
         } else if (event.error === 'no-speech') {
-          showToast('Tidak ada suara terdeteksi. Silakan coba lagi.', 'info');
+          showToast('Belum ada suara yang kedengaran. Coba ulangi.', 'info');
         } else {
           showToast(`Gagal memproses suara: ${event.error}`, 'warning');
         }

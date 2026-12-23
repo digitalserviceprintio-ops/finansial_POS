@@ -555,7 +555,7 @@ Terima kasih atas kunjungan Anda!`;
                 {stats.count}
                 <span className="text-xs font-sans font-normal text-slate-500 dark:text-zinc-400 ml-1">nota</span>
               </p>
-              <p className="text-[11px] sm:text-xs text-emerald-700 dark:text-emerald-400 truncate">Tercatat otomatis</p>
+              <p className="text-[11px] sm:text-xs text-emerald-700 dark:text-emerald-400 truncate">Sudah masuk kas</p>
             </div>
 
             <div className="min-w-0 bg-white dark:bg-[#15171C] p-3.5 sm:px-5 sm:py-4 space-y-1">
@@ -563,7 +563,7 @@ Terima kasih atas kunjungan Anda!`;
               <p className="text-base sm:text-xl font-semibold text-slate-900 dark:text-white font-mono tabular-nums truncate">
                 {formatCurrency(Math.round(stats.aov))}
               </p>
-              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 truncate">Average order value</p>
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 truncate">Rata-rata nilai belanja</p>
             </div>
 
             <div className="min-w-0 bg-white dark:bg-[#15171C] p-3.5 sm:px-5 sm:py-4 space-y-1">
